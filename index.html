@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ff7a45">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dapur Ceria">
+<meta name="description" content="Resep MPASI & bekal sekolah anak, meal plan, prep bahan, pelacak bahan baru, dan catatan reaksi.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<title>Dapur Ceria</title>
+<meta name="claude:search" content="Aplikasi web Dapur Ceria (DAPUR CERIA) by Elfelio Kitchen, aplikasi resep MPASI, berisi 261 resep makanan pendamping ASI untuk usia 6 bulan hingga 12 bulan ke atas serta resep bekal sekolah anak 2–8 tahun, masing-masing dengan ilustrasi mangkuk makanan dan estimasi gizi. Pengguna bisa mencari resep, mengatur porsi, memakai timer masak, menyusun meal plan mingguan dengan daftar belanja, melacak bahan yang sudah dikenalkan, dan mencatat histori reaksi anak. Tampilan hangat ala dapur bernuansa oranye wortel, kuning mentega, dan hijau alpukat dengan animasi lembut. Juga ada menu prep bahan per takaran untuk kulkas, freezer, dan slow cooker.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffbf2,#19140c);--ink:light-dark(#3b2516,#f7efe2);--mut:light-dark(#86684d,#c9b79e);--head:light-dark(#c4511c,#ffb27a);--or:#ff7a45;--mango:#ffd166;--pink:#ff7a45;--avo:light-dark(#3f8f33,#8fd47f);--card:light-dark(#ffffff,#231b10);--soft:light-dark(#fff3d1,#2e2410);--line:light-dark(#f3e3c0,#3e3220);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left))}
+.btn{min-height:44px;padding:8px 16px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(255,122,69,.2)}
+.btn.p{background:var(--or);border-color:var(--or);color:#fff}.btn.a{background:#6bbf59;border-color:#6bbf59;color:#1c3612}.btn.g{background:transparent}
+input,select,textarea{min-height:44px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%}
+.scroll{overflow-x:auto}.meta{font-size:13px;color:var(--mut)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{position:relative;overflow:hidden;color:#fff;background:linear-gradient(120deg,#ff7a45,#ff9a3c,#ffb547,#ff8f3f,#ff7a45);background-size:400% 400%;animation:grad 16s ease infinite}
+@keyframes grad{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.doo{position:absolute;opacity:.9;animation:flo 7s ease-in-out infinite;pointer-events:none}
+@keyframes flo{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-14px) rotate(6deg)}}
+.top{position:relative;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:calc(26px + env(safe-area-inset-top));padding-bottom:20px}
+.brand h1{font-size:clamp(38px,7vw,60px);font-weight:700;letter-spacing:.5px;color:#fffaf0;text-shadow:0 3px 0 #c8501a,0 6px 14px rgba(120,40,0,.25);animation:up .6s both}
+.by{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:4px 14px 4px 4px;border-radius:14px;background:rgba(255,255,255,.2);font-weight:800;font-size:14px;animation:up .6s .15s both}
+.by img{width:34px;height:34px;border-radius:10px;border:2px solid #fff;display:block;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.efl{display:inline-block;width:22px;height:22px;border-radius:6px;vertical-align:middle;margin-right:6px}
+.brand p{margin:10px 0 0;max-width:56ch;opacity:.95;animation:up .6s .25s both}
+.kid{background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.5);color:#fff;border-radius:16px;padding:10px 16px;min-height:44px;font-weight:800;text-align:left;backdrop-filter:blur(4px)}
+.kid small{display:block;font-weight:600;opacity:.92}
+nav{position:relative;display:flex;gap:6px;overflow-x:auto}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:800;padding:12px 16px;border-radius:14px 14px 0 0;min-height:44px;transition:background .2s}
+nav{scrollbar-width:none}nav::-webkit-scrollbar{display:none}
+@media(max-width:600px){.doo{opacity:.3;transform:scale(.7)}.brand h1{position:relative;z-index:1}}
+nav a:hover{background:rgba(255,255,255,.18)}nav a.on{background:var(--bg);color:var(--or)}
+</style>
+<header>
+ <svg class="doo" style="left:52%;top:14px;animation-delay:-1s" width="46" height="46" viewBox="0 0 40 40"><path d="M10 34 L30 12 L34 16 Z" fill="#ff8a2a" stroke="#c94f0f" stroke-width="1.5" stroke-linejoin="round"/><path d="M30 12 q-2-8 4-10 M32 14 q6-4 6 2 M30 12 q-6-4-4 2" stroke="#3c9b3f" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+ <svg class="doo" style="left:70%;top:58px;animation-delay:-3s" width="40" height="40" viewBox="0 0 40 40"><rect x="17" y="20" width="6" height="14" rx="3" fill="#8cc56a"/><circle cx="12" cy="18" r="8" fill="#3f9a3c"/><circle cx="28" cy="18" r="8" fill="#3f9a3c"/><circle cx="20" cy="11" r="9" fill="#4fb04a"/></svg>
+ <svg class="doo" style="left:86%;top:10px;animation-delay:-5s" width="44" height="44" viewBox="0 0 40 40"><ellipse cx="20" cy="22" rx="13" ry="16" fill="#9ccc4a" stroke="#4d7a1f" stroke-width="2"/><circle cx="20" cy="25" r="6" fill="#8a5a2b"/></svg>
+ <svg class="doo" style="left:60%;top:120px;animation-delay:-2s" width="34" height="34" viewBox="0 0 40 40"><ellipse cx="14" cy="12" rx="8" ry="10" fill="#fff" opacity=".9"/><rect x="12" y="20" width="4" height="18" rx="2" fill="#fff" opacity=".9"/></svg>
+ <div class="wrap top">
+  <div class="brand"><h1>DAPUR CERIA</h1><div class="by"><img src="data:image/jpeg;base64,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" alt="Logo Elfelio">by Elfelio Kitchen</div><p>261 resep MPASI &amp; bekal sekolah anak, meal plan mingguan, prep bahan per takaran, pelacak bahan baru, dan catatan reaksi si kecil.</p></div>
+  <button class="kid" id="kidBtn">Profil anak<small id="kidInfo">Atur nama &amp; tanggal lahir</small></button>
+ </div>
+ <div class="wrap"><nav id="nav"><a href="#resep">Resep</a><a href="#meal-plan">Meal plan</a><a href="#prep">Prep bahan</a><a href="#bahan">Kenalkan bahan</a><a href="#reaksi">Histori reaksi</a><a href="#panduan">Panduan</a></nav></div>
+</header>
+
+<style>
+.view{display:none;padding:22px 0 60px}.view.on{display:block;animation:up .4s both}
+.filters{display:grid;grid-template-columns:2fr repeat(3,minmax(0,1fr)) auto;gap:10px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px}
+.chip input{width:18px;min-height:18px;height:18px;accent-color:var(--or)}
+.count{color:var(--mut);font-weight:800;margin-right:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.rc{display:flex;flex-direction:column;text-align:left;border:2px solid var(--line);background:var(--card);border-radius:22px;padding:0;width:100%;overflow:hidden;animation:up .45s both;transition:transform .2s,box-shadow .2s,border-color .2s}
+.rc:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(255,170,60,.25);border-color:var(--or)}
+.pic{display:block;width:100%;aspect-ratio:12/8.4;background:var(--t,var(--soft))}
+.pic svg{width:100%;height:100%;display:block}
+.rc:hover .bw{transform:rotate(-4deg)}.bw{transform-box:fill-box;transform-origin:50% 100%;transition:transform .3s}
+.stm{stroke:light-dark(#d9c4b4,#6b5646);animation:stm 2.6s ease-in-out infinite}
+.stm:nth-child(2){animation-delay:.6s}.stm:nth-child(3){animation-delay:1.2s}
+@keyframes stm{0%{opacity:0;transform:translateY(6px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+.rb{padding:12px 14px 14px}
+.rc h3{font-size:17px;font-weight:600;line-height:1.25}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.tag{font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--soft);color:light-dark(#b8501c,#ffbf8a)}
+.tag.fe{background:light-dark(#fde4e8,#3a1a20);color:light-dark(#b0243f,#ff9fb4)}
+.tag.pr{background:light-dark(#e6f4e2,#1c2c17);color:var(--avo)}
+.tag.nw{background:light-dark(#fff4cc,#342a0e);color:light-dark(#8a5d00,#ffd166)}
+.fav{color:var(--pink)}
+.snk{margin:4px 0 22px;padding:16px;border-radius:24px;background:linear-gradient(120deg,light-dark(#fff3d1,#2e2410),light-dark(#ffe6d6,#33200f))}
+.snkh{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:12px}.snkh h3{font-size:22px;color:var(--head)}.snkh .btn{margin-left:auto;min-height:40px}
+.snkrow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.snkrow .rc{flex:0 0 200px;scroll-snap-align:start}.snkrow .why{font-size:12px;font-weight:800;color:var(--avo);margin-top:4px}
+@media(max-width:760px){.filters{grid-template-columns:1fr 1fr}.filters .q,.filters .rand{grid-column:1/-1}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.rc h3{font-size:15px}}
+</style>
+<main class="wrap">
+<section class="view" id="v-resep">
+ <div class="filters">
+  <input class="q" id="q" type="search" placeholder="Cari resep atau bahan, mis. hati ayam, bayam…" aria-label="Cari resep">
+  <select id="fUsia" aria-label="Usia"><option value="">Semua usia</option><option value="6">6 bulan</option><option value="7-8">7–8 bulan</option><option value="9-11">9–11 bulan</option><option value="12+">12+ bulan</option><option value="2-3th">2–3 tahun</option><option value="4-6th">4–6 tahun</option><option value="7-8th">7–8 tahun</option></select>
+  <select id="fKat" aria-label="Kategori"><option value="">Semua kategori</option><option>Menu utama</option><option>Puree buah</option><option>Camilan &amp; finger food</option><option>Bekal sekolah</option></select>
+  <select id="fTag" aria-label="Keunggulan gizi"><option value="">Semua gizi</option><option>Tinggi zat besi</option><option>Tinggi protein</option><option>Padat energi</option><option value="fav">Favorit saya</option></select>
+  <button class="btn a rand" id="rand">Masak apa hari ini?</button>
+ </div>
+ <div class="chips" id="alg"><span class="count" id="count"></span></div>
+ <div class="snk"><div class="snkh"><h3>Rekomendasi snack hari ini</h3><span class="meta" id="snkFor"></span><button class="btn" id="snkR">Acak lagi</button></div><div class="snkrow" id="snkRow"></div></div>
+ <div class="grid" id="list"></div>
+</section>
+
+<style>
+.planbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.planbar h2,.h2{font-size:clamp(26px,4vw,36px);margin-right:auto;color:var(--head)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(150px,1fr));gap:10px;min-width:1100px}
+.day{border:2px solid var(--line);border-radius:18px;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:8px}
+.day h3{font-size:18px;color:var(--or)}
+.slot{border-radius:14px;background:var(--soft);padding:8px;min-height:72px;display:flex;flex-direction:column;gap:4px}
+.slot b{font-size:12px;color:var(--mut)}
+.slot .rn{display:flex;gap:6px;align-items:center;background:none;border:0;padding:0;text-align:left;font-weight:800;font-size:13px;line-height:1.25}
+.slot .rn svg{flex:none;width:40px;height:30px}
+.slot .add{border:2px dashed var(--line);background:transparent;border-radius:10px;min-height:40px;font-weight:700;color:var(--mut);font-size:14px}
+.slot .x{align-self:flex-end;border:0;background:none;color:var(--mut);font-size:13px;font-weight:700;min-height:28px}
+.dsum{font-size:12px;color:var(--mut);border-top:1px solid var(--line);padding-top:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:22px}
+.box{border:2px solid var(--line);border-radius:22px;padding:16px;background:var(--card)}
+.box h3{font-size:21px;margin-bottom:10px;color:var(--head)}
+.shop{columns:2;column-gap:20px;padding:0;margin:0;list-style:none}
+.shop li{break-inside:avoid;display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.bar{height:10px;border-radius:5px;background:linear-gradient(90deg,var(--or),var(--mango));margin-top:4px;transition:width .6s}
+@media(max-width:800px){.two{grid-template-columns:1fr}.shop{columns:1}}
+</style>
+<section class="view" id="v-meal-plan">
+ <div class="planbar">
+  <h2>Meal plan minggu ini</h2>
+  <button class="btn p" id="autoPlan">Isi otomatis sesuai usia</button>
+  <button class="btn" id="copyPlan">Salin teks</button>
+  <button class="btn g" id="clearPlan">Kosongkan</button>
+ </div>
+ <p class="meta" id="planNote" style="margin:-6px 0 14px"></p>
+ <div class="scroll"><div class="week" id="week"></div></div>
+ <div class="two">
+  <div class="box"><h3>Rata-rata gizi per hari</h3><div id="avgNut"></div></div>
+  <div class="box"><h3>Daftar belanja seminggu</h3><ul class="shop" id="shop"></ul></div>
+ </div>
+</section>
+
+<style>
+.pbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.pbar h2{margin-right:auto}
+.dsel{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:16px}
+.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.how div{border-radius:20px;padding:14px;background:var(--soft)}.how b{display:block;font-family:Fredoka;font-size:19px;color:var(--or);margin-bottom:4px}
+.ptab td:first-child{font-weight:800}.ptab td{vertical-align:top;font-size:14px}
+.loc{display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.loc.K{background:light-dark(#e3f2fd,#14263a);color:light-dark(#1565c0,#90caf9)}.loc.F{background:light-dark(#ede7f6,#241a3a);color:light-dark(#5e35b1,#b39ddb)}.loc.S{background:light-dark(#fff4cc,#342a0e);color:light-dark(#8a5d00,#ffd166)}.loc.D{background:var(--soft);color:var(--mut)}
+.packs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pk{border:2px dashed var(--line);border-radius:18px;padding:12px;background:var(--card);display:grid;gap:6px;animation:up .4s both}
+.pk header{all:unset;display:flex;gap:10px;align-items:center}
+.pk header svg{width:54px;height:40px;flex:none}
+.pk h4{margin:0;font-size:14px;line-height:1.25}
+.pk ul{margin:0;padding-left:18px;font-size:14px}
+.pk .sc{font-size:13px;background:var(--soft);border-radius:10px;padding:6px 8px}
+@media(max-width:800px){.how{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-prep">
+ <div class="pbar"><h2 class="h2">Prep bahan dari meal plan</h2><button class="btn" id="pCopy">Salin label paket</button><button class="btn p" id="pFill">Isi meal plan otomatis</button></div>
+ <div class="dsel" id="pDays"></div>
+ <div class="dsel"><b style="font-size:14px">Simpan di kulkas untuk</b><select id="pFr" style="width:auto"><option value="1">1 hari pertama</option><option value="2" selected>2 hari pertama</option><option value="3">3 hari pertama</option></select><span class="meta">sisanya masuk freezer.</span></div>
+ <div class="how">
+  <div><b>1. Prep sekali jalan</b>Cuci, potong, dan takar semua bahan per paket. Satu paket = satu kali masak. Beri label hari, waktu makan, dan tanggal prep.</div>
+  <div><b>2. Simpan dengan benar</b>Paket 1–3 hari ke depan di kulkas (≤4°C). Sisanya di freezer. Malam sebelum dimasak, pindahkan paket freezer ke kulkas; jangan dicairkan di suhu ruang.</div>
+  <div><b>3. Tinggal cemplung</b>Kompor: ikuti langkah resep. Slow cooker: pakai bahan yang sudah cair (bukan beku), masukkan sayur hijau di 30 menit terakhir, pastikan matang sempurna.</div>
+ </div>
+ <div class="box" style="margin-bottom:18px"><h3>Rekap prep per bahan</h3><div class="scroll"><table class="ptab stack"><thead><tr><th>Bahan</th><th>Total</th><th>Dibagi jadi</th><th>Cara prep</th><th>Simpan</th></tr></thead><tbody id="pTab"></tbody></table></div></div>
+ <h3 style="font-size:22px;margin:6px 0 10px">Paket per masakan</h3>
+ <div class="packs" id="pPacks"></div>
+ <div class="box" style="margin-top:18px"><h3>Rekomendasi prep</h3><ul style="margin:0;padding-left:20px">
+  <li>Pakai wadah kaca atau kantong klip food grade; ratakan daging/ikan tipis di kantong agar cepat beku dan cepat cair.</li>
+  <li>Bekukan puree buah dan sayur di cetakan es batu bertutup: 1 kubus ≈ 15 gr, praktis untuk porsi 6–8 bulan.</li>
+  <li>Pisahkan talenan dan pisau untuk daging/ikan mentah dengan sayur/buah. Cuci tangan sebelum dan sesudah prep.</li>
+  <li>Jangan bekukan ulang bahan yang sudah dicairkan. Bahan matang yang sudah dihangatkan habiskan dalam sekali makan.</li>
+  <li>Pisang, alpukat, telur, dan tomat sebaiknya disiapkan segar saat masak (mudah menghitam/tidak cocok dibekukan).</li>
+  <li>Sesi prep paling efisien 2× seminggu (mis. Minggu dan Rabu) agar stok kulkas selalu segar.</li>
+ </ul></div>
+</section>
+
+<style>
+.ihead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.big{font-family:Fredoka;font-size:44px;font-weight:700;color:var(--or);line-height:1}
+.ready{border-radius:22px;padding:16px;background:light-dark(#e9f6e5,#1c2c17);color:var(--avo);font-weight:800}
+.ready.wait{background:light-dark(#fff4cc,#342a0e);color:light-dark(#8a5d00,#ffd166)}
+.ig{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin:8px 0 20px}
+.it{display:flex;gap:10px;align-items:center;border:2px solid var(--line);border-radius:16px;padding:8px 10px;background:var(--card);text-align:left;min-height:56px;width:100%}
+.it svg{flex:none;width:34px;height:34px}
+.it b{display:block;font-size:14px;line-height:1.2}.it small{font-size:12px;font-weight:800}
+.st-Aman{color:var(--avo)}.st-Waspada{color:var(--red)}.st-Belum{color:var(--mut)}
+.it.Aman{border-color:light-dark(#9fd58f,#3d7a31);background:light-dark(#f3fbef,#1a2614)}.it.Waspada{border-color:light-dark(#f5b5b0,#6b2420);background:light-dark(#fff4f2,#2a1513)}
+.it{position:relative;transition:transform .2s}.it:hover{transform:translateY(-2px)}
+.ck{position:absolute;top:-9px;right:-9px;width:28px;height:28px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.2))}
+.ck circle{transform-origin:center;transform-box:fill-box;animation:ckpop .45s cubic-bezier(.2,1.6,.4,1) both}
+.ck path{stroke-dasharray:22;stroke-dashoffset:22;animation:ckdraw .4s .25s ease-out forwards}
+@keyframes ckpop{from{transform:scale(0)}to{transform:scale(1)}}@keyframes ckdraw{to{stroke-dashoffset:0}}
+.it.just{animation:jump .6s cubic-bezier(.2,1.6,.4,1)}.it.just::after{content:"";position:absolute;inset:-4px;border-radius:20px;border:3px solid #6bbf59;animation:ring .8s ease-out forwards}
+@keyframes jump{0%{transform:scale(.9)}50%{transform:scale(1.06)}100%{transform:none}}@keyframes ring{from{opacity:1;transform:scale(1)}to{opacity:0;transform:scale(1.12)}}
+.dd{margin-bottom:22px}.dd .stg{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.dd .stg button{min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;padding:4px 14px}.dd .stg button.on{background:var(--or);border-color:var(--or);color:#fff}
+.dcol{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.dcol>div{border-radius:20px;padding:14px 16px}.dcol h4{margin:0 0 6px;font-family:Fredoka;font-size:19px;font-weight:600}
+.dcol ul{margin:0;padding-left:0;list-style:none}.dcol li{padding:6px 0 6px 28px;position:relative;border-bottom:1px dashed var(--line)}.dcol li:last-child{border:0}
+.dcol li::before{position:absolute;left:0;top:6px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:12px;color:#fff}
+.do{background:light-dark(#eef8ea,#18240f)}.do h4{color:var(--avo)}.do li::before{content:"✓";background:#5aa84a}
+.dont{background:light-dark(#fff0ec,#2a1512)}.dont h4{color:var(--red)}.dont li::before{content:"✕";background:#d9483b}
+@media(max-width:700px){.dcol{grid-template-columns:1fr}}
+@media(max-width:760px){.ihead{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-bahan">
+ <div class="ihead">
+  <div class="box"><h3>Bahan yang sudah dikenalkan</h3><div class="big" id="iCount">0</div><div class="bar" id="iBar" style="width:0"></div><p class="meta" id="iNext"></p></div>
+  <div class="ready" id="iReady"></div>
+ </div>
+ <div class="box dd"><h3>Do &amp; Don'ts sesuai usia</h3><div class="stg" id="ddStg"></div><div class="dcol" id="ddBody"></div><p class="meta" style="margin:10px 0 0">Rujukan umum: WHO, IDAI, dan AAP. Untuk garam dan gula, IDAI membolehkan sedikit tambahan bila anak sulit makan; diskusikan dengan dokter anak.</p></div>
+ <p class="meta" style="margin-top:-6px">Status dihitung dari Histori reaksi. Klik sebuah bahan untuk menandai sudah dikenalkan tanpa reaksi, atau untuk mencatat reaksinya.</p>
+ <div id="iGroups"></div>
+</section>
+
+<style>
+.rx{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:18px}
+.rx form{display:grid;gap:12px}
+label.f{display:grid;gap:4px;font-weight:800;font-size:14px}
+.gej{display:flex;flex-wrap:wrap;gap:6px}
+.warn{border-radius:14px;padding:12px 14px;background:light-dark(#fde8e4,#3a1a16);color:var(--red);font-weight:700;display:none}
+.warn.on{display:block}
+.ent{border-bottom:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start}
+.dot{width:14px;height:14px;border-radius:50%;margin-top:6px}
+.lv-Ringan{background:#f2c14e}.lv-Sedang{background:#e8772e}.lv-Berat{background:#c62828}.lv-none{background:#7cb342}
+.sus{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+@media(max-width:860px){.rx{grid-template-columns:1fr}}
+</style>
+<section class="view" id="v-reaksi">
+ <div class="rx">
+  <div class="box">
+   <h3>Catat reaksi</h3>
+   <form id="rxForm">
+    <label class="f">Tanggal<input type="date" id="rxTgl" required></label>
+    <label class="f">Resep yang dimakan (opsional)<select id="rxResep"><option value="">— tidak dari daftar resep —</option></select></label>
+    <label class="f">Bahan baru / yang dicurigai<input id="rxBahan" list="ingList" placeholder="mis. Telur ayam" required></label>
+    <datalist id="ingList"></datalist>
+    <div><b style="font-size:14px">Gejala</b><div class="gej" id="rxGej"></div></div>
+    <label class="f">Tingkat<select id="rxLv"><option>Ringan</option><option>Sedang</option><option>Berat</option></select></label>
+    <label class="f">Catatan<textarea id="rxNote" rows="3" placeholder="Muncul berapa jam setelah makan, sudah konsultasi dokter, dll."></textarea></label>
+    <div class="warn" id="rxWarn">Reaksi berat (sesak napas, bengkak bibir/wajah, muntah berulang, lemas) adalah keadaan darurat. Segera bawa anak ke IGD terdekat atau hubungi 112 / 119.</div>
+    <button class="btn p" type="submit">Simpan catatan</button>
+   </form>
+  </div>
+  <div>
+   <div class="box"><h3>Bahan yang perlu diwaspadai</h3><p class="meta" style="margin-top:-6px">Bahan yang ditandai "Hindari" tidak masuk meal plan otomatis dan diberi tanda di daftar resep.</p><div id="susList"></div></div>
+   <div class="box" style="margin-top:18px"><h3>Riwayat</h3><div id="rxList"></div></div>
+   <div class="box" style="margin-top:18px"><h3>Cadangan data</h3>
+    <p class="meta" style="margin-top:-6px">Data tersimpan di browser ini saja. Salin cadangan secara berkala, lalu tempel di sini untuk memulihkan di perangkat lain.</p>
+    <textarea id="bk" rows="3" placeholder="Tempel data cadangan di sini…"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><button class="btn" id="bkCopy">Salin cadangan</button><button class="btn" id="bkLoad">Pulihkan dari teks</button><span class="meta" id="bkMsg"></span></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.guide ul{margin:0;padding-left:20px}.guide li{margin:6px 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-size:14px;color:var(--mut)}
+.tex{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tex div{border-radius:20px;padding:14px;background:var(--soft)}.tex b{display:block;font-family:Fredoka;font-size:24px;color:var(--or)}
+@media(max-width:800px){.guide{grid-template-columns:1fr}.tex{grid-template-columns:1fr 1fr}}
+</style>
+<section class="view" id="v-panduan">
+ <h2 class="h2" style="margin-bottom:14px">Tekstur naik bertahap sesuai usia</h2>
+ <div class="tex">
+  <div><b>6 bln</b>Puree halus / bubur saring. 2–3 sdm, 2–3× sehari.</div>
+  <div><b>7–8 bln</b>Bubur kasar / lumat. ½ mangkuk 250 ml, 2–3× sehari + 1–2 selingan.</div>
+  <div><b>9–11 bln</b>Nasi tim, cincang halus, finger food. ½–¾ mangkuk, 3–4× sehari.</div>
+  <div><b>12+ bln</b>Makanan keluarga dipotong kecil. ¾–1 mangkuk, 3–4× sehari.</div>
+ </div>
+ <div class="guide">
+  <div class="box"><h3>Aturan keamanan</h3><ul>
+   <li>Jangan beri madu sebelum usia 12 bulan (risiko botulisme).</li>
+   <li>Hindari gula dan garam tambahan sebelum 12 bulan, kecuali atas saran dokter anak.</li>
+   <li>Masak telur, daging, ikan, dan hati sampai matang sempurna. Buang duri ikan dengan teliti.</li>
+   <li>Kenalkan satu bahan baru tiap 3 hari agar sumber reaksi mudah dilacak.</li>
+   <li>Utamakan sumber zat besi (hati, daging merah, ikan, telur, tempe) karena cadangan zat besi bayi menurun setelah 6 bulan.</li>
+   <li>Hindari makanan bulat keras yang mudah menyumbat (kacang utuh, anggur utuh, potongan wortel mentah).</li>
+   <li>Simpan sisa makanan di kulkas maksimal 24 jam; jangan panaskan ulang lebih dari sekali.</li>
+  </ul></div>
+  <div class="box"><h3>Angka kecukupan gizi harian</h3>
+   <table><thead><tr><th>Zat gizi</th><th>6–11 bulan</th><th>1–3 tahun</th></tr></thead><tbody>
+    <tr><td>Energi</td><td>800 kkal</td><td>1.350 kkal</td></tr><tr><td>Protein</td><td>15 gr</td><td>20 gr</td></tr><tr><td>Lemak</td><td>35 gr</td><td>45 gr</td></tr><tr><td>Karbohidrat</td><td>105 gr</td><td>215 gr</td></tr><tr><td>Zat besi</td><td>11 mg</td><td>7 mg</td></tr>
+   </tbody></table>
+   <p class="meta">Sumber: AKG Permenkes No. 28 Tahun 2019. Pada 6–11 bulan, sebagian kebutuhan masih dipenuhi dari ASI.</p>
+  </div>
+ </div>
+ <p class="meta" style="margin-top:18px">Nilai gizi tiap resep adalah estimasi dari tabel komposisi pangan per 100 gr bahan (berat mentah) dan bisa berbeda dengan kenyataan. Ilustrasi hanya gambaran. Aplikasi ini bukan pengganti saran dokter anak atau ahli gizi.</p>
+</section>
+</main>
+<footer class="wrap meta" style="padding-bottom:calc(30px + env(safe-area-inset-bottom))"><img class="efl" src="data:image/jpeg;base64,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" alt="">Copyright © 2026 @Elfelio</footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(40,18,6,.55);display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow-y:auto;z-index:20}
+.ov.on{display:flex}
+.md{background:var(--bg);border-radius:26px;max-width:780px;width:100%;padding:22px;position:relative;animation:pop .3s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.92) translateY(10px)}to{opacity:1;transform:none}}
+.md .close{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-size:20px;font-weight:900;z-index:2}
+.hero{border-radius:20px;overflow:hidden;margin:-6px -6px 14px;background:var(--t,var(--soft))}
+.hero svg{display:block;width:100%;max-height:260px}
+.md h2{font-size:clamp(24px,4vw,32px);color:var(--head)}
+.nut{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:16px 0}
+.nut div{background:var(--soft);border-radius:16px;padding:10px}
+.nut b{display:block;font-size:20px;font-family:Fredoka}.nut span{font-size:12px;color:var(--mut)}
+.nut i{display:block;height:6px;border-radius:3px;background:light-dark(#f4ddd0,#3b2c22);margin-top:6px}.nut i u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,var(--or),var(--mango))}
+.md h3{font-size:20px;margin:16px 0 6px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ing{list-style:none;padding:0;margin:0}.ing li{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.ing li span:first-child{display:flex;gap:8px;align-items:center}.sw{width:12px;height:12px;border-radius:50%;flex:none}
+.md ol{padding-left:22px;margin:0}.md ol li{margin:8px 0}
+.tm{margin-left:6px;border:0;border-radius:999px;background:var(--soft);color:light-dark(#c4471a,#ffab85);font-weight:800;font-size:13px;padding:3px 10px;min-height:30px}
+.por{display:inline-flex;border:2px solid var(--line);border-radius:999px;overflow:hidden;font-family:Nunito}
+.por button{border:0;background:none;padding:4px 12px;font-weight:800;font-size:14px;min-height:34px}.por button.on{background:var(--or);color:#fff}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;align-items:center}.acts select{width:auto}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:14px;font-weight:800;display:none;z-index:40}
+.timer{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:35;display:none;align-items:center;gap:12px;background:var(--avo);color:light-dark(#fff,#12200f);padding:10px 10px 10px 16px;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-weight:800}
+.timer.on{display:flex;animation:up .3s both}.timer.done{background:var(--or);color:#fff;animation:shake .5s 3}
+@keyframes shake{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.timer b{font-family:Fredoka;font-size:24px}.timer button{min-height:40px;border-radius:12px;border:0;padding:6px 12px;font-weight:800;background:rgba(255,255,255,.25);color:inherit}
+@media(max-width:600px){.nut{grid-template-columns:repeat(3,minmax(0,1fr))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gB" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset=".22" stop-color="#fff" stop-opacity=".28"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".32"/></linearGradient>
+<linearGradient id="gR" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".2"/></linearGradient>
+<linearGradient id="gW" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b9ab98" stop-opacity=".55"/><stop offset=".45" stop-color="#b9ab98" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity=".2"/></linearGradient>
+<radialGradient id="gF" cx=".42" cy=".35" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a2410" stop-opacity=".3"/></radialGradient>
+<radialGradient id="gP" cx=".5" cy=".4" r=".65"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#cdbfae" stop-opacity=".35"/></radialGradient>
+<radialGradient id="gS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a2410" stop-opacity=".32"/><stop offset="1" stop-color="#3a2410" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBall" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></radialGradient>
+<linearGradient id="gT" x1="0" x2="0" y1="0" y2="1"><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".22"/></linearGradient>
+<linearGradient id="gM" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c3cad2"/><stop offset=".6" stop-color="#f1f3f5"/><stop offset="1" stop-color="#9ea7b2"/></linearGradient>
+</defs></svg>
+<div class="ov" id="ov"><div class="md" id="md" role="dialog" aria-modal="true"></div></div>
+<div class="timer" id="timer"><div><div class="meta" style="color:inherit;opacity:.85" id="tmL"></div><b id="tmT">00:00</b></div><button id="tmX">Stop</button></div>
+<div class="toast" id="toast"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const r1=x=>Math.round(x*10)/10;
+/* Komposisi per 100 gr bahan mentah (estimasi): e=kkal p=protein l=lemak k=karbo fe=zat besi mg */
+const ING={
+beras:{n:'Beras putih',e:357,p:8.4,l:1.7,k:77.1,fe:1.8,c:'#efe4cc'},
+berasMerah:{n:'Beras merah',e:352,p:7.3,l:.9,k:76.2,fe:4.2,c:'#b9805a'},
+kentang:{n:'Kentang',e:77,p:2,l:.1,k:17,fe:.8,c:'#e6cb8a'},
+ubi:{n:'Ubi jalar oranye',e:86,p:1.6,l:.1,k:20,fe:.6,c:'#f0a04b'},
+oat:{n:'Oat',e:389,p:16.9,l:6.9,k:66.3,fe:4.7,c:'#d8c39a',a:'Gluten'},
+makaroni:{n:'Makaroni',e:371,p:13,l:1.5,k:75,fe:1.3,c:'#f3d27a',a:'Gluten'},
+ayam:{n:'Daging ayam',e:120,p:22.5,l:2.6,k:0,fe:.4,c:'#f1c9a5'},
+hati:{n:'Hati ayam',e:119,p:16.9,l:4.8,k:.7,fe:9,c:'#8c3b2b'},
+sapi:{n:'Daging sapi',e:201,p:18.8,l:14,k:0,fe:2.6,c:'#a4473a'},
+salmon:{n:'Ikan salmon',e:208,p:20,l:13,k:0,fe:.3,c:'#f59a7c',a:'Ikan'},
+kakap:{n:'Ikan kakap',e:100,p:20.5,l:1.3,k:0,fe:.2,c:'#efdccd',a:'Ikan'},
+kembung:{n:'Ikan kembung',e:125,p:21.3,l:3.4,k:0,fe:1,c:'#8f9ea8',a:'Ikan'},
+telur:{n:'Telur ayam',e:143,p:12.6,l:9.5,k:.7,fe:1.8,c:'#ffd23f',a:'Telur'},
+tahu:{n:'Tahu',e:80,p:10.9,l:4.7,k:.8,fe:3.4,c:'#f5eedd',a:'Kedelai'},
+tempe:{n:'Tempe',e:201,p:20.8,l:8.8,k:13.5,fe:4,c:'#d6b77e',a:'Kedelai'},
+kacangMerah:{n:'Kacang merah rebus',e:127,p:8.7,l:.5,k:22.8,fe:2.9,c:'#8e2f2f'},
+wortel:{n:'Wortel',e:41,p:.9,l:.2,k:9.6,fe:.3,c:'#f28c28'},
+bayam:{n:'Bayam',e:23,p:2.9,l:.4,k:3.6,fe:2.7,c:'#3f7d2a'},
+brokoli:{n:'Brokoli',e:34,p:2.8,l:.4,k:6.6,fe:.7,c:'#4f9a3a'},
+labuKuning:{n:'Labu kuning',e:26,p:1,l:.1,k:6.5,fe:.8,c:'#f6a623'},
+labuSiam:{n:'Labu siam',e:19,p:.8,l:.1,k:4.5,fe:.3,c:'#b8d68a'},
+buncis:{n:'Buncis',e:31,p:1.8,l:.2,k:7,fe:1,c:'#6aa84f'},
+tomat:{n:'Tomat',e:18,p:.9,l:.2,k:3.9,fe:.3,c:'#e0442f'},
+kacangPolong:{n:'Kacang polong',e:81,p:5.4,l:.4,k:14.5,fe:1.5,c:'#7cbf4a'},
+jagung:{n:'Jagung manis',e:86,p:3.3,l:1.4,k:19,fe:.5,c:'#f7d046'},
+minyak:{n:'Minyak zaitun',e:884,p:0,l:100,k:0,fe:0,c:'#c9b54a'},
+mentega:{n:'Mentega tawar (unsalted)',e:717,p:.9,l:81,k:.1,fe:0,c:'#f5e08a',a:'Susu sapi'},
+santan:{n:'Santan',e:230,p:2.3,l:24,k:6,fe:1.6,c:'#f4f1ea'},
+keju:{n:'Keju',e:403,p:25,l:33,k:1.3,fe:.7,c:'#ffc94a',a:'Susu sapi'},
+asi:{n:'ASI / susu formula',e:70,p:1,l:4.4,k:6.9,fe:.05,c:'#fbf3e6'},
+alpukat:{n:'Alpukat',e:160,p:2,l:14.7,k:8.5,fe:.6,c:'#86a83c'},
+pisang:{n:'Pisang',e:89,p:1.1,l:.3,k:22.8,fe:.3,c:'#f5d76e'},
+pepaya:{n:'Pepaya',e:43,p:.5,l:.3,k:10.8,fe:.3,c:'#f79a4d'},
+apel:{n:'Apel',e:52,p:.3,l:.2,k:13.8,fe:.1,c:'#d9534f'},
+pir:{n:'Pir',e:57,p:.4,l:.1,k:15,fe:.2,c:'#c8d96f'},
+mangga:{n:'Mangga',e:60,p:.8,l:.4,k:15,fe:.2,c:'#ffb627'},
+buahNaga:{n:'Buah naga merah',e:60,p:1.2,l:0,k:13,fe:.7,c:'#d6336c'},
+melon:{n:'Melon',e:34,p:.8,l:.2,k:8.2,fe:.2,c:'#b5e08a'},
+tepungBeras:{n:'Tepung beras',e:364,p:7,l:.5,k:80,fe:.8,c:'#f4f0e8'},
+roti:{n:'Roti tawar gandum',e:247,p:13,l:3.4,k:41,fe:2.5,c:'#e3b778',a:'Gluten'},
+mie:{n:'Mi telur',e:371,p:14,l:4,k:71,fe:1.8,c:'#f5d77a',a:'Gluten'},
+susu:{n:'Susu sapi UHT plain',e:61,p:3.2,l:3.3,k:4.8,fe:0,c:'#fbfaf5',a:'Susu sapi'},
+udang:{n:'Udang',e:99,p:24,l:.3,k:.2,fe:.5,c:'#ff9a76',a:'Krustasea'},
+yogurt:{n:'Yogurt plain (tanpa gula)',e:61,p:3.5,l:3.3,k:4.7,fe:.1,c:'#fbf8f2',a:'Susu sapi'}
+};
+const STG={'6':{l:'6 bulan',f:.6,tx:'Puree halus / bubur saring',w:10},'7-8':{l:'7–8 bulan',f:.8,tx:'Bubur kasar / lumat',w:7},'9-11':{l:'9–11 bulan',f:1,tx:'Nasi tim / cincang halus',w:5},'12+':{l:'12+ bulan',f:1.3,tx:'Makanan keluarga, potong kecil',w:3},'2-3th':{l:'2–3 tahun',f:1,tx:'Bekal: potongan seukuran gigitan',w:2},'4-6th':{l:'4–6 tahun',f:1,tx:'Bekal TK: porsi kecil, mudah dimakan sendiri',w:2},'7-8th':{l:'7–8 tahun',f:1,tx:'Bekal SD: porsi makan siang',w:2}};
+const SK=Object.keys(STG);
+const AKG={bayi:{e:800,p:15,l:35,k:105,fe:11,l2:'6–11 bulan'},balita:{e:1350,p:20,l:45,k:215,fe:7,l2:'1–3 tahun'},tk:{e:1400,p:25,l:50,k:220,fe:10,l2:'4–6 tahun'},sd:{e:1650,p:40,l:55,k:250,fe:10,l2:'7–9 tahun'}};
+const akgOf=u=>u==='4-6th'?AKG.tk:u==='7-8th'?AKG.sd:(u==='12+'||u==='2-3th')?AKG.balita:AKG.bayi;
+
+/* ---------- Generator resep ---------- */
+const CN={beras:['Bubur Saring','Bubur Lumat','Nasi Tim','Nasi Lembek'],berasMerah:['Bubur Saring Beras Merah','Bubur Lumat Beras Merah','Nasi Tim Beras Merah','Nasi Lembek Beras Merah'],kentang:['Puree Kentang','Kentang Lumat','Kentang Tumbuk','Kentang Kukus'],ubi:['Puree Ubi','Ubi Lumat','Ubi Tumbuk','Ubi Kukus'],oat:['Bubur Oat Halus','Bubur Oat','Oat Tim','Oat Lembek'],makaroni:['','','Makaroni Lembut','Makaroni Kukus']};
+const PN={ayam:'Ayam',hati:'Hati Ayam',sapi:'Daging Sapi',salmon:'Salmon',kakap:'Kakap',kembung:'Ikan Kembung',telur:'Telur',tahu:'Tahu',tempe:'Tempe',kacangMerah:'Kacang Merah'};
+const VN={wortel:'Wortel',bayam:'Bayam',brokoli:'Brokoli',labuKuning:'Labu Kuning',labuSiam:'Labu Siam',buncis:'Buncis',tomat:'Tomat',kacangPolong:'Kacang Polong',jagung:'Jagung'};
+const CG={beras:20,berasMerah:20,kentang:60,ubi:60,oat:15,makaroni:20};
+const PG={ayam:25,hati:20,sapi:25,salmon:25,kakap:30,kembung:25,telur:30,tahu:35,tempe:25,kacangMerah:30};
+const FG={minyak:3,mentega:4,santan:15};
+const CT={beras:40,berasMerah:50,kentang:25,ubi:25,oat:15,makaroni:25};
+
+function mainSteps(b,s){
+ const [[c,cg],[p,pg],[v,vg],[ft,fg]]=b, st=STG[s], L=[];
+ const cn=ING[c].n.toLowerCase(), pn=ING[p].n.toLowerCase(), vn=ING[v].n.toLowerCase();
+ if(c==='beras'||c==='berasMerah')L.push(`Cuci ${cg} gr ${cn}, masak dengan ±${cg*st.w} ml air atau kaldu ayam tanpa garam hingga menjadi ${s==='6'||s==='7-8'?'bubur':'nasi tim lembut'} (±${CT[c]} menit, aduk sesekali).`);
+ else if(c==='oat')L.push(`Masak ${cg} gr oat dengan ±${cg*8} ml air sambil diaduk ±5 menit hingga lembut.`);
+ else if(c==='makaroni')L.push(`Rebus ${cg} gr makaroni ±12–15 menit sampai sangat lunak, tiriskan.`);
+ else L.push(`Kupas ${cg} gr ${cn}, potong dadu, kukus ±15 menit hingga sangat empuk.`);
+ if(p==='kacangMerah')L.push(`Rendam kacang merah semalam, rebus ±60 menit hingga empuk. Ambil ${pg} gr${s==='6'||s==='7-8'?', kupas kulit arinya':''}.`);
+ else if(ING[p].a==='Ikan')L.push(`Kukus ${pg} gr ${pn} ±10 menit hingga matang, lalu buang semua duri dengan teliti.`);
+ else if(p==='telur')L.push(`Rebus telur ±10 menit hingga matang sempurna (jangan setengah matang), ambil ±${pg} g.`);
+ else if(p==='tahu'||p==='tempe')L.push(`Kukus ${pg} gr ${pn} ±10 menit.`);
+ else L.push(`Rebus ${pg} gr ${pn} hingga matang sempurna dan empuk (±20 menit). Air rebusan bisa dipakai sebagai kaldu.`);
+ L.push(`Kukus atau rebus ${vg} gr ${vn} hingga lunak.`);
+ L.push(ft==='santan'?`Masukkan ${fg} ml santan ke bubur/karbohidrat, aduk sampai mendidih sebentar.`:`Tambahkan ${fg} gr ${ING[ft].n.toLowerCase()} sebagai lemak tambahan untuk energi.`);
+ L.push({'6':'Blender semua bahan dengan sedikit kaldu atau ASI, lalu saring hingga sangat halus tanpa gumpalan.','7-8':'Haluskan kasar dengan garpu atau blender sebentar, masih ada tekstur lembut.','9-11':'Cincang halus lauk dan sayur, campurkan dengan karbohidratnya.','12+':'Potong lauk dan sayur seukuran gigitan kecil, sajikan bersama karbohidratnya.'}[s]);
+ L.push(s==='12+'?'Sajikan hangat. Bumbu ringan (bawang, sedikit garam) boleh mulai dikenalkan.':'Sajikan hangat tanpa gula dan garam tambahan.');
+ return L;
+}
+const R=[]; const seen=new Set();
+const C=Object.keys(CN),P=Object.keys(PN),V=Object.keys(VN),FT=Object.keys(FG);
+for(let i=0;R.length<150;i++){
+ const c=C[i%6],p=P[Math.floor(i/6)%10],v=V[(i+Math.floor(i/60))%9];
+ let s=SK[(i+Math.floor(i/6))%4]; if(c==='makaroni'&&(s==='6'||s==='7-8'))s='9-11';
+ const nm=CN[c][SK.indexOf(s)]+' '+PN[p]+' '+VN[v];
+ if(seen.has(nm))continue; seen.add(nm);
+ const f=STG[s].f, ft=FT[i%3], g=x=>Math.max(1,Math.round(x*f));
+ const b=[[c,g(CG[c])],[p,g(PG[p])],[v,g(v==='bayam'?15:20)],[ft,g(FG[ft])]];
+ R.push({nama:nm,usia:s,kat:'Menu utama',bahan:b,langkah:mainSteps(b,s),waktu:CT[c]+(p==='kacangMerah'?60:10)});
+}
+const FR=['alpukat','pisang','pepaya','apel','pir','mangga','buahNaga','melon'];
+const fprep=k=>(k==='apel'||k==='pir')?`Kupas ${ING[k].n.toLowerCase()}, buang biji, potong lalu kukus 8–10 menit hingga lunak.`:`Kupas ${ING[k].n.toLowerCase()} dan buang bijinya.`;
+FR.forEach(k=>R.push({nama:'Puree '+ING[k].n,usia:'6',kat:'Puree buah',bahan:[[k,50]],langkah:[fprep(k),'Haluskan dengan garpu atau blender. Tambahkan sedikit ASI bila terlalu kental.','Sajikan segera, 1–3 sdm untuk awal pengenalan.'],waktu:(k==='apel'||k==='pir')?15:5}));
+let fi=0;
+for(let a=0;a<FR.length;a++)for(let b2=a+1;b2<FR.length;b2++){
+ const x=FR[a],y=FR[b2],s=fi++%2?'7-8':'6';
+ R.push({nama:(s==='6'?'Puree ':'Lumatan ')+ING[x].n+' & '+ING[y].n,usia:s,kat:'Puree buah',bahan:[[x,30],[y,30]],langkah:[fprep(x),fprep(y),s==='6'?'Blender kedua buah hingga halus dan lembut.':'Lumat dengan garpu, biarkan sedikit bertekstur.','Sajikan sebagai selingan. Buah yang sudah dihaluskan sebaiknya habis dalam 1 jam.'],waktu:10});
+}
+const SN=[
+['Pancake Pisang Oat','9-11',[['pisang',50],['oat',20],['telur',25],['mentega',3]],['Lumatkan pisang, campur dengan oat dan telur kocok.','Panaskan wajan anti lengket dengan sedikit mentega.','Tuang 1 sdm adonan, masak dengan api kecil 2 menit per sisi hingga matang.','Potong memanjang agar mudah digenggam.'],15],
+['Nugget Ayam Wortel Kukus','9-11',[['ayam',50],['wortel',20],['oat',10],['telur',15]],['Haluskan ayam mentah bersama wortel parut, oat, dan telur.','Ratakan di loyang kecil beralas daun pisang atau kertas roti.','Kukus ±25 menit hingga matang, dinginkan, potong stik.'],35],
+['Perkedel Kentang Tahu Kukus','9-11',[['kentang',60],['tahu',30],['telur',15]],['Kukus kentang lalu haluskan.','Hancurkan tahu, campur dengan kentang dan telur.','Bentuk bulat pipih, kukus ±15 menit.'],30],
+['Omelet Bayam Keju','9-11',[['telur',50],['bayam',15],['keju',8],['mentega',3]],['Rebus bayam sebentar, cincang halus.','Kocok telur dengan bayam dan keju parut.','Masak dengan sedikit mentega api kecil hingga benar-benar matang, potong stik.'],10],
+['Bola-bola Daging Brokoli','12+',[['sapi',40],['brokoli',20],['oat',10],['telur',10]],['Cincang halus brokoli, campur dengan daging giling, oat, dan telur.','Bentuk bola kecil sebesar kelereng besar.','Kukus ±20 menit hingga matang sempurna. Belah dua sebelum diberikan.'],30],
+['Kolak Labu Ubi Santan Tanpa Gula','9-11',[['labuKuning',40],['ubi',40],['santan',20]],['Potong dadu labu kuning dan ubi.','Rebus dengan 100 ml air hingga empuk.','Masukkan santan, didihkan sebentar sambil diaduk. Lumatkan sesuai tekstur anak.'],25],
+['Stik Ubi Panggang','9-11',[['ubi',70],['mentega',3]],['Potong ubi bentuk stik seukuran jari orang dewasa.','Kukus 10 menit, olesi sedikit mentega.','Panggang 180°C ±15 menit hingga lembut di dalam.'],30],
+['Tahu Kukus Wortel','9-11',[['tahu',50],['wortel',15],['telur',15]],['Hancurkan tahu, campur dengan wortel parut dan telur.','Tuang ke cetakan kecil.','Kukus ±15 menit, potong kotak.'],20],
+['Muffin Pisang Oat Tanpa Gula','12+',[['pisang',50],['oat',25],['telur',25],['mentega',5]],['Lumatkan pisang, campur oat, telur, dan mentega leleh.','Tuang ke cetakan muffin mini.','Panggang 170°C ±18 menit hingga matang.'],30],
+['Stik Tempe Panggang','9-11',[['tempe',40],['minyak',3]],['Kukus tempe 10 menit, potong stik.','Olesi sedikit minyak zaitun.','Panggang atau masak di wajan anti lengket hingga keemasan namun tidak keras.'],20],
+['Bakso Ikan Kakap Kukus','12+',[['kakap',50],['telur',10],['oat',5]],['Haluskan fillet kakap tanpa duri bersama telur dan oat.','Bentuk bulatan kecil.','Kukus atau rebus ±10 menit hingga mengapung dan matang. Belah sebelum diberikan.'],25],
+['Stik Brokoli Keju Panggang','12+',[['brokoli',40],['keju',10],['telur',15]],['Kukus brokoli, cincang halus.','Campur dengan keju parut dan telur, bentuk stik.','Panggang 180°C ±15 menit.'],25],
+['Kentang Wedges Panggang','12+',[['kentang',70],['minyak',3]],['Potong kentang bentuk wedges, kukus 10 menit.','Olesi minyak zaitun.','Panggang 200°C ±20 menit hingga renyah di luar, lembut di dalam.'],35],
+['Telur Dadar Gulung Wortel','12+',[['telur',50],['wortel',15],['minyak',3]],['Kocok telur dengan wortel parut halus.','Dadar tipis di wajan anti lengket berminyak sedikit.','Gulung dan potong-potong saat masih hangat.'],10],
+['Smoothie Alpukat Pisang ASI','9-11',[['alpukat',30],['pisang',30],['asi',60]],['Kerok alpukat dan kupas pisang.','Blender bersama ASI atau susu formula hingga lembut.','Sajikan dengan gelas latihan (training cup).'],5]
+];
+const SN2=[
+['Bubur Sumsum Santan Tanpa Gula','7-8',[['tepungBeras',15],['santan',20],['asi',40]],['Larutkan tepung beras dengan ±80 ml air dan santan, aduk rata.','Masak dengan api kecil sambil terus diaduk ±8 menit hingga meletup dan matang.','Dinginkan sebentar, tambahkan ASI/susu formula saat sudah hangat.'],15],
+['Yogurt Pisang Lumat','7-8',[['yogurt',50],['pisang',30]],['Lumatkan pisang matang dengan garpu.','Campur dengan yogurt plain tanpa gula.','Sajikan segera, bisa ditambah ASI bila terlalu kental.'],5],
+['Yogurt Mangga Lembut','7-8',[['yogurt',50],['mangga',30]],['Kupas mangga, haluskan.','Aduk bersama yogurt plain.','Sajikan dingin atau suhu ruang.'],5],
+['Lumatan Tahu Sutra Pisang','7-8',[['tahu',30],['pisang',30]],['Kukus tahu 10 menit, dinginkan.','Blender tahu dengan pisang hingga lembut seperti puding.','Sajikan sebagai selingan sore.'],15],
+['Puding Alpukat Yogurt','7-8',[['alpukat',30],['yogurt',40]],['Kerok daging alpukat matang.','Blender bersama yogurt hingga lembut.','Sajikan segera agar tidak menghitam.'],5],
+['Oat Pisang Bites Panggang','9-11',[['oat',20],['pisang',40]],['Lumatkan pisang, campur dengan oat, diamkan 5 menit.','Bentuk bulatan kecil pipih di loyang beralas kertas roti.','Panggang 170°C ±15 menit hingga set namun tetap lembut.'],25],
+['Bolu Kukus Pisang','9-11',[['pisang',40],['tepungBeras',20],['telur',25]],['Kocok telur, campur pisang lumat dan tepung beras.','Tuang ke cetakan kecil.','Kukus ±15 menit hingga matang (tusuk lidi bersih).'],25],
+['Kue Lumpur Labu Kuning Kukus','12+',[['labuKuning',40],['tepungBeras',15],['telur',15],['santan',15]],['Kukus dan haluskan labu kuning.','Campur dengan telur, tepung beras, dan santan hingga licin.','Tuang ke cetakan kecil, kukus ±15 menit.'],30],
+['Stik Wortel Kukus Mentega','9-11',[['wortel',50],['mentega',2]],['Potong wortel bentuk stik seukuran jari orang dewasa.','Kukus ±12 menit sampai bisa ditekan hancur dengan jari.','Olesi sedikit mentega tawar.'],15],
+['Stik Labu Kuning Panggang','9-11',[['labuKuning',60],['minyak',2]],['Potong labu kuning bentuk stik.','Olesi minyak zaitun tipis.','Panggang 190°C ±18 menit hingga empuk.'],25],
+['Brokoli Kukus Finger Food','9-11',[['brokoli',40],['minyak',2]],['Potong brokoli per kuntum dengan batang sebagai pegangan.','Kukus ±7 menit hingga sangat empuk.','Beri sedikit minyak zaitun.'],10],
+['Telur Kukus Keju','9-11',[['telur',50],['keju',6]],['Kocok telur dengan 50 ml air matang/kaldu tanpa garam, saring.','Tambahkan keju parut, tuang ke mangkuk tahan panas.','Kukus dengan api kecil ±12 menit hingga matang dan lembut.'],15],
+['Nugget Tempe Wortel Kukus','9-11',[['tempe',40],['wortel',15],['telur',10]],['Kukus tempe 10 menit, haluskan.','Campur wortel parut dan telur, bentuk nugget.','Kukus ±15 menit, lalu panggang sebentar bila ingin lebih kering.'],30],
+['Perkedel Jagung Kukus','12+',[['jagung',40],['telur',15],['tepungBeras',10]],['Blender kasar jagung pipil agar tidak ada biji utuh.','Campur telur dan tepung beras.','Bentuk pipih, kukus ±15 menit.'],25],
+['Bola Ubi Keju','9-11',[['ubi',60],['keju',8]],['Kukus ubi lalu haluskan.','Bentuk bola kecil dengan potongan keju di tengahnya.','Panggang 180°C ±10 menit atau sajikan langsung.'],25],
+['Pancake Labu Kuning Oat','9-11',[['labuKuning',40],['oat',15],['telur',25]],['Kukus dan haluskan labu kuning.','Campur dengan oat dan telur.','Masak 1 sdm adonan di wajan anti lengket api kecil, 2 menit per sisi.'],20],
+['Mini Frittata Bayam Tomat','12+',[['telur',50],['bayam',10],['tomat',15]],['Cincang bayam dan tomat tanpa biji.','Kocok bersama telur, tuang ke cetakan muffin mini.','Panggang 180°C ±15 menit hingga matang.'],25],
+['Rolade Ayam Wortel Kukus','12+',[['ayam',50],['wortel',10],['telur',15]],['Haluskan ayam dengan wortel parut dan sebagian telur.','Buat dadar tipis dari sisa telur, ratakan adonan ayam, gulung.','Kukus ±20 menit, potong-potong.'],35],
+['Stik Salmon Oat Panggang','12+',[['salmon',40],['oat',10],['telur',10]],['Haluskan salmon tanpa duri dengan telur.','Bentuk stik, gulingkan di oat.','Panggang 190°C ±12 menit hingga matang.'],25],
+['Bola Kentang Keju','9-11',[['kentang',60],['keju',8],['mentega',3]],['Kukus kentang lalu tumbuk dengan mentega.','Campur keju parut, bentuk bola kecil.','Sajikan hangat.'],25],
+['Smoothie Pepaya Yogurt','9-11',[['pepaya',40],['yogurt',50]],['Potong pepaya matang.','Blender bersama yogurt hingga lembut.','Sajikan dengan gelas latihan.'],5],
+['Smoothie Buah Naga Pisang','9-11',[['buahNaga',30],['pisang',30],['asi',60]],['Kupas buah naga dan pisang.','Blender bersama ASI atau susu formula.','Sajikan segera.'],5],
+['Es Lilin Yogurt Buah','12+',[['yogurt',50],['buahNaga',20],['mangga',20]],['Haluskan buah, campur dengan yogurt.','Tuang ke cetakan es lilin.','Bekukan minimal 4 jam. Bagus untuk gusi yang sedang tumbuh gigi; selalu diawasi.'],10],
+['Kroket Kentang Ayam Panggang','12+',[['kentang',60],['ayam',25],['telur',10],['oat',10]],['Kukus kentang, tumbuk. Rebus ayam, cincang halus.','Campur kentang, ayam, dan telur, bentuk kroket, gulingkan di oat.','Panggang 190°C ±15 menit hingga keemasan.'],40]
+];
+SN.push(...SN2);
+SN.forEach(([nama,usia,bahan,langkah,waktu])=>R.push({nama,usia,kat:'Camilan & finger food',bahan,langkah,waktu}));
+const BKB='Bumbu boleh: bawang putih/merah, daun bawang, dan sedikit garam atau kecap (secukupnya, jangan asin).';
+const BK=[
+['Nasi Kepal Ayam Wortel','2-3th',[['beras',50],['ayam',30],['wortel',15],['minyak',3]],['Masak nasi pulen. Rebus ayam, suwir halus; kukus wortel, cincang.','Tumis ayam dan wortel dengan sedikit minyak dan bawang putih.','Campur ke nasi hangat, kepal kecil-kecil seukuran bola pingpong.'],30],
+['Pancake Pisang Mini Bekal','2-3th',[['pisang',50],['oat',20],['telur',25],['mentega',3]],['Lumatkan pisang, campur oat dan telur.','Masak 1 sdm adonan di wajan anti lengket, 2 menit per sisi.','Dinginkan sebelum masuk kotak bekal agar tidak berembun.'],15,1],
+['Bola Nasi Salmon Keju','2-3th',[['beras',50],['salmon',30],['keju',8]],['Kukus salmon, buang duri, suwir.','Campur dengan nasi hangat dan keju parut.','Bentuk bola, panggang sebentar di teflon agar kulitnya set.'],25],
+['Makaroni Schotel Mini','2-3th',[['makaroni',30],['ayam',25],['telur',25],['keju',8],['susu',30]],['Rebus makaroni hingga lunak; rebus ayam lalu cincang.','Kocok telur dengan susu, campur makaroni, ayam, dan keju.','Tuang ke cetakan muffin, panggang 180°C ±20 menit.'],40],
+['Roti Gulung Telur Keju','2-3th',[['roti',30],['telur',30],['keju',8],['mentega',3]],['Pipihkan roti tawar tanpa kulit dengan rolling pin.','Buat orak-arik telur matang, beri keju, letakkan di atas roti, gulung.','Panggang di teflon bermentega, potong dua.'],15],
+['Nugget Ayam Sayur Panggang','2-3th',[['ayam',50],['wortel',15],['brokoli',10],['oat',15],['telur',15]],['Haluskan ayam, wortel, brokoli, dan setengah telur; beri sedikit bawang putih.','Kukus adonan 20 menit, dinginkan, potong.','Celup sisa telur, gulingkan di oat, panggang 200°C ±12 menit.'],45],
+['Tahu Bakso Kukus','2-3th',[['tahu',40],['ayam',25],['telur',10]],['Belah tahu, keruk sedikit bagian tengah.','Isi dengan ayam cincang yang dicampur telur dan bawang putih.','Kukus ±20 menit hingga matang.'],30],
+['Kentang Panggang Keju','2-3th',[['kentang',80],['keju',8],['minyak',3]],['Potong kentang dadu, kukus 10 menit.','Aduk dengan minyak, panggang 200°C ±20 menit.','Taburi keju parut saat masih panas.'],35,1],
+['Buah Potong Pelangi','2-3th',[['melon',30],['mangga',30],['buahNaga',30],['apel',30]],['Potong semua buah dadu kecil (apel diiris tipis).','Susun berwarna-warni di kotak bekal bersekat.','Simpan dingin; tusuk gigi tidak dipakai untuk balita.'],10,1],
+['Mie Goreng Sayur Rendah Garam','2-3th',[['mie',40],['ayam',25],['buncis',15],['wortel',15],['minyak',4]],['Rebus mi telur, tiriskan, potong pendek.','Tumis bawang putih, ayam, dan sayur hingga matang.','Masukkan mi, bumbui sangat sedikit kecap, aduk rata.'],25],
+['Sandwich Alpukat Telur','2-3th',[['roti',40],['alpukat',30],['telur',30]],['Rebus telur hingga matang, cincang.','Lumatkan alpukat, campur dengan telur.','Oles di roti, tutup, potong bentuk segitiga kecil.'],15],
+['Yogurt Parfait Oat Buah','2-3th',[['yogurt',80],['oat',15],['pisang',30]],['Panggang oat sebentar di teflon kering hingga harum.','Susun yogurt, pisang, dan oat di wadah bertutup.','Simpan dengan ice gel.'],10,1],
+['Nasi Goreng Ayam Sayur Bekal','4-6th',[['beras',70],['ayam',35],['telur',25],['wortel',15],['kacangPolong',15],['minyak',5]],['Pakai nasi dingin/sisa semalam agar tidak lembek.','Tumis bawang, orak-arik telur, masukkan ayam dan sayur hingga matang.','Masukkan nasi, beri sedikit garam/kecap, aduk rata.'],25],
+['Onigiri Salmon Jagung','4-6th',[['beras',70],['salmon',35],['jagung',15]],['Kukus salmon, buang duri, suwir; rebus jagung pipil.','Campur nasi hangat dengan sedikit garam.','Isi tengah nasi dengan salmon dan jagung, bentuk segitiga.'],30],
+['Makaroni Saus Tomat Daging','4-6th',[['makaroni',50],['sapi',35],['tomat',40],['minyak',4]],['Rebus makaroni.','Tumis bawang dan daging giling, masukkan tomat cincang, masak hingga kental.','Campur dengan makaroni.'],30],
+['Chicken Katsu Oat Panggang','4-6th',[['ayam',60],['oat',20],['telur',20],['beras',60],['brokoli',20]],['Pipihkan dada ayam, bumbui bawang putih dan sedikit garam.','Celup telur, balur oat, panggang 200°C ±18 menit.','Sajikan dengan nasi dan brokoli kukus.'],35],
+['Udang Tumis Brokoli & Nasi','4-6th',[['beras',70],['udang',40],['brokoli',30],['minyak',4]],['Kupas udang, buang kotoran punggung, potong kecil.','Tumis bawang putih, udang, dan brokoli hingga matang.','Sajikan dengan nasi.'],25],
+['Perkedel Kentang Daging Panggang','4-6th',[['kentang',80],['sapi',30],['telur',20]],['Kukus kentang, haluskan; tumis daging giling hingga matang.','Campur kentang, daging, telur, dan daun bawang.','Bentuk pipih, panggang 200°C ±15 menit.'],40],
+['Roti Pizza Mini Sayur','4-6th',[['roti',40],['tomat',30],['keju',15],['jagung',15],['ayam',20]],['Oles roti dengan tomat cincang yang sudah ditumis.','Tabur ayam suwir, jagung, dan keju.','Panggang 180°C ±10 menit, potong empat.'],20],
+['Telur Dadar Gulung Sayur Bekal','4-6th',[['telur',60],['wortel',15],['bayam',10],['beras',70],['minyak',4]],['Kocok telur dengan wortel parut dan bayam cincang.','Dadar tipis bertahap sambil digulung.','Potong dan sajikan dengan nasi.'],20],
+['Bento Tempe Buncis','4-6th',[['beras',70],['tempe',40],['buncis',20],['minyak',4]],['Potong tempe, kukus 10 menit.','Panggang/tumis tempe dengan bawang putih hingga kecokelatan.','Tumis buncis, susun dengan nasi di kotak bento.'],25],
+['Muffin Jagung Keju','4-6th',[['oat',30],['jagung',30],['telur',30],['keju',10],['susu',30]],['Blender oat hingga seperti tepung.','Campur dengan jagung, telur, susu, dan keju.','Tuang ke cetakan, panggang 180°C ±18 menit.'],30,1],
+['Smoothie Bowl Pisang Buah Naga','4-6th',[['pisang',60],['buahNaga',40],['yogurt',60],['oat',10]],['Blender pisang beku, buah naga, dan yogurt hingga kental.','Tuang ke wadah, taburi oat panggang.','Bawa dengan ice gel; habiskan sebelum jam istirahat kedua.'],10,1],
+['Roti Bakar Pisang Keju','4-6th',[['roti',40],['pisang',40],['keju',10],['mentega',4]],['Isi roti dengan irisan pisang dan keju.','Panggang di teflon bermentega hingga keemasan.','Potong kecil memanjang.'],10,1],
+['Nasi Ayam Teriyaki Rumahan','7-8th',[['beras',90],['ayam',60],['brokoli',30],['wortel',20],['minyak',5]],['Potong ayam dadu, tumis dengan bawang putih dan jahe.','Beri saus: 1 sdt kecap, sedikit madu, dan air; masak hingga mengental.','Sajikan dengan nasi, brokoli, dan wortel kukus.'],30],
+['Nasi Uduk Ayam Suwir','7-8th',[['beras',90],['santan',30],['ayam',50],['telur',30]],['Masak beras dengan santan, air, daun salam, dan sedikit garam.','Rebus ayam, suwir, tumis dengan bawang.','Buat telur dadar iris; susun di kotak bekal. Habiskan dalam 4 jam.'],45],
+['Sandwich Ayam Sayur','7-8th',[['roti',60],['ayam',50],['tomat',20],['keju',10]],['Rebus ayam, suwir halus.','Susun roti, ayam, irisan tomat, dan keju.','Panggang sebentar, potong dua.'],20],
+['Mie Ayam Bekal','7-8th',[['mie',60],['ayam',50],['bayam',20],['minyak',5]],['Rebus mi, tiriskan, aduk dengan sedikit minyak bawang.','Tumis ayam dadu dengan bawang dan sedikit kecap.','Rebus bayam sebentar; susun di atas mi.'],30],
+['Bento Ikan Kembung Crispy Panggang','7-8th',[['beras',90],['kembung',60],['oat',15],['telur',15],['buncis',30]],['Fillet ikan kembung, buang duri.','Celup telur, balur oat, panggang 200°C ±15 menit.','Sajikan dengan nasi dan tumis buncis.'],35],
+['Makaroni Bolognese','7-8th',[['makaroni',70],['sapi',50],['tomat',50],['wortel',20],['keju',10]],['Rebus makaroni.','Tumis bawang, daging giling, wortel parut, dan tomat hingga kental.','Campur, taburi keju.'],35],
+['Burrito Telur Roti Gulung','7-8th',[['roti',60],['telur',60],['tomat',20],['keju',10]],['Buat orak-arik telur dengan tomat cincang.','Letakkan di roti yang dipipihkan, beri keju, gulung.','Panggang sebentar, bungkus kertas roti.'],15],
+['Nasi Goreng Udang Jagung','7-8th',[['beras',90],['udang',50],['jagung',30],['telur',30],['minyak',5]],['Kupas dan potong udang.','Tumis bawang, telur, udang, dan jagung hingga matang.','Masukkan nasi dingin, bumbui sedikit garam, aduk rata.'],25],
+['Tahu Isi Ayam Kukus & Nasi','7-8th',[['beras',90],['tahu',60],['ayam',40],['wortel',15]],['Belah tahu, isi dengan ayam cincang dan wortel parut berbumbu.','Kukus ±20 menit.','Sajikan dengan nasi.'],35],
+['Granola Bar Oat Pisang','7-8th',[['oat',40],['pisang',40],['mentega',5]],['Lumatkan pisang, campur oat dan mentega leleh.','Ratakan di loyang setebal 1 cm.','Panggang 170°C ±20 menit, dinginkan, potong batang.'],30,1],
+['Buah & Yogurt Cup','7-8th',[['yogurt',100],['mangga',40],['melon',40]],['Potong buah dadu.','Masukkan ke gelas bertutup bersama yogurt.','Bawa dengan ice gel.'],10,1],
+['Kentang Rosti Keju','7-8th',[['kentang',100],['keju',15],['telur',20],['minyak',4]],['Parut kentang, peras airnya.','Campur telur dan keju.','Masak pipih di teflon api sedang hingga kedua sisi renyah.'],25,1]
+];
+BK.forEach(([nama,usia,bahan,langkah,waktu,sn])=>R.push({nama,usia,kat:'Bekal sekolah',bahan,langkah:sn?langkah:[...langkah,BKB],waktu,snack:!!sn}));
+
+
+R.forEach((r,i)=>{
+ r.id=i+1; const n={e:0,p:0,l:0,k:0,fe:0};
+ r.bahan.forEach(([k,g])=>{for(const z in n)n[z]+=ING[k][z]*g/100});
+ for(const z in n)n[z]=r1(n[z]); r.nut=n;
+ r.alg=[...new Set(r.bahan.map(([k])=>ING[k].a).filter(Boolean))];
+ r.tags=[]; if(n.fe>=1.5)r.tags.push('Tinggi zat besi'); if(n.p>=6)r.tags.push('Tinggi protein'); if(n.e>=150)r.tags.push('Padat energi');
+ r.txt=(r.nama+' '+r.bahan.map(([k])=>ING[k].n).join(' ')).toLowerCase();
+});
+const byId=id=>R[id-1];
+
+/* ---------- Ilustrasi makanan (SVG prosedural) ---------- */
+const BOWLS=[['#ff9a5c','#e5743a','#fff0e2'],['#6bbf59','#4c9a3c','#ecf7e6'],['#ffd166','#e5ae2c','#fff7da'],['#5bb8e6','#3d93c0','#e6f5fc'],['#f4846a','#d9624a','#ffece6'],['#9ccc65','#7aa944','#f1f8e6']];
+const tint=id=>BOWLS[id%BOWLS.length][2];
+function rng(seed){let s=(seed*7919)%233280;return()=>(s=(s*9301+49297)%233280)/233280}
+function mix(list){let r=0,g=0,b=0,t=0;list.forEach(([h,w])=>{const n=parseInt(h.slice(1),16);r+=(n>>16)*w;g+=(n>>8&255)*w;b+=(n&255)*w;t+=w});return`rgb(${r/t|0},${g/t|0},${b/t|0})`}
+const rot=(x,y,a)=>`transform="rotate(${a|0} ${x.toFixed(1)} ${y.toFixed(1)})"`;
+const SURF={beras:'#f8f1e2',berasMerah:'#dcb894',kentang:'#f3df9e',ubi:'#f7ab5c',oat:'#e6d5ab',makaroni:'#fbefd0'};
+const TOP={
+ wortel:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.3" fill="#f27f1b" stroke="#d1620a" stroke-width=".5" ${rot(x,y,a)}/>`,
+ labuKuning:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.3" fill="#fbb03b" stroke="#de8c14" stroke-width=".5" ${rot(x,y,a)}/>`,
+ labuSiam:(x,y,a)=>`<rect x="${x-3}" y="${y-2.5}" width="6" height="5" rx="1.3" fill="#cfe7a0" stroke="#9cc16a" stroke-width=".5" ${rot(x,y,a)}/>`,
+ tahu:(x,y,a)=>`<rect x="${x-3.2}" y="${y-3.2}" width="6.4" height="6.4" rx="1" fill="#fffaf0" stroke="#e5d6b9" stroke-width=".7" ${rot(x,y,a)}/>`,
+ tempe:(x,y,a)=>`<g ${rot(x,y,a)}><rect x="${x-4.5}" y="${y-2.6}" width="9" height="5.2" rx="1" fill="#d9b878" stroke="#b8924f" stroke-width=".5"/><circle cx="${x-2}" cy="${y}" r=".8" fill="#f6ecd0"/><circle cx="${x+1.5}" cy="${y-1}" r=".8" fill="#f6ecd0"/></g>`,
+ bayam:(x,y,a)=>`<g ${rot(x,y,a)}><ellipse cx="${x}" cy="${y}" rx="5.5" ry="2.8" fill="#3d7f2a"/><path d="M${x-4.5} ${y}H${x+4.5}" stroke="#7dbb5c" stroke-width=".7"/></g>`,
+ brokoli:(x,y)=>`<rect x="${x-1}" y="${y}" width="2" height="4" rx="1" fill="#9fd07a"/><circle cx="${x-2.4}" cy="${y}" r="2.6" fill="#3a8a31"/><circle cx="${x+2.4}" cy="${y}" r="2.6" fill="#3a8a31"/><circle cx="${x}" cy="${y-1.8}" r="2.9" fill="#4ea53f"/>`,
+ buncis:(x,y,a)=>`<rect x="${x-5}" y="${y-1.3}" width="10" height="2.6" rx="1.3" fill="#5aa845" stroke="#3f8a2e" stroke-width=".4" ${rot(x,y,a)}/>`,
+ tomat:(x,y)=>`<circle cx="${x}" cy="${y}" r="3.3" fill="#e2412c"/><circle cx="${x-1}" cy="${y-1}" r="1" fill="#ff8a73"/>`,
+ kacangPolong:(x,y)=>`<circle cx="${x}" cy="${y}" r="2.1" fill="#7cc24a" stroke="#5aa033" stroke-width=".4"/>`,
+ jagung:(x,y)=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#fad744" stroke="#e1b51b" stroke-width=".4"/>`,
+ ayam:(x,y,a)=>`<rect x="${x-4.5}" y="${y-1.6}" width="9" height="3.2" rx="1.6" fill="#f6d8b6" stroke="#dcb48c" stroke-width=".5" ${rot(x,y,a)}/>`,
+ hati:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="3.8" ry="2.6" fill="#7e2f22" ${rot(x,y,a)}/><ellipse cx="${x-1}" cy="${y-.8}" rx="1.2" ry=".6" fill="#a8503e"/>`,
+ sapi:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="3.6" ry="2.7" fill="#8f4a32" ${rot(x,y,a)}/><ellipse cx="${x-1}" cy="${y-.8}" rx="1.3" ry=".6" fill="#b56d50"/>`,
+ salmon:(x,y,a)=>`<g ${rot(x,y,a)}><rect x="${x-4}" y="${y-2.3}" width="8" height="4.6" rx="1.8" fill="#f6906f"/><path d="M${x-1.5} ${y-2}v4M${x+1.5} ${y-2}v4" stroke="#ffd1bf" stroke-width=".8"/></g>`,
+ kakap:(x,y,a)=>`<rect x="${x-4}" y="${y-2.3}" width="8" height="4.6" rx="2" fill="#fdf7f0" stroke="#e6d8c8" stroke-width=".6" ${rot(x,y,a)}/>`,
+ kembung:(x,y,a)=>`<rect x="${x-4}" y="${y-2.3}" width="8" height="4.6" rx="2" fill="#ece6dd" stroke="#93a3ad" stroke-width=".7" ${rot(x,y,a)}/>`,
+ telur:(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="3.6" fill="#fff" stroke="#eee3d2" stroke-width=".5"/><circle cx="${x}" cy="${y}" r="2" fill="#ffc52e"/>`,
+ kacangMerah:(x,y,a)=>`<ellipse cx="${x}" cy="${y}" rx="2.8" ry="1.8" fill="#7d2328" ${rot(x,y,a)}/><ellipse cx="${x-.8}" cy="${y-.6}" rx=".8" ry=".4" fill="#b0545a"/>`,
+ keju:(x,y,a)=>`<path d="M${x-3.5} ${y+2.5}L${x+3.5} ${y+2.5}L${x} ${y-3}Z" fill="#ffcc3d" stroke="#e0a91a" stroke-width=".5" ${rot(x,y,a)}/>`,
+ makaroni:(x,y,a)=>`<path d="M${x-4} ${y+1}q4-6 8 0" fill="none" stroke="#f2c94c" stroke-width="2.6" stroke-linecap="round" ${rot(x,y,a)}/>`,
+ pisang:(x,y)=>`<circle cx="${x}" cy="${y}" r="3.6" fill="#fdf0b8" stroke="#e8c86a" stroke-width=".7"/><circle cx="${x}" cy="${y}" r=".6" fill="#b89a4a"/>`,
+ alpukat:(x,y,a)=>`<g ${rot(x,y,a)}><ellipse cx="${x}" cy="${y}" rx="5" ry="3.4" fill="#c5dc7a" stroke="#4d7a1f" stroke-width=".9"/></g>`,
+ pepaya:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.4" fill="#fb8f4a" ${rot(x,y,a)}/>`,
+ apel:(x,y,a)=>`<path d="M${x-4} ${y}a4 3 0 0 0 8 0Z" fill="#fff4e0" stroke="#d9534f" stroke-width="1.1" ${rot(x,y,a)}/>`,
+ pir:(x,y,a)=>`<path d="M${x-4} ${y}a4 3 0 0 0 8 0Z" fill="#fbf7d9" stroke="#b5c94f" stroke-width="1.1" ${rot(x,y,a)}/>`,
+ mangga:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.4" fill="#ffb326" stroke="#e38f0b" stroke-width=".5" ${rot(x,y,a)}/>`,
+ buahNaga:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.4" fill="#d6336c" ${rot(x,y,a)}/><circle cx="${x-1}" cy="${y}" r=".5" fill="#222"/><circle cx="${x+1.2}" cy="${y-1}" r=".5" fill="#222"/>`,
+ udang:(x,y,a)=>`<path d="M${x-3} ${y+2}a3.6 3.6 0 1 1 5-.5" fill="none" stroke="#ff8a65" stroke-width="2.6" stroke-linecap="round" ${rot(x,y,a)}/>`,
+ melon:(x,y,a)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.4" fill="#b8e48c" stroke="#8cc45c" stroke-width=".5" ${rot(x,y,a)}/>`
+};
+const LEAF=(x,y)=>`<path d="M${x} ${y}q5-7 10-2q-5 6-10 2Z" fill="#5fb548"/><path d="M${x} ${y}q4-2 8-3" stroke="#3f8a2e" stroke-width=".6" fill="none"/>`;
+function steam(){return`<g fill="none" stroke-width="2.4" stroke-linecap="round"><path class="stm" d="M48 30q-5-6 0-12t0-12"/><path class="stm" d="M60 28q-5-6 0-12t0-12"/><path class="stm" d="M72 30q-5-6 0-12t0-12"/></g>`}
+function bowlSVG(r,{surface,swirl,grains,tops,garnish,hot}){
+ const [b1,b2]=BOWLS[r.id%BOWLS.length],R1=rng(r.id);
+ let t='';
+ if(grains)for(let i=0;i<70;i++){const a=R1()*6.28,u=Math.sqrt(R1());const x=60+Math.cos(a)*37*u,y=51.5+Math.sin(a)*7.4*u;t+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.3" ry=".65" fill="#fffdf6" opacity="${(.55+R1()*.4).toFixed(2)}" ${rot(x,y,R1()*180)}/>`}
+ if(swirl)t+=`<path d="M60 51c8 0 9-4.5 2-5.5s-16 1-14 4.5 18 5.5 24 1" fill="none" stroke="#fff" stroke-width="1.5" opacity=".5"/><path d="M60 52.2c8 0 9-4.5 2-5.5" fill="none" stroke="#000" stroke-width=".8" opacity=".08"/>`;
+ const pts=[];tops.forEach(([k,n])=>{for(let i=0;i<n;i++){const a=R1()*6.28,u=Math.sqrt(R1())*.85;pts.push([k,60+Math.cos(a)*33*u,51.5+Math.sin(a)*6.4*u,R1()*180])}});
+ pts.sort((a,b)=>a[2]-b[2]).forEach(([k,x,y,a])=>t+=`<ellipse cx="${(x+.6).toFixed(1)}" cy="${(y+1.8).toFixed(1)}" rx="3.6" ry="1.2" fill="#000" opacity=".16"/>`+TOP[k](x,y,a));
+ if(garnish)t+=LEAF(62,46);
+ const spoon=hot&&r.usia!=='6'?`<ellipse cx="80" cy="53" rx="7.5" ry="3.4" fill="#000" opacity=".12" transform="rotate(-12 80 53)"/><ellipse cx="78" cy="51" rx="7.2" ry="3.4" fill="url(#gM)" stroke="#9aa3ad" stroke-width=".5" transform="rotate(-12 78 51)"/><path d="M84 48.5L111 22" stroke="#8d96a1" stroke-width="4" stroke-linecap="round"/><path d="M84 48.5L111 22" stroke="url(#gM)" stroke-width="3" stroke-linecap="round"/>`:'';
+ return`<svg viewBox="0 0 120 86" role="img" aria-label="${esc(r.nama)}">${hot?steam():''}<ellipse cx="60" cy="80" rx="46" ry="5.5" fill="url(#gS)"/><g class="bw"><path d="M12 48Q13 80 60 80Q107 80 108 48Z" fill="${b1}"/><path d="M20 62Q60 74 100 62" stroke="#fff" stroke-width="2.2" fill="none" opacity=".5" stroke-dasharray="1 5" stroke-linecap="round"/><path d="M12 48Q13 80 60 80Q107 80 108 48Z" fill="url(#gB)"/><ellipse cx="60" cy="79.5" rx="17" ry="2.6" fill="${b2}"/><ellipse cx="60" cy="48" rx="48" ry="13" fill="${b1}"/><ellipse cx="60" cy="48" rx="48" ry="13" fill="url(#gR)"/><ellipse cx="60" cy="48" rx="45.5" ry="11.3" fill="#f8f3ea"/><ellipse cx="60" cy="48" rx="45.5" ry="11.3" fill="url(#gW)"/><ellipse cx="60" cy="51.5" rx="41.5" ry="8.4" fill="${surface}"/><ellipse cx="60" cy="51.5" rx="41.5" ry="8.4" fill="url(#gF)"/>${t}${spoon}<path d="M18 44.5q8-5 22-6.5" stroke="#fff" stroke-width="1.4" opacity=".7" fill="none" stroke-linecap="round"/><path d="M17 56q2 10 10 15" stroke="#fff" stroke-width="2.4" opacity=".35" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+function plateSVG(r,body){
+ const c=BOWLS[r.id%BOWLS.length][0];
+ return`<svg viewBox="0 0 120 86" role="img" aria-label="${esc(r.nama)}"><ellipse cx="60" cy="75" rx="54" ry="7" fill="url(#gS)"/><g class="bw"><ellipse cx="60" cy="60" rx="54" ry="19" fill="#e9e2d8"/><ellipse cx="60" cy="58" rx="54" ry="19" fill="#fffdf9"/><ellipse cx="60" cy="58" rx="54" ry="19" fill="none" stroke="${c}" stroke-width="2.2" opacity=".75"/><ellipse cx="60" cy="59" rx="39" ry="12.5" fill="#f4eee5"/><ellipse cx="60" cy="58" rx="39" ry="12.5" fill="url(#gP)"/>${body}<path d="M20 52q12-9 34-11" stroke="#fff" stroke-width="1.6" opacity=".9" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+const stick=(x,y,a,c,s='#0002',w=22,h=6)=>`<g ${rot(x,y,a)}><ellipse cx="${x+1}" cy="${y+h/2+1}" rx="${w/2}" ry="1.6" fill="#000" opacity=".16"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="${c}" stroke="${s}" stroke-width=".8"/><rect x="${x-w/2+2}" y="${y-h/2+1}" width="${w-4}" height="${h/3}" rx="${h/6}" fill="#fff" opacity=".3"/><rect x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2}" fill="url(#gT)"/></g>`;
+const ball=(x,y,rr,c)=>`<ellipse cx="${x+1}" cy="${y+rr-.5}" rx="${rr}" ry="${rr/3}" fill="#000" opacity=".18"/><circle cx="${x}" cy="${y}" r="${rr}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${rr}" fill="url(#gBall)"/>`;
+function snackSVG(r){
+ const n=r.nama.toLowerCase();
+ if(n.includes('pancake'))return plateSVG(r,[0,1,2].map(i=>`<ellipse cx="60" cy="${58-i*6}" rx="26" ry="8" fill="#e9b45a" stroke="#c98b2e" stroke-width="1"/><ellipse cx="60" cy="${58-i*6}" rx="26" ry="8" fill="url(#gBall)"/>`).join('')+TOP.pisang(54,44)+TOP.pisang(64,45)+TOP.pisang(60,41));
+ if(n.includes('muffin'))return plateSVG(r,[40,60,80].map((x,i)=>`<path d="M${x-9} ${50+i%2*4}h18l-3 12h-12Z" fill="#f5a6b8" stroke="#d9768f" stroke-width=".8"/><path d="M${x-10} ${51+i%2*4}q10-16 20 0Z" fill="#d79a4e"/>`+TOP.pisang(x,45+i%2*4)).join(''));
+ if(n.includes('smoothie')){const sc=n.includes('pepaya')?['#ffa86b','#ffc79c']:n.includes('naga')?['#e0527f','#f08fae']:['#b9d77a','#d6e9a6'];return`<svg viewBox="0 0 120 84" role="img" aria-label="${esc(r.nama)}"><ellipse cx="60" cy="79" rx="22" ry="3.5" fill="#000" opacity=".08"/><g class="bw"><path d="M44 18h32l-4 58h-24Z" fill="#fff" opacity=".6" stroke="#d8cfc4" stroke-width="1.2"/><path d="M45.5 30h29l-3.2 44h-22.6Z" fill="${sc[0]}"/><path d="M45.5 30q14 6 29 0" fill="${sc[1]}"/><rect x="62" y="4" width="4" height="34" rx="2" fill="#ff6f91" transform="rotate(14 64 20)"/>${TOP.pisang(80,22)}</g></svg>`}
+ if(n.includes('yogurt')&&!n.includes('smoothie')&&!n.includes('es lilin')||n.includes('puding')||n.includes('sumsum')||n.includes('lumatan')||n.includes('telur kukus')){const fr=r.bahan.filter(([k])=>TOP[k]&&k!=='telur');return bowlSVG(r,{surface:n.includes('telur kukus')?'#ffe08a':mix(r.bahan.map(([k,g])=>[k==='alpukat'?'#cfe39a':ING[k].c,g])),swirl:1,tops:fr.length?fr.map(([k])=>[k,2]):[['keju',2]],garnish:1})}
+ if(n.includes('es lilin'))return plateSVG(r,[[42,-14,'#f7c6d6'],[60,0,'#ffe0a3'],[78,14,'#f2b8cf']].map(([x,a,c])=>`<g ${rot(x,50,a)}><rect x="${x-2}" y="52" width="4" height="16" rx="1.5" fill="#e8c99a"/><rect x="${x-8}" y="28" width="16" height="26" rx="7" fill="${c}"/><rect x="${x-8}" y="28" width="16" height="26" rx="7" fill="url(#gBall)"/><circle cx="${x-2}" cy="38" r="1.4" fill="#d6336c"/><rect x="${x+1}" y="42" width="3" height="3" fill="#ffb326"/></g>`).join(''));
+ if(n.includes('bolu')||n.includes('kue lumpur')){const c=n.includes('labu')?'#ffc24a':'#f1d58f';return plateSVG(r,[[44,54],[60,51],[76,54],[52,62],[68,62]].map(([x,y])=>`<ellipse cx="${x+1}" cy="${y+5}" rx="8" ry="2" fill="#000" opacity=".16"/><path d="M${x-8} ${y-3}h16v6a8 3 0 0 1-16 0Z" fill="${c}"/><ellipse cx="${x}" cy="${y-3}" rx="8" ry="3.2" fill="${c}"/><ellipse cx="${x}" cy="${y-3}" rx="8" ry="3.2" fill="url(#gBall)"/>`).join(''))}
+ if(n.includes('granola'))return plateSVG(r,[[60,50,-8],[58,57,6],[62,64,-4]].map(([x,y,a])=>stick(x,y,a,'#d8a956','#a87a2c',34,8)).join(''));
+ if(n.includes('rosti'))return plateSVG(r,`<ellipse cx="61" cy="62" rx="24" ry="8" fill="#000" opacity=".15"/><ellipse cx="60" cy="57" rx="24" ry="9" fill="#e7b14e" stroke="#b98326"/><ellipse cx="60" cy="57" rx="24" ry="9" fill="url(#gBall)"/>`+TOP.keju(56,55,0)+TOP.keju(66,57,30));
+ if(n.includes('roti bakar'))return plateSVG(r,[[46,56,-10],[66,54,8],[58,63,-3]].map(([x,y,a])=>stick(x,y,a,'#d9a25a','#a8732c',24,10)).join(''));
+ if(n.includes('parfait')||n.includes('yogurt cup')||n.includes('smoothie bowl')){const sf=n.includes('naga')?'#e88aae':'#fbf6ec';return bowlSVG(r,{surface:sf,swirl:1,tops:r.bahan.filter(([k])=>TOP[k]&&k!=='yogurt').map(([k])=>[k==='oat'?'jagung':k,3]),garnish:1})}
+ if(n.includes('kentang panggang'))return plateSVG(r,[[46,55],[56,52],[66,55],[76,53],[51,62],[62,62],[72,61]].map(([x,y])=>`<rect x="${x-5}" y="${y-4}" width="10" height="8" rx="2" fill="#e9c46a" stroke="#b98d2a" stroke-width=".6"/>`).join('')+TOP.keju(60,50,0));
+ if(n.includes('bites'))return plateSVG(r,[[44,56],[58,52],[72,56],[52,62],[66,62],[80,60]].map(([x,y])=>ball(x,y,6,'#d9b26a')).join('')+TOP.pisang(86,50));
+ if(n.includes('brokoli kukus'))return plateSVG(r,[[44,56],[60,52],[76,56],[54,62],[70,62]].map(([x,y])=>`<g transform="translate(${x-60} ${y-55}) scale(1)">${TOP.brokoli(60,52).replace(/r="2\.[0-9]"/g,'r="4.6"')}</g>`).join(''));
+ if(n.includes('kolak'))return bowlSVG(r,{surface:'#f7efe0',tops:[['labuKuning',5],['pepaya',4]],hot:1});
+ if(n.includes('bola')||n.includes('bakso')){const c=n.includes('bakso')?'#f1ebe0':n.includes('ubi')?'#f39a3e':n.includes('kentang')?'#ecd08a':'#9b5a3c';return plateSVG(r,[[44,56],[58,52],[72,56],[52,62],[66,62],[80,61]].map(([x,y])=>ball(x,y,6.5,c)).join('')+(n.includes('brokoli')?TOP.brokoli(36,58)+TOP.brokoli(86,52):LEAF(80,50)))}
+ if(n.includes('perkedel'))return plateSVG(r,[[44,56],[60,52],[76,56],[52,63],[70,63]].map(([x,y])=>`<ellipse cx="${x+1}" cy="${y+4.5}" rx="9" ry="2" fill="#000" opacity=".16"/><ellipse cx="${x}" cy="${y}" rx="9" ry="5.5" fill="#e3b464" stroke="#bf8a36" stroke-width=".8"/><ellipse cx="${x}" cy="${y}" rx="9" ry="5.5" fill="url(#gBall)"/>`).join(''));
+ if(n.includes('omelet')||n.includes('frittata'))return plateSVG(r,`<path d="M30 60a30 16 0 0 1 60 0Z" fill="#ffd54a" stroke="#e3ae12" stroke-width="1"/>`+[40,52,64,76].map((x,i)=>TOP.bayam(x,52+i%2*3,i*40)).join('')+TOP.keju(58,57,10));
+ if(n.includes('dadar')||n.includes('rolade'))return plateSVG(r,[38,52,66,80].map((x,i)=>`<circle cx="${x}" cy="${56+i%2*3}" r="7" fill="#ffd54a" stroke="#e3ae12"/><path d="M${x-3} ${56+i%2*3}a3 3 0 1 1 3 3a5 5 0 1 1-5-5" fill="none" stroke="#f28c28" stroke-width="1.1"/>`).join(''));
+ if(n.includes('tahu kukus'))return plateSVG(r,[[42,54],[58,52],[74,54],[50,62],[66,62]].map(([x,y])=>`<rect x="${x-7}" y="${y-5}" width="14" height="10" rx="2" fill="#fff3cf" stroke="#e6cf93" stroke-width=".8"/><circle cx="${x-2}" cy="${y}" r="1" fill="#f27f1b"/><circle cx="${x+3}" cy="${y-1}" r="1" fill="#f27f1b"/>`).join(''));
+ if(n.includes('nugget')||n.includes('kroket'))return plateSVG(r,[[44,54,10],[60,52,-8],[76,55,6],[52,62,-4],[68,62,12]].map(([x,y,a])=>stick(x,y,a,'#e2a548','#b97a22',16,9)).join('')+LEAF(84,48));
+ const col=n.includes('wortel')?'#f28c28':n.includes('labu')?'#f8a92e':n.includes('salmon')?'#f2a07e':n.includes('ubi')?'#f39a3e':n.includes('tempe')?'#c9a15e':n.includes('brokoli')?'#a8c55e':'#efc06a';
+ return plateSVG(r,[[60,52,-20],[58,58,15],[62,63,-5],[50,55,40],[72,57,-40]].map(([x,y,a])=>stick(x,y,a,col,'#0003')).join('')+(n.includes('brokoli')?TOP.keju(80,50,0):''));
+}
+function bentoSVG(r){
+ const ks=r.bahan.map(([k])=>k),R1=rng(r.id+7),b=BOWLS[r.id%BOWLS.length];
+ const carb=ks.find(k=>['beras','roti','makaroni','mie','kentang','oat'].includes(k));
+ const pro=ks.find(k=>['ayam','sapi','salmon','kembung','udang','telur','tahu','tempe','hati','kakap'].includes(k));
+ const sides=ks.filter(k=>k!==carb&&k!==pro&&TOP[k]&&!['keju','minyak','mentega','santan','susu'].includes(k));
+ const big=(k,x,y,a,s)=>`<g transform="translate(${x} ${y}) scale(${s}) translate(${-x} ${-y})"><ellipse cx="${x+.5}" cy="${y+2}" rx="3.6" ry="1.2" fill="#000" opacity=".15"/>${TOP[k](x,y,a)}</g>`;
+ const fill=(k,x0,y0,w,hh,n,s)=>{let t='';for(let i=0;i<n;i++)t+=big(k,x0+6+R1()*(w-12),y0+6+R1()*(hh-12),R1()*180,s);return t};
+ let c='';
+ if(carb==='beras'){c=`<rect x="15" y="23" width="48" height="48" rx="6" fill="#fbf7ee"/>`;for(let i=0;i<70;i++){const x=18+R1()*42,y=26+R1()*42;c+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="1.5" ry=".75" fill="#fff" stroke="#e6dccb" stroke-width=".3" ${rot(x,y,R1()*180)}/>`}if(ks.includes('salmon')&&r.nama.includes('Onigiri')||r.nama.includes('Kepal')||r.nama.includes('Bola Nasi'))c+=[[28,38],[48,38],[38,58]].map(([x,y])=>`<path d="M${x-9} ${y+8}L${x} ${y-9}L${x+9} ${y+8}Z" fill="#fffdf8" stroke="#e8dece" stroke-linejoin="round" stroke-width="1.2"/><rect x="${x-5}" y="${y+2}" width="10" height="6" fill="#24382a"/>`).join('');}
+ else if(carb==='roti')c=`<rect x="15" y="23" width="48" height="48" rx="6" fill="#fbf3e4"/>`+[[18,27],[40,27],[18,49],[40,49]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="19" rx="3" fill="#e3b778"/><rect x="${x+2}" y="${y+2}" width="16" height="15" rx="2" fill="#f8e7c4"/><rect x="${x+2}" y="${y+8}" width="16" height="3" fill="${ks.includes('alpukat')?'#9ccc4a':ks.includes('tomat')?'#e2412c':'#ffd23f'}"/>`).join('');
+ else if(carb==='mie'){c=`<rect x="15" y="23" width="48" height="48" rx="6" fill="#fbf3e4"/>`;for(let i=0;i<9;i++)c+=`<path d="M18 ${28+i*5}q6-4 12 0t12 0t12 0t6 0" fill="none" stroke="#f2c94c" stroke-width="2.2" stroke-linecap="round"/>`}
+ else c=`<rect x="15" y="23" width="48" height="48" rx="6" fill="#fbf3e4"/>`+fill(carb==='makaroni'?'makaroni':carb==='kentang'?'labuKuning':'jagung',15,23,48,48,carb==='makaroni'?14:10,carb==='makaroni'?1.5:1.6);
+ const p=pro?`<rect x="67" y="23" width="38" height="23" rx="5" fill="#fbf3e4"/>`+fill(pro,67,23,38,23,4,1.6):'';
+ const v=`<rect x="67" y="49" width="38" height="22" rx="5" fill="#eef6e6"/>`+(sides.length?sides.slice(0,3).map(k=>fill(k,67,49,38,22,2,1.5)).join(''):fill('brokoli',67,49,38,22,3,1.4));
+ return`<svg viewBox="0 0 120 86" role="img" aria-label="${esc(r.nama)}"><ellipse cx="60" cy="80" rx="54" ry="6" fill="url(#gS)"/><g class="bw"><rect x="8" y="16" width="104" height="62" rx="11" fill="${b[1]}"/><rect x="8" y="14" width="104" height="62" rx="11" fill="${b[0]}"/><rect x="8" y="14" width="104" height="62" rx="11" fill="url(#gR)"/><rect x="12" y="19" width="96" height="54" rx="8" fill="#fffdf8"/>${c}${p}${v}<path d="M16 22q20-4 40-4" stroke="#fff" stroke-width="1.4" opacity=".8" fill="none" stroke-linecap="round"/></g></svg>`;
+}
+function art(r){
+ if(r._a)return r._a;
+ const ks=r.bahan.map(([k])=>k);
+ let s;
+ if(r.kat==='Bekal sekolah')s=r.snack?(/buah potong/i.test(r.nama)?plateSVG(r,[['melon',40,54],['mangga',52,58],['buahNaga',64,54],['apel',76,58],['melon',58,64],['buahNaga',46,62],['mangga',72,63]].map(([k,x,y])=>`<g transform="translate(${x} ${y}) scale(1.8) translate(${-x} ${-y})">${TOP[k](x,y,20)}</g>`).join('')):snackSVG(r)):bentoSVG(r);
+ else if(r.kat==='Camilan & finger food')s=snackSVG(r);
+ else if(r.kat==='Puree buah'){
+  const sf=mix(r.bahan.map(([k,g])=>[ING[k].c,g]));
+  s=bowlSVG(r,{surface:sf,swirl:1,tops:ks.map(k=>[k,2]),garnish:1});
+ }else{
+  const [c,p,v]=ks;
+  if(r.usia==='6')s=bowlSVG(r,{surface:mix(r.bahan.slice(0,3).map(([k,g])=>[k==='beras'?'#f8f1e2':ING[k].c,k===c?g*2:g])),swirl:1,tops:[[v,1],[p,1]],hot:1});
+  else{const lots=r.usia==='7-8'?3:r.usia==='9-11'?4:5;
+   s=bowlSVG(r,{surface:SURF[c],grains:c==='beras'||c==='berasMerah',tops:[...(c==='makaroni'?[['makaroni',7]]:[]),[p,lots],[v,lots+1],...(ks[3]==='santan'?[]:[])],hot:1});}
+ }
+ return r._a=s;
+}
+const ingArt=k=>`<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="${ING[k].c}" opacity=".25"/>${(TOP[k]||((x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="${ING[k].c}" stroke="#0002"/>`))(17,17,20).replace(/(\d+\.?\d*)/g,m=>m)}</svg>`;
+
+/* ---------- State ---------- */
+const KEY='dapur-mpasi.v1';
+const BLANK=()=>({anak:{nama:'',lahir:''},fav:[],plan:{},reaksi:[],hindari:[],intro:{}});
+let S=BLANK();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(BLANK(),JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2200)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dayDiff=(a,b)=>{const p=s=>{const [y,m,d]=s.split('-').map(Number);return Date.UTC(y,m-1,d)};return Math.round((p(b)-p(a))/864e5)};
+function ageMonths(){if(!S.anak.lahir)return null;const [y,m,d]=S.anak.lahir.split('-').map(Number);const n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<d)mo--;return mo}
+function stageOf(mo){if(mo==null)return null;if(mo<7)return'6';if(mo<9)return'7-8';if(mo<12)return'9-11';if(mo<24)return'12+';if(mo<48)return'2-3th';if(mo<84)return'4-6th';return'7-8th'}
+const avoided=r=>r.bahan.some(([k])=>S.hindari.includes(ING[k].n.toLowerCase()));
+
+/* status bahan: dari histori reaksi + tanda manual */
+function ingStatus(){
+ const st={};
+ for(const k in ING){const nm=ING[k].n.toLowerCase();const es=S.reaksi.filter(x=>x.bahan.toLowerCase()===nm);
+  const first=[...es.map(x=>x.tgl),S.intro[k]].filter(Boolean).sort()[0]||'';
+  st[k]={s:es.some(x=>x.lv)?'Waspada':(es.length||S.intro[k])?'Aman':'Belum',first}}
+ return st;
+}
+let IST=ingStatus();
+const tracking=()=>Object.values(IST).some(v=>v.s!=='Belum');
+
+/* ---------- Profil anak ---------- */
+const fmtAge=mo=>{mo=Math.max(mo,0);if(mo<24)return mo+' bulan';const y=Math.floor(mo/12),m=mo%12;return y+' tahun'+(m?' '+m+' bulan':'')};
+function renderKid(){const mo=ageMonths();$('#kidInfo').textContent=S.anak.nama||S.anak.lahir?`${S.anak.nama||'Si kecil'}${mo!=null?' · '+fmtAge(mo):''}`:'Atur nama & tanggal lahir'}
+$('#kidBtn').addEventListener('click',()=>{
+ openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:14px">Profil anak</h2>
+ <form id="kidF" style="display:grid;gap:12px"><label class="f">Nama panggilan<input id="kN" value="${esc(S.anak.nama)}"></label>
+ <label class="f">Tanggal lahir<input id="kL" type="date" value="${esc(S.anak.lahir)}"></label>
+ <p class="meta" style="margin:0" id="kAge"></p><p class="meta" style="margin:0">Usia dipakai untuk memilih tahap tekstur resep dan meal plan otomatis.</p><button class="btn p">Simpan</button></form>`);
+ const kA=()=>{const v=$('#kL').value;if(!v){$('#kAge').textContent='';return}const [y,m,dd]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<dd)mo--;$('#kAge').innerHTML='Usia: <b>'+fmtAge(mo)+'</b>'+(mo>120?' — cek lagi tahun lahirnya, sepertinya terlalu jauh.':'')};kA();$('#kL').addEventListener('input',kA);
+ $('#kidF').addEventListener('submit',e=>{e.preventDefault();S.anak={nama:$('#kN').value.trim(),lahir:$('#kL').value};save();renderKid();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();closeModal();toast('Profil tersimpan')});
+});
+
+/* ---------- Daftar resep ---------- */
+const ALG=['Telur','Ikan','Krustasea','Kedelai','Susu sapi','Gluten'];
+$('#alg').insertAdjacentHTML('beforeend','<b style="font-size:14px">Tanpa:</b>'+ALG.map(a=>`<label class="chip"><input type="checkbox" value="${a}">${a}</label>`).join(''));
+const hasNew=r=>tracking()&&r.bahan.some(([k])=>IST[k].s==='Belum'&&!['minyak','asi','santan','mentega'].includes(k));
+function card(r,i){
+ return`<button class="rc" data-id="${r.id}" style="animation-delay:${Math.min(i,16)*35}ms"><span class="pic" style="--t:${tint(r.id)}">${art(r)}</span><span class="rb"><h3>${S.fav.includes(r.id)?'<span class="fav">♥ </span>':''}${esc(r.nama)}</h3>
+ <div class="meta">${STG[r.usia].l} · ${r.nut.e} kkal · ${r.nut.fe} mg besi</div>
+ <div class="tags">${r.tags.map(t=>`<span class="tag ${t==='Tinggi zat besi'?'fe':t==='Tinggi protein'?'pr':''}">${t}</span>`).join('')}${hasNew(r)?'<span class="tag nw">Ada bahan baru</span>':''}${avoided(r)?'<span class="tag fe">Bahan dihindari</span>':''}</div></span></button>`;
+}
+function filtered(){
+ const q=$('#q').value.trim().toLowerCase(),u=$('#fUsia').value,kt=$('#fKat').value,tg=$('#fTag').value;
+ const no=[...document.querySelectorAll('#alg input:checked')].map(x=>x.value);
+ return R.filter(r=>(!q||q.split(/\s+/).every(w=>r.txt.includes(w)))&&(!u||r.usia===u)&&(!kt||r.kat===kt||r.kat==='Bekal sekolah'&&(kt==='Menu utama'&&!r.snack||kt==='Camilan & finger food'&&r.snack))&&(!tg||(tg==='fav'?S.fav.includes(r.id):r.tags.includes(tg)))&&!r.alg.some(a=>no.includes(a)));
+}
+function renderList(){
+ const L=filtered();
+ $('#count').textContent=`${L.length} dari ${R.length} resep`;
+ $('#list').innerHTML=L.length?L.map(card).join(''):'<p class="meta">Tidak ada resep yang cocok. Coba ubah kata kunci atau filter.</p>';
+}
+['#q','#fUsia','#fKat','#fTag'].forEach(s=>$(s).addEventListener('input',renderList));
+$('#fUsia').addEventListener('input',()=>renderSnack());
+$('#alg').addEventListener('change',renderList);
+$('#list').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)showRecipe(+b.dataset.id)});
+function renderSnack(reshuffle){
+ const fu=$('#fUsia').value,st=fu||stageOf(ageMonths())||'9-11',order=SK.slice(0,SK.indexOf(st)+1);
+ $('#snkFor').textContent=fu?`sesuai filter usia · ${STG[st].l}`:`untuk ${S.anak.nama||'si kecil'} · tahap ${STG[st].l}${S.anak.lahir?'':' (atur profil anak agar sesuai usia)'}`;
+ let L=R.filter(r=>(r.kat==='Camilan & finger food'||r.kat==='Bekal sekolah'&&r.snack)&&(older(st)?r.usia===st||r.usia==='12+':order.includes(r.usia))&&!avoided(r));
+ const safe=L.filter(r=>!hasNew(r));if(safe.length>=4)L=safe;
+ if(L.length<6)L=L.concat(R.filter(r=>r.kat==='Puree buah'&&order.includes(r.usia)&&!avoided(r)));
+ const rnd=reshuffle?Math.random:rng(Number(today().replace(/-/g,''))%233280);
+ L=L.map(r=>[rnd(),r]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]).slice(0,6);
+ const why=r=>r.tags.includes('Tinggi zat besi')?'Sumber zat besi':r.tags.includes('Tinggi protein')?'Kaya protein':r.bahan.some(([k])=>['alpukat','pisang','pepaya','mangga','buahNaga','melon','apel','pir'].includes(k))?'Ada buah segar':r.usia==='12+'?'Latih mengunyah':'Mudah digenggam';
+ $('#snkRow').innerHTML=L.map((r,i)=>card(r,i).replace('</h3>',`</h3><div class="why">${why(r)}</div>`)).join('');
+}
+$('#snkR').addEventListener('click',()=>renderSnack(1));
+$('#snkRow').addEventListener('click',e=>{const b=e.target.closest('.rc');if(b)showRecipe(+b.dataset.id)});
+$('#rand').addEventListener('click',()=>{const L=filtered().filter(r=>!avoided(r));if(!L.length){toast('Tidak ada resep yang cocok dengan filter');return}showRecipe(L[Math.floor(Math.random()*L.length)].id)});
+
+/* ---------- Modal & detail ---------- */
+function openModal(h){$('#md').innerHTML=h;$('#ov').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#md .close')?.focus(),0)}
+function closeModal(){$('#ov').classList.remove('on');document.body.style.overflow=''}
+$('#ov').addEventListener('click',e=>{if(e.target.id==='ov'||e.target.closest('[data-close]'))closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+const DAYS=['Senin','Selasa','Rabu','Kamis','Jumat','Sabtu','Minggu'],SLOTS=['Pagi','Siang','Sore','Selingan'];
+const unit=k=>k==='santan'||k==='asi'?'ml':'gr';
+function stepsHTML(r,m){
+ return r.langkah.map(s=>{
+  let t=esc(s).replace(/(\d+) (gr|ml)\b/g,(x,n,u)=>Math.round(n*m)+' '+u).replace(/±(\d+) ml/g,(x,n)=>'±'+Math.round(n*m)+' ml');
+  const mm=s.match(/(\d+)(?:–(\d+))?\s*menit/);
+  return`<li>${t}${mm?`<button class="tm" data-min="${mm[2]||mm[1]}">Timer ${mm[2]||mm[1]} mnt</button>`:''}</li>`}).join('');
+}
+function showRecipe(id,pre){
+ const r=byId(id),A=akgOf(r.usia);let m=1;
+ const nb=[['e','Energi','kkal'],['p','Protein','gr'],['l','Lemak','gr'],['k','Karbo','gr'],['fe','Zat besi','mg']].map(([k,l,u])=>`<div><span>${l}</span><b>${r.nut[k]} <small style="font-size:13px">${u}</small></b><span>${Math.round(r.nut[k]/A[k]*100)}% AKG</span><i><u style="width:${Math.min(100,r.nut[k]/A[k]*100)}%"></u></i></div>`).join('');
+ const tx=r.kat==='Menu utama'?STG[r.usia].tx:r.kat==='Puree buah'?(r.usia==='6'?'Halus':'Lumat'):'Finger food / potongan lunak';
+ openModal(`<button class="close" data-close aria-label="Tutup">×</button>
+ <div class="hero" style="--t:${tint(r.id)}">${art(r)}</div>
+ <h2>${esc(r.nama)}</h2><div class="meta">${STG[r.usia].l} · ${r.kat} · ±${r.waktu} menit · Tekstur: ${tx}</div>
+ <div class="tags">${r.tags.map(t=>`<span class="tag">${t}</span>`).join('')}${r.alg.map(a=>`<span class="tag fe">Alergen: ${a}</span>`).join('')}${hasNew(r)?'<span class="tag nw">Ada bahan yang belum dikenalkan</span>':''}</div>
+ <div class="nut">${nb}</div>
+ <p class="meta" style="margin-top:-8px">Estimasi per porsi, dibandingkan AKG harian usia ${A.l2}.</p>
+ ${avoided(r)?'<p class="warn on">Resep ini memuat bahan yang Anda tandai untuk dihindari.</p>':''}
+ <h3>Bahan <span class="por" id="por">${[1,2,3,4].map(n=>`<button data-m="${n}" class="${n===1?'on':''}">${n} porsi</button>`).join('')}</span></h3><ul class="ing" id="mIng"></ul>
+ <h3>Cara membuat</h3><ol id="mSteps"></ol>
+ ${slowCook(r)?`<p class="sc" style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0">${slowCook(r)}</p>`:''}
+ ${r.kat==='Bekal sekolah'?`<p class="sc" style="background:var(--soft);border-radius:12px;padding:10px 12px;margin:10px 0 0"><b>Tips bekal:</b> dinginkan dulu sebelum ditutup agar tidak berembun, pakai kotak bersekat dan ice gel, habiskan dalam ±4 jam, jauhkan dari sinar matahari.</p>`:''}
+ <h3>Prep &amp; simpan</h3><ul class="ing">${r.bahan.map(([k])=>`<li style="display:block"><b>${ING[k].n}</b> — ${PREP[k].cara} <span class="meta">Kulkas: ${PREP[k].k} · Freezer: ${PREP[k].f}</span></li>`).join('')}</ul>
+ <div class="acts"><button class="btn" id="mFav">${S.fav.includes(id)?'♥ Hapus favorit':'♡ Favoritkan'}</button>
+ <select id="mDay" aria-label="Hari">${DAYS.map((d,i)=>`<option value="${i}" ${pre&&pre[0]==i?'selected':''}>${d}</option>`).join('')}</select>
+ <select id="mSlot" aria-label="Waktu makan">${SLOTS.map(s=>`<option ${pre&&pre[1]===s?'selected':''}>${s}</option>`).join('')}</select>
+ <button class="btn p" id="mAdd">Masukkan ke meal plan</button>
+ <button class="btn g" id="mRx">Catat reaksi</button></div>`);
+ const fill=()=>{$('#mIng').innerHTML=r.bahan.map(([k,g])=>`<li><span><i class="sw" style="background:${ING[k].c}"></i>${ING[k].n}</span><span>${Math.round(g*m)} ${unit(k)}</span></li>`).join('');$('#mSteps').innerHTML=stepsHTML(r,m)};
+ fill();
+ $('#por').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;m=+b.dataset.m;document.querySelectorAll('#por button').forEach(x=>x.classList.toggle('on',x===b));fill()});
+ $('#mSteps').addEventListener('click',e=>{const b=e.target.closest('.tm');if(b)startTimer(+b.dataset.min,r.nama)});
+ $('#mFav').addEventListener('click',()=>{S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];save();renderList();$('#mFav').textContent=S.fav.includes(id)?'♥ Hapus favorit':'♡ Favoritkan'});
+ $('#mAdd').addEventListener('click',()=>{const d=$('#mDay').value;S.plan[d+'-'+$('#mSlot').value]=id;save();renderPlan();renderPrep();closeModal();toast('Masuk meal plan '+DAYS[d])});
+ $('#mRx').addEventListener('click',()=>{closeModal();location.hash='reaksi';$('#rxResep').value=id;$('#rxBahan').focus()});
+}
+
+/* ---------- Timer masak ---------- */
+let tmEnd=0,tmH=null,actx=null;
+function beep(){try{if(!actx)return;[0,.35,.7].forEach(d=>{const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;o.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(.2,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+d+.3);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+.3)})}catch(e){}}
+function startTimer(min,label){
+ try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
+ tmEnd=Date.now()+min*60000;$('#tmL').textContent=label;$('#timer').className='timer on';$('#tmX').textContent='Stop';
+ clearInterval(tmH);const tick=()=>{const s=Math.max(0,Math.round((tmEnd-Date.now())/1000));$('#tmT').textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');if(!s){clearInterval(tmH);$('#timer').className='timer on done';$('#tmT').textContent='Selesai!';$('#tmX').textContent='Tutup';beep()}};tick();tmH=setInterval(tick,500);
+ toast(`Timer ${min} menit dimulai`);
+}
+$('#tmX').addEventListener('click',()=>{clearInterval(tmH);$('#timer').className='timer'});
+
+/* ---------- Meal plan ---------- */
+const mini=r=>art(r);
+const isSnk=r=>r.kat==='Puree buah'||r.kat==='Camilan & finger food'||(r.kat==='Bekal sekolah'&&r.snack);
+const older=st=>SK.indexOf(st)>3;
+function pickFor(key){
+ openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:10px">Pilih resep · ${DAYS[key.split('-')[0]]} ${key.split('-')[1]}</h2>
+ <input id="pq" type="search" placeholder="Cari resep…" aria-label="Cari resep"><div id="pl" class="grid" style="margin-top:12px;max-height:62vh;overflow:auto;grid-template-columns:repeat(auto-fill,minmax(160px,1fr))"></div>`);
+ const st=stageOf(ageMonths()),sel=key.endsWith('Selingan');
+ const draw=()=>{const q=$('#pq').value.toLowerCase();$('#pl').innerHTML=R.filter(r=>(!q||r.txt.includes(q))&&(q||!st||r.usia===st||sel||older(st)&&r.usia==='12+')&&(q||sel===isSnk(r))).slice(0,60).map((r,i)=>`<button class="rc" data-id="${r.id}" style="animation-delay:${Math.min(i,12)*25}ms"><span class="pic" style="--t:${tint(r.id)}">${art(r)}</span><span class="rb"><h3 style="font-size:14px">${esc(r.nama)}</h3><div class="meta">${STG[r.usia].l} · ${r.nut.e} kkal</div></span></button>`).join('')||'<p class="meta">Tidak ditemukan.</p>'};
+ draw();$('#pq').addEventListener('input',draw);
+ $('#pl').addEventListener('click',e=>{const b=e.target.closest('.rc');if(!b)return;S.plan[key]=+b.dataset.id;save();renderPlan();renderPrep();closeModal()});
+}
+function renderPlan(){
+ const st=stageOf(ageMonths());
+ $('#planNote').textContent=st?`Isi otomatis memakai resep tahap ${STG[st].l}${S.hindari.length?' dan melewati bahan yang dihindari':''}.`:'Atur tanggal lahir di Profil anak agar meal plan otomatis menyesuaikan tekstur. Tanpa profil, dipakai tahap 9–11 bulan.';
+ const tot={e:0,p:0,l:0,k:0,fe:0},filled=new Set(),shop={};
+ $('#week').innerHTML=DAYS.map((d,di)=>{
+  const ds={e:0,p:0,fe:0};
+  const sl=SLOTS.map(s=>{const k=di+'-'+s,id=S.plan[k],r=id&&byId(id);
+   if(r){filled.add(di);for(const z in tot)tot[z]+=r.nut[z];ds.e+=r.nut.e;ds.p+=r.nut.p;ds.fe+=r.nut.fe;r.bahan.forEach(([b,g])=>shop[b]=(shop[b]||0)+g)}
+   return`<div class="slot"><b>${s}</b>${r?`<button class="rn" data-open="${id}" data-k="${k}">${mini(r)}<span>${esc(r.nama)}</span></button><button class="x" data-del="${k}" aria-label="Hapus ${s} ${d}">hapus</button>`:`<button class="add" data-add="${k}">+ Pilih resep</button>`}</div>`}).join('');
+  return`<div class="day"><h3>${d}</h3>${sl}<div class="dsum">${Math.round(ds.e)} kkal · ${r1(ds.p)} gr protein · ${r1(ds.fe)} mg besi</div></div>`}).join('');
+ const n=filled.size||1,A=akgOf(st||'9-11');
+ $('#avgNut').innerHTML=filled.size?[['e','Energi','kkal'],['p','Protein','gr'],['l','Lemak','gr'],['k','Karbohidrat','gr'],['fe','Zat besi','mg']].map(([k,l,u])=>{const v=tot[k]/n,pc=Math.round(v/A[k]*100);return`<div style="margin:8px 0"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${l}</span><span>${r1(v)} ${u} · ${pc}% AKG</span></div><div class="bar" style="width:${Math.min(100,pc)}%"></div></div>`}).join('')+`<p class="meta">Dari MPASI saja, rata-rata ${filled.size} hari terisi, dibanding AKG ${A.l2}. Untuk usia 6–11 bulan, ASI tetap memenuhi sebagian besar kebutuhan.</p>`:'<p class="meta">Belum ada menu. Tekan "Isi otomatis" atau pilih resep per slot.</p>';
+ const sk=Object.keys(shop).sort((a,b)=>ING[a].n.localeCompare(ING[b].n));
+ $('#shop').innerHTML=sk.length?sk.map(k=>`<li><span>${ING[k].n}</span><b>${Math.round(shop[k])} ${unit(k)}</b></li>`).join(''):'<li class="meta">Kosong</li>';
+}
+$('#week').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.add)pickFor(t.dataset.add);
+ else if(t.dataset.del){delete S.plan[t.dataset.del];save();renderPlan()}
+ else if(t.dataset.open){const [d,s]=t.dataset.k.split('-');showRecipe(+t.dataset.open,[d,s])}});
+$('#autoPlan').addEventListener('click',()=>{
+ const st=stageOf(ageMonths())||'9-11';
+ const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+ const ok=r=>!avoided(r),order=SK.slice(0,SK.indexOf(st)+1);
+ const mains=shuf(R.filter(r=>ok(r)&&!isSnk(r)&&(older(st)?(r.kat==='Bekal sekolah'&&r.usia===st)||(r.kat==='Menu utama'&&r.usia==='12+'&&Math.random()<.15):r.kat==='Menu utama'&&r.usia===st)));
+ const snacks=shuf(R.filter(r=>ok(r)&&isSnk(r)&&(older(st)?(r.usia===st||r.usia==='12+'&&r.kat!=='Puree buah'):order.includes(r.usia))));
+ if(!mains.length){toast('Tidak ada resep yang cocok');return}
+ S.plan={};let mi=0,si=0;
+ DAYS.forEach((d,di)=>SLOTS.forEach(s=>{
+  if(s==='Selingan'){if(snacks.length)S.plan[di+'-'+s]=snacks[si++%snacks.length].id}
+  else if(!(st==='6'&&s==='Sore'))S.plan[di+'-'+s]=mains[mi++%mains.length].id}));
+ save();renderPlan();renderPrep();toast('Meal plan seminggu terisi');
+});
+$('#clearPlan').addEventListener('click',()=>{if(!Object.keys(S.plan).length)return;S.plan={};save();renderPlan();renderPrep();toast('Meal plan dikosongkan')});
+$('#copyPlan').addEventListener('click',async()=>{
+ const t='Meal plan MPASI'+(S.anak.nama?' – '+S.anak.nama:'')+'\n'+DAYS.map((d,di)=>d+'\n'+SLOTS.map(s=>{const id=S.plan[di+'-'+s];return id?`  ${s}: ${byId(id).nama}`:''}).filter(Boolean).join('\n')).join('\n');
+ try{await navigator.clipboard.writeText(t);toast('Teks meal plan disalin')}catch(e){openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:10px">Salin manual</h2><textarea rows="14">${esc(t)}</textarea>`)}
+});
+
+/* ---------- Kenalkan bahan ---------- */
+const GRP=[['Karbohidrat',['beras','berasMerah','kentang','ubi','oat','makaroni','jagung','tepungBeras','roti','mie']],['Protein hewani',['ayam','hati','sapi','salmon','kakap','kembung','udang','telur']],['Protein nabati',['tahu','tempe','kacangMerah','kacangPolong']],['Sayur',['wortel','bayam','brokoli','labuKuning','labuSiam','buncis','tomat']],['Buah',['alpukat','pisang','pepaya','apel','pir','mangga','buahNaga','melon']],['Lemak & susu',['minyak','mentega','santan','keju','yogurt','susu']]];
+
+const fmtD=s=>{if(!s)return'';const [y,m,d]=s.split('-').map(Number);return d+' '+['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][m-1]+' '+y};
+const DDAGE={
+'6':{do:['Mulai dengan 2–3 sdm, 2–3× sehari, sambil tetap menyusui','Tekstur halus/saring, kental (tidak menetes cepat dari sendok)','Kenalkan satu bahan baru tiap 3 hari dan catat reaksinya','Utamakan sumber zat besi: hati, daging, ikan, telur matang','Tambahkan lemak (minyak zaitun, mentega tawar, santan) untuk energi'],
+ dont:['Garam dan gula tambahan (rasa asli sudah cukup bagi bayi)','Madu dalam bentuk apa pun (risiko botulisme sebelum 12 bulan)','Kaldu instan, penyedap, kecap, saus botolan (tinggi natrium)','Susu sapi sebagai minuman pengganti ASI/formula','Jus buah, teh, kopi, minuman manis','Memaksa makan atau menyuapi sambil menonton layar']},
+'7-8':{do:['Naik ke tekstur lumat/kasar, 2–3× makan + 1–2× selingan','Porsi ±½ mangkuk 250 ml per makan','Tawarkan air putih sedikit dengan gelas latihan saat makan','Lanjutkan variasi protein hewani setiap hari','Biarkan bayi memegang sendok sendiri untuk latihan'],
+ dont:['Garam dan gula tambahan','Madu','Makanan tetap disaring halus terlalu lama (bayi bisa malas mengunyah)','Biskuit/camilan kemasan manis atau asin','Teh dan minuman manis','Potongan keras/bulat (kacang utuh, anggur utuh, wortel mentah)']},
+'9-11':{do:['Nasi tim, lauk dicincang halus, dan finger food lunak','3–4× makan + 1–2× selingan, porsi ½–¾ mangkuk','Finger food seukuran jari orang dewasa yang bisa ditekan hancur','Makan bersama keluarga dengan jadwal teratur (±30 menit per sesi)','Bumbu aromatik alami boleh: bawang, daun salam, jahe, kayu manis'],
+ dont:['Garam dan gula tambahan','Madu','Sosis, nugget, dan makanan olahan kemasan tinggi garam','Jus kemasan atau minuman berpemanis','Ikan tinggi merkuri (hiu, todak, king mackerel)','Meninggalkan anak makan tanpa diawasi']},
+'2-3th':{do:['3× makan utama + 2× selingan; porsi ±¾–1 mangkuk','Libatkan anak memilih isi bekal agar semangat makan','Potong seukuran gigitan; anggur dan tomat ceri dibelah empat','Air putih sebagai minuman utama; susu plain maks ±2 gelas/hari','Tetap tawarkan sayur meski ditolak (bisa perlu 10–15 kali percobaan)'],
+ dont:['Makanan tinggi garam: keripik, mi instan, sosis, nugget kemasan (NHS: maks ±2 gr garam/hari)','Minuman manis, jus kemasan, teh kemasan','Permen dan cokelat sebagai hadiah atau bujukan','Kacang utuh, popcorn, permen keras (risiko tersedak)','Makan sambil berlari atau menonton gawai']},
+'4-6th':{do:['Bekal berisi karbo + protein + sayur + buah (prinsip Isi Piringku)','Pakai wadah bento bersekat dan cetakan lucu','Bekal habis dalam ±4 jam; pakai ice gel bila disimpan lama','Ajak anak ikut menyiapkan bekal di akhir pekan','Bawakan air putih di botol sendiri'],
+ dont:['Bekal didominasi makanan manis atau gorengan','Minuman manis kemasan dan susu berperisa setiap hari','Garam berlebih (NHS: maks ±3 gr garam/hari untuk 4–6 tahun)','Saus sambal, saus tomat, dan mayones berlebih','Lauk mudah basi tanpa pendingin (bersantan, telur setengah matang)']},
+'7-8th':{do:['Sarapan sebelum berangkat + bekal untuk jam istirahat','Porsi lebih besar: nasi ±1 centong, lauk 1–2 potong, sayur, dan buah','Variasikan menu dan tanyakan favorit anak','Sertakan buah potong dan air putih','Biasakan cuci tangan sebelum makan'],
+ dont:['Jajanan berwarna mencolok atau tidak jelas sebagai pengganti makan','Minuman berpemanis dan bersoda','Garam berlebih (NHS: maks ±5 gr garam/hari untuk 7–10 tahun)','Gorengan setiap hari','Bekal terlalu banyak hingga sisa dan basi di tas']},
+'12+':{do:['Makanan keluarga dipotong kecil, 3–4× makan + 1–2× selingan','Garam boleh sangat sedikit (NHS: maks ±2 gr garam/hari untuk 1–3 tahun)','Susu sapi plain boleh sebagai minuman, maksimal ±2 gelas/hari','Ajak anak makan sendiri dan duduk di kursi makan','Variasikan warna sayur dan buah setiap hari'],
+ dont:['Makanan terlalu asin seperti makanan dewasa, keripik, mi instan','Gula tambahan dan minuman manis (WHO/AAP: hindari hingga usia 2 tahun)','Permen, cokelat, dan kue manis sebagai hadiah','Kacang utuh, popcorn, permen keras (risiko tersedak hingga 4–5 tahun)','Teh dan kopi (mengganggu penyerapan zat besi)','Susu berlebih hingga anak tidak mau makan']}};
+const DDING={
+beras:['Mulai dari bubur saring; beras putih paling mudah dicerna','Bubur instan berperasa yang mengandung garam/gula'],
+berasMerah:['Masak lebih lama hingga sangat lembut; bagus untuk serat','Jadi satu-satunya karbo terus-menerus (serat tinggi bisa membuat cepat kenyang)'],
+kentang:['Kukus lalu tumbuk; tambahkan lemak agar padat energi','Kentang goreng atau keripik asin'],
+ubi:['Pilih ubi oranye yang kaya vitamin A','Ubi yang berwarna kehijauan atau bertunas'],
+oat:['Pakai oat plain (rolled/quick oat)','Oat instan berperasa yang sudah bergula'],
+makaroni:['Rebus sampai sangat lunak, potong kecil untuk usia 9 bulan ke atas','Makaroni instan dengan bumbu keju bubuk yang asin'],
+jagung:['Blender kasar agar tidak ada biji utuh','Biji jagung utuh untuk bayi (risiko tersedak)'],
+tepungBeras:['Larutkan dengan air dingin dulu agar tidak menggumpal','Ditambah gula merah/gula pasir untuk bayi di bawah 1 tahun'],
+ayam:['Masak hingga matang sempurna; paha juga boleh untuk lemak dan zat besi lebih tinggi','Daging ayam olahan (sosis, nugget kemasan, ayam goreng tepung berbumbu)'],
+hati:['Sumber zat besi terbaik; cukup 1–2× seminggu','Diberikan setiap hari (vitamin A berlebih)'],
+sapi:['Giling atau cincang halus; sumber zat besi heme','Daging olahan seperti kornet, burger, dendeng (tinggi garam)'],
+salmon:['Cabut semua duri; kaya omega-3 untuk otak','Salmon asap atau mentah (sushi)'],
+kakap:['Ikan putih rendah merkuri; kukus agar lembut','Sisa duri halus; periksa dengan jari sebelum diberikan'],
+kembung:['Ikan lokal murah dengan omega-3 tinggi','Ikan asin atau ikan kalengan bergaram'],
+telur:['Masak hingga kuning dan putih benar-benar matang','Telur setengah matang, telur mentah dalam adonan yang tidak dimasak'],
+tahu:['Kukus dulu agar higienis dan lembut','Tahu goreng berbumbu asin'],
+tempe:['Kukus/rebus; sumber protein nabati dan zat besi','Tempe yang sudah terlalu matang (bau amonia menyengat) atau digoreng garing keras'],
+kacangMerah:['Rendam semalam dan rebus hingga sangat empuk; kupas kulit untuk bayi kecil','Kacang merah setengah matang atau kacang utuh untuk bayi'],
+kacangPolong:['Haluskan atau gencet untuk bayi','Kacang polong utuh yang keras untuk bayi di bawah 1 tahun'],
+wortel:['Kukus/rebus sampai bisa ditekan hancur','Wortel mentah atau potongan bulat keras (risiko tersedak)'],
+bayam:['Pakai bayam segar, masak sebentar, sajikan segera','Bayam yang dimasak ulang atau disimpan lama setelah dimasak (kandungan nitrat meningkat)'],
+brokoli:['Kukus sampai empuk; kuntum dengan batang cocok untuk finger food','Brokoli mentah atau setengah matang'],
+labuKuning:['Manis alami, cocok untuk bayi yang baru mulai','Ditambah gula atau susu kental manis'],
+labuSiam:['Rasa lembut, cocok dipadukan dengan protein','Dimasak dengan kaldu instan'],
+buncis:['Potong kecil dan masak hingga lunak','Buncis mentah atau setengah matang'],
+tomat:['Buang kulit dan biji untuk bayi kecil; bagus untuk menambah rasa segar','Saus tomat botolan (tinggi gula dan garam)'],
+minyak:['Tambahkan 1–2 sdt minyak zaitun atau minyak kelapa untuk energi','Minyak bekas menggoreng berkali-kali'],
+mentega:['Pilih mentega tawar (unsalted)','Margarin atau mentega asin (salted)'],
+santan:['Santan segar atau kemasan tanpa tambahan gula','Santan yang sudah basi atau dipanaskan berulang kali'],
+keju:['Pilih keju rendah garam (mozzarella, keju lembut) dalam jumlah kecil','Keju olahan asin dalam jumlah banyak setiap hari'],
+asi:['ASI dan formula tetap minuman utama hingga 12 bulan','Susu kental manis sebagai pengganti susu'],
+yogurt:['Yogurt plain tanpa gula; boleh dicampur buah','Yogurt rasa buah kemasan yang tinggi gula'],
+alpukat:['Pilih yang matang, lembut, kaya lemak sehat','Ditambah susu kental manis atau gula'],
+pisang:['Pilih pisang matang (kulit berbintik cokelat)','Pisang mentah keras atau potongan bulat besar'],
+pepaya:['Bagus untuk melancarkan BAB','Berlebihan bila anak sedang diare'],
+apel:['Kukus dulu hingga lunak untuk bayi','Potongan apel mentah yang keras (risiko tersedak)'],
+pir:['Kukus atau beri yang sangat matang','Jus pir kemasan'],
+mangga:['Pilih yang matang dan manis alami','Jus mangga atau es mangga bergula'],
+buahNaga:['Kaya serat; feses kemerahan setelah makan buah naga itu normal','Diberikan berlebihan sampai anak tidak mau makan utama'],
+roti:['Pilih roti gandum utuh, potong bentuk lucu','Roti manis berisi selai/meses setiap hari'],
+mie:['Mi telur biasa direbus, bumbu buatan sendiri','Mi instan dengan bumbu sachet (sangat tinggi garam)'],
+susu:['Susu plain sebagai pelengkap untuk anak di atas 1 tahun','Susu berperisa/kental manis sebagai minuman harian'],
+udang:['Kenalkan sedikit dulu; udang termasuk alergen yang cukup sering','Udang setengah matang atau udang yang sudah berbau'],
+melon:['Potong kecil dan lunak','Potongan melon besar yang licin (mudah tergelincir ke tenggorokan)']};
+let ddStage=null;
+function renderDD(){
+ const cur=ddStage||stageOf(ageMonths())||'6';
+ $('#ddStg').innerHTML=SK.map(s=>`<button data-st="${s}" class="${s===cur?'on':''}">${STG[s].l}</button>`).join('');
+ const d=DDAGE[cur];
+ $('#ddBody').innerHTML=`<div class="do"><h4>Do</h4><ul>${d.do.map(x=>`<li>${x}</li>`).join('')}</ul></div><div class="dont"><h4>Don'ts</h4><ul>${d.dont.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+}
+$('#ddStg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){ddStage=b.dataset.st;renderDD()}});
+let justIng=null;
+const CK='<svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#4caf50" stroke="#fff" stroke-width="2"/><path d="M8 14.5l4 4 8-8.5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const WN='<svg class="ck" viewBox="0 0 28 28" aria-hidden="true"><circle cx="14" cy="14" r="13" fill="#e0483b" stroke="#fff" stroke-width="2"/><path d="M14 8v8M14 20v.5" stroke="#fff" stroke-width="3" stroke-linecap="round" style="stroke-dasharray:none;animation:none"/></svg>';
+function renderIntro(){
+ renderDD();
+ const keys=GRP.flatMap(g=>g[1]),done=keys.filter(k=>IST[k].s!=='Belum');
+ $('#iCount').textContent=`${done.length} / ${keys.length}`;$('#iBar').style.width=Math.round(done.length/keys.length*100)+'%';
+ const nx=keys.filter(k=>IST[k].s==='Belum').sort((a,b)=>ING[b].fe-ING[a].fe).slice(0,3);
+ $('#iNext').textContent=nx.length?'Saran berikutnya (kaya zat besi): '+nx.map(k=>ING[k].n).join(', ')+'.':'Semua bahan di daftar sudah dikenalkan.';
+ const last=keys.map(k=>[k,IST[k].first]).filter(x=>x[1]).sort((a,b)=>b[1].localeCompare(a[1]))[0];
+ const el=$('#iReady');
+ if(!last){el.className='ready';el.innerHTML='<h3 style="margin-bottom:6px">Siap mulai</h3>Belum ada bahan tercatat. Kenalkan satu bahan baru, lalu tunggu 3 hari sambil mengamati reaksinya.'}
+ else{const d=dayDiff(last[1],today()),w=3-d;el.className='ready'+(w>0?' wait':'');
+  el.innerHTML=`<h3 style="margin-bottom:6px">${w>0?`Tunggu ${w} hari lagi`:'Siap untuk bahan baru'}</h3>Bahan baru terakhir: <b>${ING[last[0]].n}</b> (${fmtD(last[1])}). ${w>0?'Amati reaksinya dulu sebelum mengenalkan bahan lain.':'Sudah lewat 3 hari, boleh mengenalkan bahan berikutnya.'}`}
+ $('#iGroups').innerHTML=GRP.map(([g,ks])=>`<h3 style="font-size:20px;margin-top:6px">${g}</h3><div class="ig">${ks.map(k=>{const s=IST[k].s;return`<button class="it ${s}${justIng===k?' just':''}" data-ing="${k}">${s==='Aman'?CK:s==='Waspada'?WN:''}${ingArt(k)}<span><b>${ING[k].n}</b><small class="st-${s}">${s==='Belum'?'Belum dikenalkan':s==='Aman'?'Aman sejak '+fmtD(IST[k].first):'Ada reaksi'}</small></span></button>`}).join('')}</div>`).join('');
+}
+$('#iGroups').addEventListener('click',e=>{const b=e.target.closest('[data-ing]');if(!b)return;const k=b.dataset.ing,s=IST[k];
+ openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:8px">${ING[k].n}</h2><p class="meta">Status: ${s.s==='Belum'?'belum dikenalkan':s.s==='Aman'?'aman, pertama dikenalkan '+fmtD(s.first):'pernah ada reaksi — lihat Histori reaksi'}</p>
+ ${DDING[k]?`<div class="dcol" style="margin-top:12px"><div class="do"><h4>Do</h4><ul><li>${DDING[k][0]}</li></ul></div><div class="dont"><h4>Don't</h4><ul><li>${DDING[k][1]}</li></ul></div></div>`:''}
+ <div class="acts">${S.intro[k]?`<button class="btn" id="iUn">Hapus tanda manual</button>`:`<button class="btn a" id="iOk">Tandai dikenalkan hari ini (tanpa reaksi)</button>`}<button class="btn p" id="iRx">Catat reaksi</button><button class="btn g" id="iR">Lihat resep</button></div>`);
+ $('#iOk')?.addEventListener('click',()=>{S.intro[k]=today();save();justIng=k;refresh();closeModal();toast(ING[k].n+' sudah dikenalkan');setTimeout(()=>{justIng=null},900)});
+ $('#iUn')?.addEventListener('click',()=>{delete S.intro[k];save();refresh();closeModal()});
+ $('#iRx').addEventListener('click',()=>{closeModal();location.hash='reaksi';$('#rxBahan').value=ING[k].n;$('#rxBahan').focus()});
+ $('#iR').addEventListener('click',()=>{closeModal();$('#q').value=ING[k].n.split(' ')[0].toLowerCase();$('#fUsia').value='';renderList();location.hash='resep'});
+});
+
+/* ---------- Reaksi ---------- */
+const GEJ=['Tidak ada reaksi','Ruam/kemerahan','Gatal','Muntah','Diare','Sembelit','Perut kembung','Rewel','Bengkak bibir/wajah','Sesak napas'];
+$('#rxGej').innerHTML=GEJ.map(g=>`<label class="chip"><input type="checkbox" value="${g}">${g}</label>`).join('');
+$('#rxResep').insertAdjacentHTML('beforeend',R.map(r=>`<option value="${r.id}">${esc(r.nama)}</option>`).join(''));
+$('#ingList').innerHTML=Object.values(ING).map(i=>`<option value="${i.n}">`).join('');
+$('#rxTgl').value=today();
+const sev=()=>{const g=[...document.querySelectorAll('#rxGej input:checked')].map(x=>x.value);$('#rxWarn').classList.toggle('on',$('#rxLv').value==='Berat'||g.includes('Sesak napas')||g.includes('Bengkak bibir/wajah'))};
+$('#rxGej').addEventListener('change',e=>{if(e.target.value==='Tidak ada reaksi'&&e.target.checked)document.querySelectorAll('#rxGej input').forEach(x=>{if(x!==e.target)x.checked=false});else if(e.target.checked)document.querySelector('#rxGej input[value="Tidak ada reaksi"]').checked=false;sev()});
+$('#rxLv').addEventListener('change',sev);
+$('#rxResep').addEventListener('change',()=>{const id=+$('#rxResep').value;if(id&&!$('#rxBahan').value){const r=byId(id);$('#rxBahan').value=ING[r.bahan[1]?r.bahan[1][0]:r.bahan[0][0]].n}});
+$('#rxForm').addEventListener('submit',e=>{e.preventDefault();
+ const g=[...document.querySelectorAll('#rxGej input:checked')].map(x=>x.value);
+ if(!g.length){toast('Pilih minimal satu gejala atau "Tidak ada reaksi"');return}
+ S.reaksi.unshift({id:Date.now(),tgl:$('#rxTgl').value,resep:+$('#rxResep').value||null,bahan:$('#rxBahan').value.trim(),gej:g,lv:g.includes('Tidak ada reaksi')?'':$('#rxLv').value,note:$('#rxNote').value.trim(),ts:new Date().toISOString()});
+ {const nm=$('#rxBahan').value.trim().toLowerCase();justIng=Object.keys(ING).find(k=>ING[k].n.toLowerCase()===nm)||null}save();e.target.reset();$('#rxTgl').value=today();sev();refresh();setTimeout(()=>{justIng=null},900);toast('Catatan tersimpan');
+});
+function renderRx(){
+ const L=S.reaksi.slice().sort((a,b)=>b.tgl.localeCompare(a.tgl));
+ $('#rxList').innerHTML=L.length?L.map(x=>`<div class="ent"><span class="dot ${x.lv?'lv-'+x.lv:'lv-none'}"></span><div><b>${esc(x.bahan)}</b> <span class="meta">· ${esc(x.tgl)}${x.lv?' · '+esc(x.lv):''}</span>
+ <div>${x.gej.map(esc).join(', ')}</div>${x.resep&&byId(x.resep)?`<div class="meta">Resep: ${esc(byId(x.resep).nama)}</div>`:''}${x.note?`<div class="meta">${esc(x.note)}</div>`:''}</div><button class="btn g" data-rdel="${x.id}" style="min-height:36px;padding:4px 10px;font-size:14px">Hapus</button></div>`).join(''):'<p class="meta">Belum ada catatan. Catat setiap kali mengenalkan bahan baru, termasuk bila tidak ada reaksi.</p>';
+ const lvl=['','Ringan','Sedang','Berat'],m={};
+ S.reaksi.forEach(x=>{const k=x.bahan.toLowerCase();m[k]=m[k]||{n:x.bahan,tot:0,bad:0,max:''};m[k].tot++;if(x.lv){m[k].bad++;if(lvl.indexOf(x.lv)>lvl.indexOf(m[k].max))m[k].max=x.lv}});
+ const ks=Object.keys(m).sort((a,b)=>m[b].bad-m[a].bad||m[b].tot-m[a].tot);
+ $('#susList').innerHTML=ks.length?ks.map(k=>{const v=m[k],h=S.hindari.includes(k);return`<div class="sus"><div><b>${esc(v.n)}</b><div class="meta">Dicatat ${v.tot}× · ${v.bad?`reaksi ${v.bad}× (terberat: ${esc(v.max)})`:'aman sejauh ini'}</div></div><button class="btn ${h?'p':''}" data-av="${esc(k)}" style="min-height:40px;font-size:14px">${h?'Dihindari':'Hindari'}</button></div>`}).join(''):'<p class="meta">Belum ada bahan tercatat.</p>';
+}
+$('#rxList').addEventListener('click',e=>{const id=+e.target.dataset.rdel;if(!id)return;S.reaksi=S.reaksi.filter(x=>x.id!==id);save();refresh()});
+$('#susList').addEventListener('click',e=>{const k=e.target.dataset.av;if(k==null)return;S.hindari=S.hindari.includes(k)?S.hindari.filter(x=>x!==k):[...S.hindari,k];save();refresh()});
+$('#bkCopy').addEventListener('click',async()=>{const t=JSON.stringify(S);try{await navigator.clipboard.writeText(t);$('#bkMsg').textContent='Cadangan disalin.'}catch(e){$('#bk').value=t;$('#bk').select();$('#bkMsg').textContent='Salin teks di kotak di atas.'}});
+$('#bkLoad').addEventListener('click',()=>{try{const d=JSON.parse($('#bk').value);if(!d||!Array.isArray(d.reaksi))throw 0;S=Object.assign(BLANK(),d);save();refresh();renderKid();$('#bkMsg').textContent='Data dipulihkan.'}catch(e){$('#bkMsg').textContent='Teks cadangan tidak valid.'}});
+
+/* ---------- Prep bahan ---------- */
+const P_=(cara,k,f,fz=1)=>({cara,k,f,fz});
+const DRY=P_('Takar kering per porsi ke kantong klip/wadah kecil. Cuci saat akan dimasak.','Suhu ruang, wadah kedap','—',0);
+const VEG=P_('Cuci, potong dadu kecil, blansir 1–2 menit, rendam air es, tiriskan, bagi per porsi.','3 hari','1 bulan');
+const PREP={beras:DRY,berasMerah:DRY,oat:DRY,makaroni:DRY,
+ kentang:P_('Kupas, potong dadu 1–2 cm, rendam air dingin di wadah tertutup. Untuk freezer: kukus dulu baru dibekukan.','1 hari (terendam air)','1 bulan (sudah dikukus)'),
+ ubi:P_('Kupas, potong dadu 1–2 cm, rendam air dingin. Untuk freezer: kukus dulu baru dibekukan.','1 hari (terendam air)','1 bulan (sudah dikukus)'),
+ ayam:P_('Cuci, buang kulit/lemak, potong dadu kecil atau cincang, bagi per takaran, ratakan tipis di kantong klip.','1–2 hari','1 bulan'),
+ sapi:P_('Potong dadu kecil/giling, bagi per takaran, ratakan tipis di kantong klip.','1–2 hari','1 bulan'),
+ hati:P_('Bersihkan selaput, cuci, bagi per takaran. Rendam sebentar di air jeruk nipis lalu bilas bila amis.','1 hari','1 bulan'),
+ salmon:P_('Cek dan cabut duri, potong per takaran, bungkus rapat.','1 hari','1 bulan'),
+ kakap:P_('Fillet, cek duri, potong per takaran, bungkus rapat.','1 hari','1 bulan'),
+ kembung:P_('Bersihkan, fillet, buang semua duri, bagi per takaran.','1 hari','1 bulan'),
+ telur:P_('Simpan utuh di kulkas, pecahkan/rebus saat akan dimasak.','2–3 minggu (utuh)','Tidak disarankan',0),
+ tahu:P_('Potong per porsi, rendam air matang di wadah tertutup, ganti air setiap hari.','3 hari','1 bulan (tekstur jadi berpori)'),
+ tempe:P_('Potong per porsi, bungkus rapat.','2–3 hari','1 bulan'),
+ kacangMerah:P_('Rendam semalam, rebus hingga empuk, tiriskan, bagi per porsi.','3 hari','1 bulan'),
+ wortel:VEG,labuKuning:VEG,labuSiam:VEG,buncis:VEG,brokoli:P_('Potong per kuntum kecil, cuci, blansir 1 menit, rendam air es, tiriskan.','3 hari','1 bulan'),
+ bayam:P_('Petik daun. Kulkas: simpan utuh dibungkus tisu, cuci saat masak. Freezer: cuci, blansir 30 detik, tiriskan, bekukan per porsi.','2 hari','1 bulan (sudah diblansir)'),
+ tomat:P_('Simpan utuh, potong saat masak.','4–5 hari','Tidak disarankan',0),
+ kacangPolong:P_('Kupas dari polong, bagi per porsi (versi beku kemasan juga boleh).','2 hari','1 bulan'),
+ jagung:P_('Pipil, bagi per porsi.','2 hari','1 bulan'),
+ minyak:P_('Tidak perlu prep, takar saat masak.','Suhu ruang','—',0),
+ mentega:P_('Potong kotak sesuai takaran, simpan dalam wadah.','2 minggu','1 bulan'),
+ santan:P_('Pakai santan segar/kemasan; sisanya bekukan di cetakan es batu.','1 hari','1 bulan'),
+ keju:P_('Parut per porsi, simpan di wadah tertutup.','1 minggu','1 bulan'),
+ asi:P_('ASI perah: ikuti aturan simpan ASI. Susu formula: seduh saat akan dipakai.','≤4 hari (ASI perah)','ASI perah, sesuai aturan',0),
+ alpukat:P_('Siapkan segar saat akan disajikan (cepat menghitam). Bisa bekukan puree di cetakan es.','—','1 bulan (puree)',0),
+ pisang:P_('Siapkan segar saat akan disajikan. Bisa bekukan puree di cetakan es.','—','1 bulan (puree)',0),
+ apel:P_('Kupas, potong, kukus, haluskan, bekukan di cetakan es.','2 hari (matang)','1 bulan'),
+ pir:P_('Kupas, potong, kukus, haluskan, bekukan di cetakan es.','2 hari (matang)','1 bulan'),
+ pepaya:P_('Kupas, buang biji, potong dadu, wadah tertutup.','2 hari','1 bulan'),mangga:P_('Kupas, potong dadu, wadah tertutup.','2 hari','1 bulan'),
+ buahNaga:P_('Kupas, potong dadu, wadah tertutup.','2 hari','1 bulan'),melon:P_('Kupas, buang biji, potong dadu.','2 hari','1 bulan'),
+ tepungBeras:DRY,mie:DRY,roti:P_('Simpan di wadah tertutup; bekukan per lembar bila lebih dari 3 hari.','Suhu ruang 2–3 hari','1 bulan'),susu:P_('Simpan di kulkas setelah dibuka.','3 hari setelah dibuka','—',0),udang:P_('Kupas, buang kepala dan kotoran punggung, cuci, bagi per porsi.','1 hari','1 bulan'),yogurt:P_('Simpan dalam kemasan tertutup, ambil per porsi dengan sendok bersih.','3 hari setelah dibuka','Hanya untuk es lilin',0)};
+function slowCook(r){
+ if(r.kat!=='Menu utama')return'';
+ const [[c,g]]=r.bahan,ks=r.bahan.map(([k])=>k),grn=ks.filter(k=>['bayam','brokoli','buncis','kacangPolong'].includes(k)).map(k=>ING[k].n.toLowerCase());
+ if(c==='makaroni')return'Makaroni kurang cocok di slow cooker (jadi terlalu lembek). Rebus di kompor.';
+ const w=Math.round(g*(STG[r.usia].w+3));
+ const t=c==='beras'?'Low 6–7 jam atau High 3–4 jam':c==='berasMerah'?'Low 7–8 jam atau High 4 jam':c==='oat'?'Low 3–4 jam atau High 1½–2 jam':'Low 4–5 jam atau High 2–3 jam';
+ const air=['beras','berasMerah','oat'].includes(c)?`±${w} ml air/kaldu`:'±60 ml air';
+ return`Slow cooker: masukkan semua bahan (sudah tidak beku) + ${air}, ${t}.${grn.length?' Masukkan '+grn.join(', ')+' di 30 menit terakhir.':''} Aduk, lalu haluskan sesuai usia.`;
+}
+let pDays=null;
+const kDays=k=>{const m=PREP[k].k.match(/(\d+)\s*hari/);return m?+m[1]:99};
+function renderPrep(){
+ const used=DAYS.map((d,i)=>i).filter(i=>SLOTS.some(s=>S.plan[i+'-'+s]));
+ if(!pDays||!pDays.length||pDays.some(i=>!used.includes(i)))pDays=used.slice();
+ $('#pDays').innerHTML='<b style="font-size:14px">Prep untuk:</b>'+(used.length?used.map(i=>`<label class="chip"><input type="checkbox" value="${i}" ${pDays.includes(i)?'checked':''}>${DAYS[i]}</label>`).join(''):'<span class="meta">Meal plan masih kosong.</span>');
+ const fr=+$('#pFr').value,days=pDays.slice().sort((a,b)=>a-b),packs=[],agg={};
+ days.forEach((di,ord)=>SLOTS.forEach(s=>{const id=S.plan[di+'-'+s];if(!id)return;const r=byId(id),loc=ord<fr?'K':'F',fz=[];
+  r.bahan.forEach(([k,g])=>{const l=ord<Math.min(fr,kDays(k))?'K':'F';if(loc==='K'&&l==='F'&&PREP[k].fz)fz.push(ING[k].n.toLowerCase());(agg[k]=agg[k]||{t:0,ps:[],K:0,F:0}).t+=g;agg[k].ps.push(g);agg[k][l]++});packs.push({di,s,r,loc,fz})}));
+ const keys=Object.keys(agg).sort((a,b)=>ING[a].n.localeCompare(ING[b].n));
+ const where=(k,a)=>{const p=PREP[k];if(!p.fz)return p.f==='—'&&p.k.startsWith('Suhu')?'<span class="loc D">Suhu ruang</span>':'<span class="loc S">Siapkan segar / kulkas</span>';return(a.K?`<span class="loc K">Kulkas ${a.K} pack · ${p.k}</span> `:'')+(a.F?`<span class="loc F">Freezer ${a.F} pack · ${p.f}</span>`:'')};
+ $('#pTab').innerHTML=keys.length?keys.map(k=>{const a=agg[k],u=unit(k),same=a.ps.every(x=>x===a.ps[0]);return`<tr><td>${ING[k].n}</td><td>${Math.round(a.t)} ${u}</td><td>${a.ps.length} pack${same?' × '+a.ps[0]+' '+u:' ('+a.ps.join(', ')+' '+u+')'}</td><td>${PREP[k].cara}</td><td>${where(k,a)}</td></tr>`}).join(''):'<tr><td colspan="5" class="meta">Pilih hari atau isi meal plan dulu.</td></tr>';
+ $('#pPacks').innerHTML=packs.map((p,i)=>{const fresh=p.r.bahan.filter(([k])=>!PREP[k].fz&&PREP[k].f!=='—').map(([k])=>ING[k].n.toLowerCase());
+  return`<div class="pk" style="animation-delay:${Math.min(i,14)*30}ms"><header>${art(p.r)}<div><div class="meta">${DAYS[p.di]} · ${p.s}</div><h4>${esc(p.r.nama)}</h4></div></header>
+  <ul>${p.r.bahan.map(([k,g])=>`<li>${ING[k].n} ${g} ${unit(k)}</li>`).join('')}</ul>
+  <div>${p.loc==='K'?'<span class="loc K">Simpan di kulkas</span>':'<span class="loc F">Simpan di freezer</span> <span class="meta">pindah ke kulkas malam sebelumnya</span>'}</div>
+  ${p.fz.length?`<div class="meta">Kecuali ${p.fz.join(', ')}: simpan di freezer (umur simpan kulkas lebih pendek)</div>`:''}${fresh.length?`<div class="meta">Siapkan segar saat masak: ${fresh.join(', ')}</div>`:''}
+  ${slowCook(p.r)?`<div class="sc">${slowCook(p.r)}</div>`:''}</div>`}).join('');
+ renderPrep.packs=packs;
+}
+$('#pDays').addEventListener('change',()=>{pDays=[...document.querySelectorAll('#pDays input:checked')].map(x=>+x.value);renderPrep()});
+$('#pFr').addEventListener('change',renderPrep);
+$('#pFill').addEventListener('click',()=>{$('#autoPlan').click();pDays=null;renderPrep()});
+$('#pCopy').addEventListener('click',async()=>{
+ const P=renderPrep.packs||[];if(!P.length){toast('Belum ada paket');return}
+ const d=new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'2-digit'});
+ const t=P.map(p=>`${DAYS[p.di].toUpperCase()} ${p.s.toUpperCase()} | ${p.r.nama} | ${p.r.bahan.map(([k,g])=>ING[k].n+' '+g+' '+unit(k)).join(', ')} | ${p.loc==='K'?'KULKAS':'FREEZER'} | prep ${d}`).join('\n');
+ try{await navigator.clipboard.writeText(t);toast('Label paket disalin')}catch(e){openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:10px">Salin manual</h2><textarea rows="14">${esc(t)}</textarea>`)}
+});
+
+/* ---------- Routing ---------- */
+const VIEWS=['resep','meal-plan','prep','bahan','reaksi','panduan'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'resep';
+ VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
+ document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
+window.addEventListener('hashchange',route);
+function refresh(){IST=ingStatus();renderList();renderSnack();renderPlan();renderRx();renderIntro();renderPrep()}
+const st0=stageOf(ageMonths());if(st0)$('#fUsia').value=st0;
+renderKid();refresh();route();
+
+}
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body>
+</html>

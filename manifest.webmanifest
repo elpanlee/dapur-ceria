@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Dapur Ceria – Resep MPASI & Bekal Anak",
+  "short_name": "Dapur Ceria",
+  "description": "Resep MPASI & bekal sekolah anak, meal plan, prep bahan, pelacak bahan baru, dan catatan reaksi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffbf2",
+  "theme_color": "#ff7a45",
+  "lang": "id",
+  "dir": "ltr",
+  "categories": ["food", "lifestyle", "health"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
