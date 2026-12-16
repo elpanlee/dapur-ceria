@@ -1,0 +1,8 @@
+{
+  // Dapur Ceria – aplikasi statis (PWA) di Cloudflare Workers
+  "name": "dapur-ceria",
+  "compatibility_date": "2025-06-01",
+  "assets": {
+    "directory": "./public"
+  }
+}
