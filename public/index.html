@@ -114,6 +114,12 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
 .today{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;margin:20px 0}
 .tbox{border-radius:24px;padding:16px;background:var(--card);border:2px solid var(--line)}
 .tbox h3{font-size:22px;color:var(--head);margin-bottom:8px}
+.akg{grid-column:1/-1}
+#akB{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.ak{border-radius:18px;background:var(--soft);padding:12px}.ak b{display:block;font-family:Fredoka;font-size:24px;line-height:1.1}.ak small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.ring{position:relative;width:64px;height:64px;margin-bottom:6px}.ring svg{width:64px;height:64px;transform:rotate(-90deg)}.ring span{position:absolute;inset:0;display:grid;place-items:center;font-weight:900;font-size:14px}
+.ring circle{fill:none;stroke-width:8}.ring .bg{stroke:light-dark(#cfe7df,#27453f)}.ring .fg{stroke-linecap:round;transition:stroke-dashoffset 1s ease}
+@media(max-width:760px){#akB{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .tm2{display:grid;gap:8px}.tm2 button{display:flex;align-items:center;gap:10px;border:0;border-radius:14px;background:var(--soft);padding:6px 10px;text-align:left;min-height:52px;width:100%}
 .tm2 svg{width:52px;height:38px;flex:none}.tm2 b{display:block;font-size:12px;color:var(--mut)}.tm2 span span{font-weight:800}
 @media(max-width:760px){.quick{display:grid}.today{grid-template-columns:1fr}.scene-w{border-radius:20px}}
@@ -220,6 +226,7 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
  <div class="today">
   <div class="tbox"><h3 id="tdT">Menu hari ini</h3><div class="tm2" id="tdM"></div></div>
   <div class="tbox"><h3>Bahan baru</h3><div id="tdB" class="meta" style="font-size:15px"></div></div>
+  <div class="tbox akg"><h3 id="akT">Ringkasan AKG hari ini</h3><div id="akB"></div><p class="meta" id="akN" style="margin:8px 0 0"></p></div>
  </div>
  <div class="snk"><div class="snkh"><h3>Rekomendasi snack hari ini</h3><span class="meta" id="snkFor"></span><button class="btn" id="snkR">Acak lagi</button></div><div class="snkrow" id="snkRow"></div></div>
 </section>
@@ -418,10 +425,18 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
    <li>Simpan sisa makanan di kulkas maksimal 24 jam; jangan panaskan ulang lebih dari sekali.</li>
   </ul></div>
   <div class="box"><h3>Angka kecukupan gizi harian</h3>
-   <table><thead><tr><th>Zat gizi</th><th>6–11 bulan</th><th>1–3 tahun</th></tr></thead><tbody>
-    <tr><td>Energi</td><td>800 kkal</td><td>1.350 kkal</td></tr><tr><td>Protein</td><td>15 gr</td><td>20 gr</td></tr><tr><td>Lemak</td><td>35 gr</td><td>45 gr</td></tr><tr><td>Karbohidrat</td><td>105 gr</td><td>215 gr</td></tr><tr><td>Zat besi</td><td>11 mg</td><td>7 mg</td></tr>
-   </tbody></table>
-   <p class="meta">Sumber: AKG Permenkes No. 28 Tahun 2019. Pada 6–11 bulan, sebagian kebutuhan masih dipenuhi dari ASI.</p>
+   <div class="scroll"><table><thead><tr><th>Zat gizi</th><th>6–11 bln</th><th>1–3 th</th><th>4–6 th</th><th>7–9 th</th></tr></thead><tbody>
+    <tr><td>Energi</td><td>800 kkal</td><td>1.350 kkal</td><td>1.400 kkal</td><td>1.650 kkal</td></tr><tr><td>Protein</td><td>15 gr</td><td>20 gr</td><td>25 gr</td><td>40 gr</td></tr><tr><td>Lemak</td><td>35 gr</td><td>45 gr</td><td>50 gr</td><td>55 gr</td></tr><tr><td>Karbohidrat</td><td>105 gr</td><td>215 gr</td><td>220 gr</td><td>250 gr</td></tr><tr><td>Zat besi</td><td>11 mg</td><td>7 mg</td><td>10 mg</td><td>10 mg</td></tr>
+   </tbody></table></div>
+   <h3 style="font-size:18px;margin:14px 0 6px">Ringkasan</h3>
+   <ul style="margin:0;padding-left:20px">
+    <li><b>Zat besi paling kritis di 6–11 bulan</b> (11 mg/hari, lebih tinggi dari usia 1–3 tahun) karena cadangan zat besi bawaan lahir mulai habis dan ASI hanya sedikit mengandung zat besi. Utamakan hati, daging merah, ikan, dan telur.</li>
+    <li><b>Lemak tinggi di usia bayi</b>: 35 gr/hari, sekitar 40% energinya, untuk perkembangan otak. Jangan takut menambah minyak, mentega tawar, atau santan.</li>
+    <li><b>Porsi energi dari MPASI naik bertahap</b> (anjuran WHO): ±200 kkal/hari di 6–8 bulan, ±300 kkal di 9–11 bulan, ±550 kkal di 12–23 bulan. Sisanya masih dari ASI/susu.</li>
+    <li><b>Mulai 1 tahun</b> kebutuhan energi melonjak ke 1.350 kkal dan karbohidrat jadi sumber utama; makanan keluarga menjadi menu utama.</li>
+    <li><b>Usia sekolah (7–9 tahun)</b> butuh protein dua kali lipat dibanding balita (40 gr). Pastikan bekal selalu ada lauk.</li>
+   </ul>
+   <p class="meta">Sumber: AKG Permenkes No. 28 Tahun 2019; target energi MPASI dari panduan WHO.</p>
   </div>
  </div>
  <p class="meta" style="margin-top:18px">Nilai gizi tiap resep adalah estimasi dari tabel komposisi pangan per 100 gr bahan (berat mentah) dan bisa berbeda dengan kenyataan. Ilustrasi hanya gambaran. Aplikasi ini bukan pengganti saran dokter anak atau ahli gizi.</p>
@@ -1198,6 +1213,13 @@ function renderHome(){
  const row=SLOTS.map(s=>{const id=S.plan[di+'-'+s];return id?[s,byId(id)]:null}).filter(Boolean);
  $('#tdT').textContent='Menu hari ini · '+DAYS[di];
  $('#tdM').innerHTML=row.length?row.map(([s,r])=>`<button data-id="${r.id}">${art(r)}<span><b>${s}</b><span>${esc(r.nama)}</span></span></button>`).join(''):'<p class="meta" style="margin:0 0 8px">Belum ada menu untuk hari ini.</p><button class="btn p" id="tdFill" style="justify-content:center">Isi meal plan otomatis</button>';
+
+ /* ringkasan AKG hari ini */
+ {const st=stageOf(ageMonths())||'9-11',A=akgOf(st),t={e:0,p:0,l:0,k:0,fe:0};row.forEach(([,r])=>{for(const z in t)t[z]+=r.nut[z]});
+  const C=2*Math.PI*26,ml=['6','7-8','9-11'].includes(st)?(st==='9-11'?300:200):st==='12+'?550:null;
+  $('#akT').textContent=`Ringkasan AKG hari ini · ${STG[st].l}`;
+  $('#akB').innerHTML=[['e','Energi','kkal','#e2553a'],['p','Protein','gr','#2f8f83'],['l','Lemak','gr','#ffb020'],['k','Karbohidrat','gr','#6fb7d6'],['fe','Zat besi','mg','#b9412b']].map(([k,l,u,c])=>{const pc=Math.round(t[k]/A[k]*100),off=C*(1-Math.min(pc,100)/100);return`<div class="ak"><div class="ring"><svg viewBox="0 0 64 64"><circle class="bg" cx="32" cy="32" r="26"/><circle class="fg" cx="32" cy="32" r="26" stroke="${c}" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}"/></svg><span>${pc}%</span></div><small>${l}</small><b>${r1(t[k])} <small style="display:inline;font-size:13px">${u}</small></b><small>dari ${A[k].toLocaleString('id-ID')} ${u}</small></div>`}).join('');
+  $('#akN').textContent=!row.length?'Isi menu hari ini di Meal plan untuk melihat ringkasan gizinya.':(ml?`Dari MPASI hari ini: ${Math.round(t.e)} kkal. Target energi dari MPASI usia ${STG[st].l} ±${ml} kkal/hari (WHO); sisanya dari ASI/susu. `:'')+`Persentase dibanding AKG harian usia ${A.l2} (Permenkes 28/2019).${t.fe<A.fe*.5&&['6','7-8','9-11'].includes(st)?' Zat besi masih rendah — tambahkan hati, daging merah, atau ikan.':''}`;}
  const last=keys.map(k=>[k,IST[k].first]).filter(x=>x[1]).sort((a,b)=>b[1].localeCompare(a[1]))[0];
  const nx=keys.filter(k=>IST[k].s==='Belum').sort((a,b)=>ING[b].fe-ING[a].fe).slice(0,3).map(k=>ING[k].n);
  if(!last)$('#tdB').innerHTML='Belum ada bahan tercatat. Saran untuk dikenalkan pertama: <b>'+nx.join(', ')+'</b>.';
