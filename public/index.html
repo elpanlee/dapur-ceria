@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <title>Dapur Ceria</title>
-<meta name="claude:search" content="Aplikasi web Dapur Ceria (DAPUR CERIA) by Elfelio Kitchen, aplikasi resep MPASI, berisi 261 resep makanan pendamping ASI untuk usia 6 bulan hingga 12 bulan ke atas serta resep bekal sekolah anak 2–8 tahun, masing-masing dengan ilustrasi mangkuk makanan dan estimasi gizi. Pengguna bisa mencari resep, mengatur porsi, memakai timer masak, menyusun meal plan mingguan dengan daftar belanja, melacak bahan yang sudah dikenalkan, dan mencatat histori reaksi anak. Tampilan hangat ala dapur bernuansa oranye wortel, kuning mentega, dan hijau alpukat dengan animasi lembut. Juga ada menu prep bahan per takaran untuk kulkas, freezer, dan slow cooker.">
+<meta name="claude:search" content="Aplikasi web Dapur Ceria (DAPUR CERIA) by Elfelio Kitchen, aplikasi resep MPASI dan pemantau tumbuh kembang anak (grafik pertumbuhan WHO, milestone, jadwal imunisasi, jurnal), berisi 261 resep makanan pendamping ASI untuk usia 6 bulan hingga 12 bulan ke atas serta resep bekal sekolah anak 2–8 tahun, masing-masing dengan ilustrasi mangkuk makanan dan estimasi gizi. Pengguna bisa mencari resep, mengatur porsi, memakai timer masak, menyusun meal plan mingguan dengan daftar belanja, melacak bahan yang sudah dikenalkan, dan mencatat histori reaksi anak. Tampilan hangat ala dapur bernuansa oranye wortel, kuning mentega, dan hijau alpukat dengan animasi lembut. Juga ada menu prep bahan per takaran untuk kulkas, freezer, dan slow cooker.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
   <button class="kid" id="kidBtn">Profil anak<small id="kidInfo">Atur nama &amp; tanggal lahir</small></button>
  </div>
 </header>
-<div class="navw"><div class="wrap"><nav id="nav"><a href="#dapur">Dapur</a><a href="#resep">Resep</a><a href="#meal-plan">Meal plan</a><a href="#prep">Prep bahan</a><a href="#bahan">Kenalkan bahan</a><a href="#reaksi">Histori reaksi</a><a href="#panduan">Panduan</a></nav></div></div>
+<div class="navw"><div class="wrap"><nav id="nav"><a href="#dapur">Dapur</a><a href="#tumbuh">Tumbuh kembang</a><a href="#resep">Resep</a><a href="#meal-plan">Meal plan</a><a href="#prep">Prep bahan</a><a href="#bahan">Kenalkan bahan</a><a href="#reaksi">Histori reaksi</a><a href="#panduan">Panduan</a></nav></div></div>
 
 <style>
 .view{display:none;padding:22px 0 60px}.view.on{display:block;animation:up .4s both}
@@ -125,6 +125,39 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
 @media(max-width:760px){.quick{display:grid}.today{grid-template-columns:1fr}.scene-w{border-radius:20px}}
 </style>
 <section class="view" id="v-dapur">
+<style>
+.onb{border-radius:26px;padding:20px;margin-bottom:18px;background:linear-gradient(135deg,var(--teal),#2f8f83);color:#fff;display:none}
+.onb.on{display:block;animation:up .4s both}
+.onb h2{font-size:clamp(26px,4vw,34px)}.onb p{margin:6px 0 14px;opacity:.9}
+.onb form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.onb label{display:grid;gap:4px;font-weight:800;font-size:14px}
+.onb input{background:#fff;color:#163b37;border-color:transparent}
+.jk{display:flex;gap:8px}.jk label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);cursor:pointer}
+.jk input{accent-color:var(--mango);width:18px;height:18px;min-height:18px}
+.onb .btn{background:var(--mango);border-color:var(--mango);color:#163b37;align-self:end}
+.tkh{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.tkc{border-radius:22px;padding:14px;background:var(--card);border:2px solid var(--line);display:flex;flex-direction:column;gap:4px}
+.tkc small{font-weight:800;color:var(--mut);font-size:13px}.tkc b{font-family:Fredoka;font-size:22px;line-height:1.15}
+.tkc a{margin-top:auto;align-self:flex-start;text-decoration:none;font-weight:800;font-size:14px;padding:6px 14px;border-radius:999px;background:var(--soft);color:var(--ink)}
+.rem{display:flex;gap:12px;align-items:center;border-radius:20px;padding:12px 16px;background:light-dark(#fff3e8,#2e2014);border:2px solid light-dark(#ffd2b8,#5a3420);text-decoration:none;color:var(--ink);margin-bottom:14px}
+.rem .bell{width:42px;height:42px;border-radius:50%;background:var(--or);display:grid;place-items:center;flex:none;animation:ring 2.5s ease-in-out infinite}
+@keyframes ring{0%,70%,100%{transform:none}75%{transform:rotate(-12deg)}85%{transform:rotate(10deg)}}
+.rem b{color:var(--head)}
+.duo{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:14px;margin-bottom:20px}
+.note{position:relative;background:#ffe9a8;color:#3a2f12;border-radius:6px 6px 22px 6px;padding:22px 20px 18px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(0,0,0,.12)}
+.note::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,255,255,.65);transform:rotate(2deg)}
+.note small{font-weight:900;letter-spacing:.5px;font-size:12px;color:#8a6a1a}.note p{font-family:Fredoka;font-size:22px;line-height:1.25;margin:8px 0 0}
+@media(max-width:760px){.onb form{grid-template-columns:1fr 1fr}.tkh{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
+</style>
+<div class="onb" id="onb"><h2>Kenalan dulu dengan si kecil</h2><p>Isi sekali saja. Dapur Ceria akan menyesuaikan resep, tekstur, dan pantauan tumbuh kembang dengan usianya.</p>
+ <form id="onF">
+  <label>Nama panggilan<input id="oN" placeholder="mis. Elio" required></label>
+  <label>Tanggal lahir<input id="oL" type="date" required></label>
+  <label>Jenis kelamin<span class="jk"><label><input type="radio" name="oJ" value="L" required>Laki-laki</label><label><input type="radio" name="oJ" value="P">Perempuan</label></span></label>
+  <label>Berat sekarang (kg)<input id="oB" type="number" step="0.01" inputmode="decimal" placeholder="opsional"></label>
+  <label>Panjang/tinggi (cm)<input id="oH" type="number" step="0.1" inputmode="decimal" placeholder="opsional"></label>
+  <button class="btn">Mulai</button>
+ </form></div>
  <div class="scene-w"><svg id="scene" viewBox="0 0 1200 600" role="group" aria-label="Dapur Ceria: pilih bagian dapur">
  <rect width="1200" height="600" class="s-wall"/>
  <g class="s-tile">
@@ -141,6 +174,15 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
   <path d="M600 53V213M470 133H730" stroke="#fff" stroke-width="8"/>
   <path d="M445 30h310" stroke="#c98a54" stroke-width="10" stroke-linecap="round"/>
   <path d="M452 36q30 90 4 196q40-90 30-196Z" fill="#ff8a6b"/><path d="M748 36q-30 90-4 196q-40-90-30-196Z" fill="#ff8a6b"/>
+ </g>
+ <!-- penggaris tinggi: tumbuh kembang -->
+ <g class="st" data-go="tumbuh" tabindex="0" role="button" aria-label="Tumbuh kembang">
+  <rect x="318" y="34" width="44" height="214" rx="8" fill="#ffd98a" stroke="#c98a54" stroke-width="4"/>
+  <g stroke="#a46a37" stroke-width="3"><path d="M318 50h26"/><path d="M318 70h16"/><path d="M318 90h26"/><path d="M318 110h16"/><path d="M318 130h26"/><path d="M318 150h16"/><path d="M318 170h26"/><path d="M318 190h16"/><path d="M318 210h26"/><path d="M318 230h16"/></g>
+  <g font-family="Nunito" font-weight="900" font-size="12" fill="#a46a37"><text x="350" y="54" text-anchor="middle">100</text><text x="350" y="94" text-anchor="middle">80</text><text x="350" y="134" text-anchor="middle">60</text><text x="350" y="174" text-anchor="middle">40</text><text x="350" y="214" text-anchor="middle">20</text></g>
+  <path d="M365 120l-14 0" stroke="#e2553a" stroke-width="5" stroke-linecap="round"/><path d="M372 120l-9-7v14Z" fill="#e2553a"/>
+  <path d="M340 26l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1Z" fill="#e2553a"/>
+  <g class="tag"><rect x="290" y="256" width="160" height="36" rx="18"/><text x="370" y="280" text-anchor="middle" style="font-size:17px">Tumbuh kembang</text></g>
  </g>
  <!-- kalender: meal plan -->
  <g class="st" data-go="meal-plan" tabindex="0" role="button" aria-label="Meal plan">
@@ -221,15 +263,113 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
  <div class="quick">
   <a href="#resep"><i style="background:#e2553a"></i>Resep &amp; snack</a><a href="#meal-plan"><i style="background:#ffc857"></i>Meal plan</a>
   <a href="#prep"><i style="background:#9cc9bf"></i>Prep bahan</a><a href="#bahan"><i style="background:#c98a54"></i>Kenalkan bahan</a>
-  <a href="#reaksi"><i style="background:#d6a36a"></i>Catatan reaksi</a><button data-act="bekal"><i style="background:#6fb7d6"></i>Bekal sekolah</button>
+  <a href="#tumbuh"><i style="background:#ffd98a"></i>Tumbuh kembang</a><a href="#reaksi"><i style="background:#d6a36a"></i>Catatan reaksi</a><button data-act="bekal"><i style="background:#6fb7d6"></i>Bekal sekolah</button>
  </div>
  <div class="today">
   <div class="tbox"><h3 id="tdT">Menu hari ini</h3><div class="tm2" id="tdM"></div></div>
   <div class="tbox"><h3>Bahan baru</h3><div id="tdB" class="meta" style="font-size:15px"></div></div>
   <div class="tbox akg"><h3 id="akT">Ringkasan AKG hari ini</h3><div id="akB"></div><p class="meta" id="akN" style="margin:8px 0 0"></p></div>
  </div>
+ <h3 style="font-size:24px;color:var(--head);margin:8px 0 10px">Tumbuh kembang <span id="tkhN" style="color:var(--ink)"></span></h3>
+ <a class="rem" href="#tumbuh" id="remB"><span class="bell"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><path d="M12 22a2.5 2.5 0 0 0 2.5-2.5h-5A2.5 2.5 0 0 0 12 22Zm7-6V11a7 7 0 0 0-5-6.7V3.5a2 2 0 0 0-4 0v.8A7 7 0 0 0 5 11v5l-2 2v1h18v-1Z"/></svg></span><span id="remT"></span></a>
+ <div class="tkh" id="tkh"></div>
+ <div class="duo">
+  <div class="tbox"><h3>Cerita minggu ini</h3><div class="week7" id="hW"></div><a href="#tumbuh" id="hJ" style="font-weight:800;color:var(--head)">Tulis cerita hari ini</a></div>
+  <div class="note"><small>PENGINGAT KECIL</small><p id="pkT"></p><div style="margin-top:12px;font-size:13px;font-weight:700">— untuk Ayah &amp; Bunda</div></div>
+ </div>
  <div class="snk"><div class="snkh"><h3>Rekomendasi snack hari ini</h3><span class="meta" id="snkFor"></span><button class="btn" id="snkR">Acak lagi</button></div><div class="snkrow" id="snkRow"></div></div>
 </section>
+<style>
+.seg{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{min-height:42px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;padding:6px 16px}
+.seg button.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.tkp{display:none}.tkp.on{display:block;animation:up .35s both}
+.zs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.zc{border-radius:18px;padding:12px;background:var(--card);border:2px solid var(--line)}
+.zc small{display:block;font-size:12px;font-weight:800;color:var(--mut)}
+.zc b{display:block;font-family:Fredoka;font-size:19px;line-height:1.15;margin:4px 0}
+.zc span{font-size:13px;font-weight:700}
+.z-ok{border-color:light-dark(#9fd58f,#3d7a31)}.z-ok b{color:var(--avo)}
+.z-warn{border-color:light-dark(#ffd27a,#7a5a12)}.z-warn b{color:light-dark(#a46a00,#ffd166)}
+.z-bad{border-color:light-dark(#f5b5b0,#6b2420)}.z-bad b{color:var(--red)}
+.gchart{border-radius:22px;background:var(--card);border:2px solid var(--line);padding:12px}
+.gchart svg{display:block;width:100%;height:auto}
+.gsel{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.gsel button{min-height:38px;border-radius:12px;border:2px solid var(--line);background:var(--soft);font-weight:800;font-size:14px;padding:4px 12px}
+.gsel button.on{background:var(--or);border-color:var(--or);color:#fff}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;font-weight:700;color:var(--mut);margin-top:6px}.leg i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:4px;vertical-align:middle}
+.gform{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end}
+.ml{display:grid;gap:8px}
+.mi{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:14px;background:var(--soft);cursor:pointer;min-height:44px}
+.mi input{width:22px;height:22px;min-height:22px;accent-color:#4caf50;flex:none;margin-top:1px}
+.mi.done{background:light-dark(#eaf7e6,#18240f)}.mi.done span{text-decoration:line-through;text-decoration-color:rgba(76,175,80,.5)}
+.mage{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.mage button{flex:none;min-height:40px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:14px;padding:4px 14px}
+.mage button.on{background:var(--or);border-color:var(--or);color:#fff}.mage button.cur{box-shadow:0 0 0 3px var(--mango)}
+.vx{display:grid;gap:8px}
+.vi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--card);border:2px solid var(--line)}
+.vi input[type=checkbox]{width:22px;height:22px;min-height:22px;accent-color:#4caf50}
+.vi .st2{font-size:12px;font-weight:800;padding:3px 10px;border-radius:999px;white-space:nowrap}
+.s-done{background:light-dark(#e3f4df,#1c2c17);color:var(--avo)}.s-due{background:light-dark(#fff1cc,#342a0e);color:light-dark(#8a5d00,#ffd166)}.s-late{background:light-dark(#fde4e1,#3a1a16);color:var(--red)}.s-next{background:var(--soft);color:var(--mut)}
+.vgrp{font-family:Fredoka;font-size:18px;color:var(--head);margin:14px 0 6px}
+.week7{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:6px 0 12px}
+.week7 button{border:0;border-radius:14px;background:var(--soft);min-height:62px;font-weight:800;display:grid;place-items:center;padding:6px 0}
+.week7 button small{font-size:11px;color:var(--mut);font-weight:800}.week7 button b{font-family:Fredoka;font-size:20px}
+.week7 button.on{background:var(--or);color:#fff}.week7 button.on small{color:#fff}
+.week7 button.has::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--avo)}
+.week7 button.on.has::after{background:#fff}
+.moods{display:flex;flex-wrap:wrap;gap:6px}
+.moods label{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:4px 12px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:700;font-size:14px;cursor:pointer}
+.moods input{accent-color:var(--or)}
+.jl{display:grid;gap:8px;margin-top:12px}.jl div{padding:10px 12px;border-radius:14px;background:var(--soft)}
+.disc{font-size:13px;color:var(--mut);margin-top:12px}
+@media(max-width:860px){.zs{grid-template-columns:repeat(2,minmax(0,1fr))}.gform{grid-template-columns:1fr 1fr}.gform .btn{grid-column:1/-1}}
+</style>
+<section class="view" id="v-tumbuh">
+ <div class="planbar"><h2>Tumbuh kembang <span id="tkNm" style="color:var(--ink)"></span></h2></div>
+ <div class="seg" id="tkSeg"><button data-p="gr" class="on">Pertumbuhan</button><button data-p="ml">Perkembangan</button><button data-p="vx">Imunisasi</button><button data-p="jr">Cerita</button></div>
+ <div id="tkNeed" class="box" style="display:none;margin-bottom:16px"></div>
+
+ <div class="tkp on" id="tk-gr">
+  <div class="zs" id="zsB"></div>
+  <div class="gchart"><div class="gsel" id="gSel"></div><svg id="gSvg" viewBox="0 0 720 380" role="img" aria-label="Grafik pertumbuhan"></svg>
+   <div class="leg"><span><i style="background:#4caf50;opacity:.35"></i>Normal</span><span><i style="background:#ffc857;opacity:.6"></i>Perlu perhatian</span><span><i style="background:#e2553a;opacity:.45"></i>Di luar batas</span><span><i style="background:#163b37"></i>Garis median (0)</span><span><i style="background:#e2553a"></i>Data si kecil</span></div></div>
+  <div class="box" style="margin-top:16px"><h3>Tambah data pengukuran</h3>
+   <form id="gF" class="gform">
+    <label class="f">Tanggal<input type="date" id="gT" required></label>
+    <label class="f">Berat (kg)<input id="gB" type="number" step="0.01" min="1" max="60" inputmode="decimal" placeholder="mis. 8.2"></label>
+    <label class="f">Panjang/tinggi (cm)<input id="gH" type="number" step="0.1" min="40" max="140" inputmode="decimal" placeholder="mis. 70.5"></label>
+    <label class="f">Lingkar kepala (cm)<input id="gK" type="number" step="0.1" min="25" max="60" inputmode="decimal" placeholder="opsional"></label>
+    <label class="f">Cara ukur<select id="gC"><option value="auto">Otomatis</option><option value="baring">Berbaring</option><option value="berdiri">Berdiri</option></select></label>
+    <button class="btn p">Simpan</button>
+   </form>
+   <p class="meta" style="margin:8px 0 0">Di bawah 2 tahun diukur berbaring (panjang badan), mulai 2 tahun berdiri (tinggi badan). Kalau cara ukurnya berbeda, hasilnya otomatis dikoreksi 0,7 cm sesuai standar WHO.</p>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Riwayat pengukuran</h3><div class="scroll"><table class="stack"><thead><tr><th>Tanggal</th><th>Usia</th><th>Berat</th><th>Panjang/Tinggi</th><th>LK</th><th>Status BB/TB</th><th></th></tr></thead><tbody id="gTab"></tbody></table></div></div>
+  <p class="disc">Status dihitung dengan standar antropometri WHO 2006 (usia 0–5 tahun) dan kategori Permenkes No. 2 Tahun 2020. Hasil ini bukan diagnosis; diskusikan dengan posyandu, bidan, atau dokter anak, terutama bila hasilnya kuning atau merah.</p>
+ </div>
+
+ <div class="tkp" id="tk-ml">
+  <div class="box"><h3 id="mlT">Milestone perkembangan</h3><div class="mage" id="mlAge"></div><div class="ml" id="mlL"></div>
+  <p class="disc">Daftar ini mengacu pada milestone CDC "Learn the Signs. Act Early" (2022): hal yang sudah bisa dilakukan sebagian besar (±75%) anak di usia tersebut. Setiap anak punya tempo sendiri. Kalau beberapa poin belum tercapai, atau ada kemampuan yang hilang, bicarakan dengan dokter anak atau posyandu (KPSP).</p></div>
+ </div>
+
+ <div class="tkp" id="tk-vx">
+  <div class="box"><h3 id="vxT">Jadwal imunisasi</h3><p class="meta" style="margin-top:-4px">Centang dosis yang sudah diberikan, sesuai catatan di Buku KIA si kecil. Pengingat akan berkurang otomatis.</p><div id="vxL"></div>
+  <p class="disc">Mengacu pada jadwal imunisasi rekomendasi IDAI 2024 (usia 0–8 tahun). Jadwal program pemerintah di posyandu/puskesmas bisa sedikit berbeda (mis. vaksin kombinasi). Ikuti saran dokter atau petugas imunisasi Anda.</p></div>
+ </div>
+
+ <div class="tkp" id="tk-jr">
+  <div class="box"><h3>Cerita minggu ini</h3><div class="week7" id="jW"></div>
+   <form id="jF" style="display:grid;gap:10px"><b id="jD"></b>
+    <div class="moods" id="jM"></div>
+    <textarea id="jN" rows="3" placeholder="Cerita hari ini: makanan baru, momen lucu, hal yang dipelajari..."></textarea>
+    <button class="btn p" style="justify-self:start">Simpan cerita</button></form>
+   <div class="jl" id="jL"></div>
+  </div>
+ </div>
+</section>
+
 <section class="view" id="v-resep">
  <div class="filters">
   <input class="q" id="q" type="search" placeholder="Cari resep atau bahan, mis. hati ayam, bayam…" aria-label="Cari resep">
@@ -806,7 +946,7 @@ const ingArt=k=>`<svg viewBox="0 0 34 34"><circle cx="17" cy="17" r="16" fill="$
 
 /* ---------- State ---------- */
 const KEY='dapur-mpasi.v1';
-const BLANK=()=>({anak:{nama:'',lahir:''},fav:[],plan:{},reaksi:[],hindari:[],intro:{}});
+const BLANK=()=>({anak:{nama:'',lahir:'',jk:''},fav:[],plan:{},reaksi:[],hindari:[],intro:{},tumbuh:[],imun:{},mile:{},jurnal:{}});
 let S=BLANK();
 try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(BLANK(),JSON.parse(raw))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
@@ -836,9 +976,10 @@ $('#kidBtn').addEventListener('click',()=>{
  openModal(`<button class="close" data-close aria-label="Tutup">×</button><h2 style="margin-bottom:14px">Profil anak</h2>
  <form id="kidF" style="display:grid;gap:12px"><label class="f">Nama panggilan<input id="kN" value="${esc(S.anak.nama)}"></label>
  <label class="f">Tanggal lahir<input id="kL" type="date" value="${esc(S.anak.lahir)}"></label>
+ <div class="f" style="display:grid;gap:4px;font-weight:800;font-size:14px">Jenis kelamin<div class="moods"><label><input type="radio" name="kJ" value="L" ${S.anak.jk==='L'?'checked':''}>Laki-laki</label><label><input type="radio" name="kJ" value="P" ${S.anak.jk==='P'?'checked':''}>Perempuan</label></div></div>
  <p class="meta" style="margin:0" id="kAge"></p><p class="meta" style="margin:0">Usia dipakai untuk memilih tahap tekstur resep dan meal plan otomatis.</p><button class="btn p">Simpan</button></form>`);
  const kA=()=>{const v=$('#kL').value;if(!v){$('#kAge').textContent='';return}const [y,m,dd]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<dd)mo--;$('#kAge').innerHTML='Usia: <b>'+fmtAge(mo)+'</b>'+(mo>120?' — cek lagi tahun lahirnya, sepertinya terlalu jauh.':'')};kA();$('#kL').addEventListener('input',kA);
- $('#kidF').addEventListener('submit',e=>{e.preventDefault();S.anak={nama:$('#kN').value.trim(),lahir:$('#kL').value};save();renderKid();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();closeModal();toast('Profil tersimpan')});
+ $('#kidF').addEventListener('submit',e=>{e.preventDefault();S.anak={nama:$('#kN').value.trim(),lahir:$('#kL').value,jk:(document.querySelector('input[name=kJ]:checked')||{}).value||''};save();renderKid();renderTK();renderHome();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();closeModal();toast('Profil tersimpan')});
 });
 
 /* ---------- Daftar resep ---------- */
@@ -1185,6 +1326,171 @@ $('#pCopy').addEventListener('click',async()=>{
 });
 
 
+
+/* ---------- Tumbuh kembang ---------- */
+const WHO={"bbu":{"L":[[0.0,0.3487,3.3464,0.14602],[1.0,0.2297,4.4709,0.13395],[2.0,0.197,5.5675,0.12385],[3.0,0.1738,6.3762,0.11727],[4.0,0.1553,7.0023,0.11316],[5.0,0.1395,7.5105,0.1108],[6.0,0.1257,7.934,0.10958],[7.0,0.1134,8.297,0.10902],[8.0,0.1021,8.6151,0.10882],[9.0,0.0917,8.9014,0.10881],[10.0,0.082,9.1649,0.10891],[11.0,0.073,9.4122,0.10906],[12.0,0.0644,9.6479,0.10925],[13.0,0.0563,9.8749,0.10949],[14.0,0.0487,10.0953,0.10976],[15.0,0.0413,10.3108,0.11007],[16.0,0.0343,10.5228,0.11041],[17.0,0.0275,10.7319,0.11079],[18.0,0.0211,10.9385,0.11119],[19.0,0.0148,11.143,0.11164],[20.0,0.0087,11.3462,0.11211],[21.0,0.0029,11.5486,0.11261],[22.0,-0.0028,11.7504,0.11314],[23.0,-0.0083,11.9514,0.11369],[24.0,-0.0137,12.1515,0.11426],[25.0,-0.0189,12.3502,0.11485],[26.0,-0.024,12.5466,0.11544],[27.0,-0.0289,12.7401,0.11604],[28.0,-0.0337,12.9303,0.11664],[29.0,-0.0385,13.1169,0.11723],[30.0,-0.0431,13.3,0.11781],[31.0,-0.0476,13.4798,0.11839],[32.0,-0.052,13.6567,0.11896],[33.0,-0.0564,13.8309,0.11953],[34.0,-0.0606,14.0031,0.12008],[35.0,-0.0648,14.1736,0.12062],[36.0,-0.0689,14.3429,0.12116],[37.0,-0.0729,14.5113,0.12168],[38.0,-0.0769,14.6791,0.1222],[39.0,-0.0808,14.8466,0.12271],[40.0,-0.0846,15.014,0.12322],[41.0,-0.0883,15.1813,0.12373],[42.0,-0.092,15.3486,0.12425],[43.0,-0.0957,15.5158,0.12478],[44.0,-0.0993,15.6828,0.12531],[45.0,-0.1028,15.8497,0.12586],[46.0,-0.1063,16.0163,0.12643],[47.0,-0.1097,16.1827,0.127],[48.0,-0.1131,16.3489,0.12759],[49.0,-0.1165,16.515,0.12819],[50.0,-0.1198,16.6811,0.1288],[51.0,-0.123,16.8471,0.12943],[52.0,-0.1262,17.0132,0.13005],[53.0,-0.1294,17.1792,0.13069],[54.0,-0.1325,17.3452,0.13133],[55.0,-0.1356,17.5111,0.13197],[56.0,-0.1387,17.6768,0.13261],[57.0,-0.1417,17.8422,0.13325],[58.0,-0.1447,18.0073,0.13389],[59.0,-0.1477,18.1722,0.13453],[60.0,-0.1506,18.3366,0.13517]],"P":[[0.0,0.3809,3.2322,0.14171],[1.0,0.1714,4.1873,0.13724],[2.0,0.0962,5.1282,0.13],[3.0,0.0402,5.8458,0.12619],[4.0,-0.005,6.4237,0.12402],[5.0,-0.043,6.8985,0.12274],[6.0,-0.0756,7.297,0.12204],[7.0,-0.1039,7.6422,0.12178],[8.0,-0.1288,7.9487,0.12181],[9.0,-0.1507,8.2254,0.12199],[10.0,-0.17,8.48,0.12223],[11.0,-0.1872,8.7192,0.12247],[12.0,-0.2024,8.9481,0.12268],[13.0,-0.2158,9.1699,0.12283],[14.0,-0.2278,9.387,0.12294],[15.0,-0.2384,9.6008,0.12299],[16.0,-0.2478,9.8124,0.12303],[17.0,-0.2562,10.0226,0.12306],[18.0,-0.2637,10.2315,0.12309],[19.0,-0.2703,10.4393,0.12315],[20.0,-0.2762,10.6464,0.12323],[21.0,-0.2815,10.8534,0.12335],[22.0,-0.2862,11.0608,0.1235],[23.0,-0.2903,11.2688,0.12369],[24.0,-0.2941,11.4775,0.1239],[25.0,-0.2975,11.6864,0.12414],[26.0,-0.3005,11.8947,0.12441],[27.0,-0.3032,12.1015,0.12472],[28.0,-0.3057,12.3059,0.12506],[29.0,-0.308,12.5073,0.12545],[30.0,-0.3101,12.7055,0.12587],[31.0,-0.312,12.9006,0.12633],[32.0,-0.3138,13.093,0.12683],[33.0,-0.3155,13.2837,0.12737],[34.0,-0.3171,13.4731,0.12794],[35.0,-0.3186,13.6618,0.12855],[36.0,-0.3201,13.8503,0.12919],[37.0,-0.3216,14.0385,0.12988],[38.0,-0.323,14.2265,0.13059],[39.0,-0.3243,14.414,0.13135],[40.0,-0.3257,14.601,0.13213],[41.0,-0.327,14.7873,0.13293],[42.0,-0.3283,14.9727,0.13376],[43.0,-0.3296,15.1573,0.1346],[44.0,-0.3309,15.341,0.13545],[45.0,-0.3322,15.524,0.1363],[46.0,-0.3335,15.7064,0.13716],[47.0,-0.3348,15.8882,0.138],[48.0,-0.3361,16.0697,0.13884],[49.0,-0.3374,16.2511,0.13968],[50.0,-0.3387,16.4322,0.14051],[51.0,-0.34,16.6133,0.14132],[52.0,-0.3414,16.7942,0.14213],[53.0,-0.3427,16.9748,0.14293],[54.0,-0.344,17.1551,0.14371],[55.0,-0.3453,17.3347,0.14448],[56.0,-0.3466,17.5136,0.14525],[57.0,-0.3479,17.6916,0.146],[58.0,-0.3492,17.8686,0.14675],[59.0,-0.3505,18.0445,0.14748],[60.0,-0.3518,18.2193,0.14821]]},"pbu":{"L":[[0.0,1.0,49.8842,0.03795],[1.0,1.0,54.7244,0.03557],[2.0,1.0,58.4249,0.03424],[3.0,1.0,61.4292,0.03328],[4.0,1.0,63.886,0.03257],[5.0,1.0,65.9026,0.03204],[6.0,1.0,67.6236,0.03165],[7.0,1.0,69.1645,0.03139],[8.0,1.0,70.5994,0.03124],[9.0,1.0,71.9687,0.03117],[10.0,1.0,73.2812,0.03118],[11.0,1.0,74.5388,0.03125],[12.0,1.0,75.7488,0.03137],[13.0,1.0,76.9186,0.03154],[14.0,1.0,78.0497,0.03174],[15.0,1.0,79.1458,0.03197],[16.0,1.0,80.2113,0.03222],[17.0,1.0,81.2487,0.0325],[18.0,1.0,82.2587,0.03279],[19.0,1.0,83.2418,0.0331],[20.0,1.0,84.1996,0.03342],[21.0,1.0,85.1348,0.03376],[22.0,1.0,86.0477,0.0341],[23.0,1.0,86.941,0.03445],[24.0,1.0,87.8161,0.03479]],"P":[[0.0,1.0,49.1477,0.0379],[1.0,1.0,53.6872,0.0364],[2.0,1.0,57.0673,0.03568],[3.0,1.0,59.8029,0.0352],[4.0,1.0,62.0899,0.03486],[5.0,1.0,64.0301,0.03463],[6.0,1.0,65.7311,0.03448],[7.0,1.0,67.2873,0.03441],[8.0,1.0,68.7498,0.0344],[9.0,1.0,70.1435,0.03444],[10.0,1.0,71.4818,0.03452],[11.0,1.0,72.771,0.03464],[12.0,1.0,74.015,0.03479],[13.0,1.0,75.2176,0.03496],[14.0,1.0,76.3817,0.03514],[15.0,1.0,77.5099,0.03534],[16.0,1.0,78.6055,0.03555],[17.0,1.0,79.671,0.03576],[18.0,1.0,80.7079,0.03598],[19.0,1.0,81.7182,0.0362],[20.0,1.0,82.7036,0.03643],[21.0,1.0,83.6654,0.03666],[22.0,1.0,84.604,0.03688],[23.0,1.0,85.5202,0.03711],[24.0,1.0,86.4153,0.03734]]},"tbu":{"L":[[24.0,1.0,87.1161,0.03507],[25.0,1.0,87.972,0.03542],[26.0,1.0,88.8065,0.03576],[27.0,1.0,89.6197,0.0361],[28.0,1.0,90.412,0.03642],[29.0,1.0,91.1828,0.03674],[30.0,1.0,91.9327,0.03704],[31.0,1.0,92.6631,0.03733],[32.0,1.0,93.3753,0.03761],[33.0,1.0,94.0711,0.03787],[34.0,1.0,94.7532,0.03812],[35.0,1.0,95.4236,0.03836],[36.0,1.0,96.0835,0.03858],[37.0,1.0,96.7337,0.03879],[38.0,1.0,97.3749,0.039],[39.0,1.0,98.0073,0.03919],[40.0,1.0,98.631,0.03937],[41.0,1.0,99.2459,0.03954],[42.0,1.0,99.8515,0.03971],[43.0,1.0,100.4485,0.03986],[44.0,1.0,101.0374,0.04002],[45.0,1.0,101.6186,0.04016],[46.0,1.0,102.1933,0.04031],[47.0,1.0,102.7625,0.04045],[48.0,1.0,103.3273,0.04059],[49.0,1.0,103.8886,0.04073],[50.0,1.0,104.4473,0.04086],[51.0,1.0,105.0041,0.041],[52.0,1.0,105.5596,0.04113],[53.0,1.0,106.1138,0.04126],[54.0,1.0,106.6668,0.04139],[55.0,1.0,107.2188,0.04152],[56.0,1.0,107.7697,0.04165],[57.0,1.0,108.3198,0.04177],[58.0,1.0,108.8689,0.0419],[59.0,1.0,109.417,0.04202],[60.0,1.0,109.9638,0.04214]],"P":[[24.0,1.0,85.7153,0.03764],[25.0,1.0,86.5904,0.03786],[26.0,1.0,87.4462,0.03808],[27.0,1.0,88.283,0.0383],[28.0,1.0,89.1004,0.03851],[29.0,1.0,89.8991,0.03872],[30.0,1.0,90.6797,0.03893],[31.0,1.0,91.443,0.03913],[32.0,1.0,92.1906,0.03933],[33.0,1.0,92.9239,0.03952],[34.0,1.0,93.6444,0.03971],[35.0,1.0,94.3533,0.03989],[36.0,1.0,95.0515,0.04006],[37.0,1.0,95.7399,0.04024],[38.0,1.0,96.4187,0.04041],[39.0,1.0,97.0885,0.04057],[40.0,1.0,97.7493,0.04073],[41.0,1.0,98.4015,0.04089],[42.0,1.0,99.0448,0.04105],[43.0,1.0,99.6795,0.0412],[44.0,1.0,100.3058,0.04135],[45.0,1.0,100.9238,0.0415],[46.0,1.0,101.5337,0.04164],[47.0,1.0,102.136,0.04179],[48.0,1.0,102.7312,0.04193],[49.0,1.0,103.3197,0.04206],[50.0,1.0,103.9021,0.0422],[51.0,1.0,104.4786,0.04233],[52.0,1.0,105.0494,0.04246],[53.0,1.0,105.6148,0.04259],[54.0,1.0,106.1748,0.04272],[55.0,1.0,106.7295,0.04285],[56.0,1.0,107.2788,0.04298],[57.0,1.0,107.8227,0.0431],[58.0,1.0,108.3613,0.04322],[59.0,1.0,108.8948,0.04334],[60.0,1.0,109.4233,0.04347]]},"bbpb":{"L":[[45.0,-0.3521,2.441,0.09182],[45.5,-0.3521,2.5244,0.09153],[46.0,-0.3521,2.6077,0.09124],[46.5,-0.3521,2.6913,0.09094],[47.0,-0.3521,2.7755,0.09065],[47.5,-0.3521,2.8609,0.09036],[48.0,-0.3521,2.948,0.09007],[48.5,-0.3521,3.0377,0.08977],[49.0,-0.3521,3.1308,0.08948],[49.5,-0.3521,3.2276,0.08919],[50.0,-0.3521,3.3278,0.0889],[50.5,-0.3521,3.4311,0.08861],[51.0,-0.3521,3.5376,0.08831],[51.5,-0.3521,3.6477,0.08801],[52.0,-0.3521,3.762,0.08771],[52.5,-0.3521,3.8814,0.08741],[53.0,-0.3521,4.006,0.08711],[53.5,-0.3521,4.1354,0.08681],[54.0,-0.3521,4.2693,0.08651],[54.5,-0.3521,4.4066,0.08621],[55.0,-0.3521,4.5467,0.08592],[55.5,-0.3521,4.6892,0.08563],[56.0,-0.3521,4.8338,0.08535],[56.5,-0.3521,4.9796,0.08507],[57.0,-0.3521,5.1259,0.08481],[57.5,-0.3521,5.2721,0.08455],[58.0,-0.3521,5.418,0.0843],[58.5,-0.3521,5.5632,0.08406],[59.0,-0.3521,5.7074,0.08383],[59.5,-0.3521,5.8501,0.08362],[60.0,-0.3521,5.9907,0.08342],[60.5,-0.3521,6.1284,0.08324],[61.0,-0.3521,6.2632,0.08308],[61.5,-0.3521,6.3954,0.08292],[62.0,-0.3521,6.5251,0.08279],[62.5,-0.3521,6.6527,0.08266],[63.0,-0.3521,6.7786,0.08255],[63.5,-0.3521,6.9028,0.08245],[64.0,-0.3521,7.0255,0.08236],[64.5,-0.3521,7.1467,0.08229],[65.0,-0.3521,7.2666,0.08223],[65.5,-0.3521,7.3854,0.08218],[66.0,-0.3521,7.5034,0.08215],[66.5,-0.3521,7.6206,0.08213],[67.0,-0.3521,7.737,0.08212],[67.5,-0.3521,7.8526,0.08212],[68.0,-0.3521,7.9674,0.08214],[68.5,-0.3521,8.0816,0.08216],[69.0,-0.3521,8.1955,0.08219],[69.5,-0.3521,8.3092,0.08224],[70.0,-0.3521,8.4227,0.08229],[70.5,-0.3521,8.5358,0.08235],[71.0,-0.3521,8.648,0.08241],[71.5,-0.3521,8.7594,0.08248],[72.0,-0.3521,8.8697,0.08254],[72.5,-0.3521,8.9788,0.08262],[73.0,-0.3521,9.0865,0.08269],[73.5,-0.3521,9.1927,0.08276],[74.0,-0.3521,9.2974,0.08283],[74.5,-0.3521,9.401,0.08289],[75.0,-0.3521,9.5032,0.08295],[75.5,-0.3521,9.6041,0.08301],[76.0,-0.3521,9.7033,0.08307],[76.5,-0.3521,9.8007,0.08311],[77.0,-0.3521,9.8963,0.08314],[77.5,-0.3521,9.9902,0.08317],[78.0,-0.3521,10.0827,0.08318],[78.5,-0.3521,10.1741,0.08318],[79.0,-0.3521,10.2649,0.08316],[79.5,-0.3521,10.3558,0.08313],[80.0,-0.3521,10.4475,0.08308],[80.5,-0.3521,10.5405,0.08301],[81.0,-0.3521,10.6352,0.08293],[81.5,-0.3521,10.7322,0.08284],[82.0,-0.3521,10.8321,0.08273],[82.5,-0.3521,10.935,0.0826],[83.0,-0.3521,11.0415,0.08246],[83.5,-0.3521,11.1516,0.08231],[84.0,-0.3521,11.2651,0.08215],[84.5,-0.3521,11.3817,0.08198],[85.0,-0.3521,11.5007,0.08181],[85.5,-0.3521,11.6218,0.08163],[86.0,-0.3521,11.7444,0.08145],[86.5,-0.3521,11.8678,0.08128],[87.0,-0.3521,11.9916,0.08111],[87.5,-0.3521,12.1152,0.08096],[88.0,-0.3521,12.2382,0.08082],[88.5,-0.3521,12.3603,0.08069],[89.0,-0.3521,12.4815,0.08058],[89.5,-0.3521,12.6017,0.08048],[90.0,-0.3521,12.7209,0.08041],[90.5,-0.3521,12.8392,0.08034],[91.0,-0.3521,12.9569,0.0803],[91.5,-0.3521,13.0742,0.08026],[92.0,-0.3521,13.191,0.08025],[92.5,-0.3521,13.3075,0.08025],[93.0,-0.3521,13.4239,0.08026],[93.5,-0.3521,13.5404,0.08029],[94.0,-0.3521,13.6572,0.08034],[94.5,-0.3521,13.7746,0.0804],[95.0,-0.3521,13.8928,0.08047],[95.5,-0.3521,14.012,0.08056],[96.0,-0.3521,14.1325,0.08067],[96.5,-0.3521,14.2544,0.08078],[97.0,-0.3521,14.3782,0.08092],[97.5,-0.3521,14.5038,0.08106],[98.0,-0.3521,14.6316,0.08122],[98.5,-0.3521,14.7614,0.08139],[99.0,-0.3521,14.8934,0.08157],[99.5,-0.3521,15.0275,0.08177],[100.0,-0.3521,15.1637,0.08198],[100.5,-0.3521,15.3018,0.0822],[101.0,-0.3521,15.4419,0.08243],[101.5,-0.3521,15.5838,0.08267],[102.0,-0.3521,15.7276,0.08292],[102.5,-0.3521,15.8732,0.08317],[103.0,-0.3521,16.0206,0.08343],[103.5,-0.3521,16.1697,0.0837],[104.0,-0.3521,16.3204,0.08397],[104.5,-0.3521,16.4728,0.08425],[105.0,-0.3521,16.6268,0.08453],[105.5,-0.3521,16.7826,0.08481],[106.0,-0.3521,16.9401,0.0851],[106.5,-0.3521,17.0995,0.08539],[107.0,-0.3521,17.2607,0.08568],[107.5,-0.3521,17.4237,0.08599],[108.0,-0.3521,17.5885,0.08629],[108.5,-0.3521,17.7553,0.0866],[109.0,-0.3521,17.9242,0.08691],[109.5,-0.3521,18.0954,0.08723],[110.0,-0.3521,18.2689,0.08755]],"P":[[45.0,-0.3833,2.4607,0.09029],[45.5,-0.3833,2.5457,0.09033],[46.0,-0.3833,2.6306,0.09037],[46.5,-0.3833,2.7155,0.0904],[47.0,-0.3833,2.8007,0.09044],[47.5,-0.3833,2.8867,0.09048],[48.0,-0.3833,2.9741,0.09052],[48.5,-0.3833,3.0636,0.09056],[49.0,-0.3833,3.156,0.0906],[49.5,-0.3833,3.252,0.09064],[50.0,-0.3833,3.3518,0.09068],[50.5,-0.3833,3.4557,0.09072],[51.0,-0.3833,3.5636,0.09076],[51.5,-0.3833,3.6754,0.0908],[52.0,-0.3833,3.7911,0.09085],[52.5,-0.3833,3.9105,0.09089],[53.0,-0.3833,4.0332,0.09093],[53.5,-0.3833,4.1591,0.09098],[54.0,-0.3833,4.2875,0.09102],[54.5,-0.3833,4.4179,0.09106],[55.0,-0.3833,4.5498,0.0911],[55.5,-0.3833,4.6827,0.09114],[56.0,-0.3833,4.8162,0.09118],[56.5,-0.3833,4.95,0.09121],[57.0,-0.3833,5.0837,0.09125],[57.5,-0.3833,5.2173,0.09128],[58.0,-0.3833,5.3507,0.0913],[58.5,-0.3833,5.4834,0.09132],[59.0,-0.3833,5.6151,0.09134],[59.5,-0.3833,5.7454,0.09135],[60.0,-0.3833,5.8742,0.09136],[60.5,-0.3833,6.0014,0.09137],[61.0,-0.3833,6.127,0.09137],[61.5,-0.3833,6.2511,0.09136],[62.0,-0.3833,6.3738,0.09135],[62.5,-0.3833,6.4948,0.09133],[63.0,-0.3833,6.6144,0.09131],[63.5,-0.3833,6.7328,0.09129],[64.0,-0.3833,6.8501,0.09126],[64.5,-0.3833,6.9662,0.09123],[65.0,-0.3833,7.0812,0.09119],[65.5,-0.3833,7.195,0.09115],[66.0,-0.3833,7.3076,0.0911],[66.5,-0.3833,7.4189,0.09106],[67.0,-0.3833,7.5288,0.09101],[67.5,-0.3833,7.6375,0.09096],[68.0,-0.3833,7.7448,0.0909],[68.5,-0.3833,7.8509,0.09085],[69.0,-0.3833,7.9559,0.09079],[69.5,-0.3833,8.0599,0.09074],[70.0,-0.3833,8.163,0.09068],[70.5,-0.3833,8.2651,0.09062],[71.0,-0.3833,8.3666,0.09056],[71.5,-0.3833,8.4676,0.0905],[72.0,-0.3833,8.5679,0.09043],[72.5,-0.3833,8.6674,0.09037],[73.0,-0.3833,8.7661,0.09031],[73.5,-0.3833,8.8638,0.09025],[74.0,-0.3833,8.9601,0.09018],[74.5,-0.3833,9.0552,0.09012],[75.0,-0.3833,9.149,0.09005],[75.5,-0.3833,9.2418,0.08999],[76.0,-0.3833,9.3337,0.08992],[76.5,-0.3833,9.4252,0.08985],[77.0,-0.3833,9.5166,0.08979],[77.5,-0.3833,9.6086,0.08972],[78.0,-0.3833,9.7015,0.08965],[78.5,-0.3833,9.7957,0.08959],[79.0,-0.3833,9.8915,0.08952],[79.5,-0.3833,9.9892,0.08946],[80.0,-0.3833,10.0891,0.0894],[80.5,-0.3833,10.1916,0.08934],[81.0,-0.3833,10.2965,0.08928],[81.5,-0.3833,10.4041,0.08923],[82.0,-0.3833,10.514,0.08918],[82.5,-0.3833,10.6263,0.08914],[83.0,-0.3833,10.741,0.0891],[83.5,-0.3833,10.8578,0.08906],[84.0,-0.3833,10.9767,0.08903],[84.5,-0.3833,11.0974,0.089],[85.0,-0.3833,11.2198,0.08898],[85.5,-0.3833,11.3435,0.08897],[86.0,-0.3833,11.4684,0.08895],[86.5,-0.3833,11.594,0.08895],[87.0,-0.3833,11.7201,0.08895],[87.5,-0.3833,11.8461,0.08895],[88.0,-0.3833,11.972,0.08896],[88.5,-0.3833,12.0976,0.08898],[89.0,-0.3833,12.2229,0.089],[89.5,-0.3833,12.3477,0.08903],[90.0,-0.3833,12.4723,0.08906],[90.5,-0.3833,12.5965,0.08909],[91.0,-0.3833,12.7205,0.08913],[91.5,-0.3833,12.8443,0.08918],[92.0,-0.3833,12.9681,0.08923],[92.5,-0.3833,13.092,0.08928],[93.0,-0.3833,13.2158,0.08934],[93.5,-0.3833,13.3399,0.08941],[94.0,-0.3833,13.4643,0.08948],[94.5,-0.3833,13.5892,0.08955],[95.0,-0.3833,13.7146,0.08963],[95.5,-0.3833,13.8408,0.08972],[96.0,-0.3833,13.9676,0.08981],[96.5,-0.3833,14.0953,0.0899],[97.0,-0.3833,14.2239,0.09],[97.5,-0.3833,14.3537,0.0901],[98.0,-0.3833,14.4848,0.09021],[98.5,-0.3833,14.6174,0.09033],[99.0,-0.3833,14.7519,0.09044],[99.5,-0.3833,14.8882,0.09057],[100.0,-0.3833,15.0267,0.09069],[100.5,-0.3833,15.1676,0.09083],[101.0,-0.3833,15.3108,0.09096],[101.5,-0.3833,15.4564,0.0911],[102.0,-0.3833,15.6046,0.09125],[102.5,-0.3833,15.7553,0.09139],[103.0,-0.3833,15.9087,0.09155],[103.5,-0.3833,16.0645,0.0917],[104.0,-0.3833,16.2229,0.09186],[104.5,-0.3833,16.3837,0.09203],[105.0,-0.3833,16.547,0.09219],[105.5,-0.3833,16.7129,0.09236],[106.0,-0.3833,16.8814,0.09254],[106.5,-0.3833,17.0527,0.09271],[107.0,-0.3833,17.2269,0.09289],[107.5,-0.3833,17.4039,0.09307],[108.0,-0.3833,17.5839,0.09326],[108.5,-0.3833,17.7668,0.09344],[109.0,-0.3833,17.9526,0.09363],[109.5,-0.3833,18.1412,0.09382],[110.0,-0.3833,18.3324,0.09401]]},"bbtb":{"L":[[65.0,-0.3521,7.4327,0.08217],[65.5,-0.3521,7.5504,0.08214],[66.0,-0.3521,7.6673,0.08212],[66.5,-0.3521,7.7834,0.08212],[67.0,-0.3521,7.8986,0.08213],[67.5,-0.3521,8.0132,0.08214],[68.0,-0.3521,8.1272,0.08217],[68.5,-0.3521,8.241,0.08221],[69.0,-0.3521,8.3547,0.08226],[69.5,-0.3521,8.468,0.08231],[70.0,-0.3521,8.5808,0.08237],[70.5,-0.3521,8.6927,0.08243],[71.0,-0.3521,8.8036,0.0825],[71.5,-0.3521,8.9135,0.08257],[72.0,-0.3521,9.0221,0.08264],[72.5,-0.3521,9.1292,0.08272],[73.0,-0.3521,9.2347,0.08278],[73.5,-0.3521,9.339,0.08285],[74.0,-0.3521,9.442,0.08292],[74.5,-0.3521,9.5438,0.08298],[75.0,-0.3521,9.644,0.08303],[75.5,-0.3521,9.7425,0.08308],[76.0,-0.3521,9.8392,0.08312],[76.5,-0.3521,9.9341,0.08315],[77.0,-0.3521,10.0274,0.08317],[77.5,-0.3521,10.1194,0.08318],[78.0,-0.3521,10.2105,0.08317],[78.5,-0.3521,10.3012,0.08315],[79.0,-0.3521,10.3923,0.08311],[79.5,-0.3521,10.4845,0.08305],[80.0,-0.3521,10.5781,0.08298],[80.5,-0.3521,10.6737,0.0829],[81.0,-0.3521,10.7718,0.08279],[81.5,-0.3521,10.8728,0.08268],[82.0,-0.3521,10.9772,0.08255],[82.5,-0.3521,11.0851,0.08241],[83.0,-0.3521,11.1966,0.08225],[83.5,-0.3521,11.3114,0.08209],[84.0,-0.3521,11.429,0.08191],[84.5,-0.3521,11.549,0.08174],[85.0,-0.3521,11.6707,0.08156],[85.5,-0.3521,11.7937,0.08138],[86.0,-0.3521,11.9173,0.08121],[86.5,-0.3521,12.0411,0.08105],[87.0,-0.3521,12.1645,0.0809],[87.5,-0.3521,12.2871,0.08076],[88.0,-0.3521,12.4089,0.08064],[88.5,-0.3521,12.5298,0.08054],[89.0,-0.3521,12.6495,0.08045],[89.5,-0.3521,12.7683,0.08038],[90.0,-0.3521,12.8864,0.08032],[90.5,-0.3521,13.0038,0.08028],[91.0,-0.3521,13.1209,0.08025],[91.5,-0.3521,13.2376,0.08024],[92.0,-0.3521,13.3541,0.08025],[92.5,-0.3521,13.4705,0.08027],[93.0,-0.3521,13.587,0.08031],[93.5,-0.3521,13.7041,0.08036],[94.0,-0.3521,13.8217,0.08043],[94.5,-0.3521,13.9403,0.08051],[95.0,-0.3521,14.06,0.0806],[95.5,-0.3521,14.1811,0.08071],[96.0,-0.3521,14.3037,0.08083],[96.5,-0.3521,14.4282,0.08097],[97.0,-0.3521,14.5547,0.08112],[97.5,-0.3521,14.6832,0.08129],[98.0,-0.3521,14.814,0.08146],[98.5,-0.3521,14.9468,0.08165],[99.0,-0.3521,15.0818,0.08185],[99.5,-0.3521,15.2187,0.08206],[100.0,-0.3521,15.3576,0.08229],[100.5,-0.3521,15.4985,0.08252],[101.0,-0.3521,15.6412,0.08277],[101.5,-0.3521,15.7857,0.08302],[102.0,-0.3521,15.932,0.08328],[102.5,-0.3521,16.0801,0.08354],[103.0,-0.3521,16.2298,0.08381],[103.5,-0.3521,16.3812,0.08408],[104.0,-0.3521,16.5342,0.08436],[104.5,-0.3521,16.6889,0.08464],[105.0,-0.3521,16.8454,0.08493],[105.5,-0.3521,17.0036,0.08521],[106.0,-0.3521,17.1637,0.08551],[106.5,-0.3521,17.3256,0.0858],[107.0,-0.3521,17.4894,0.08611],[107.5,-0.3521,17.655,0.08641],[108.0,-0.3521,17.8226,0.08673],[108.5,-0.3521,17.9924,0.08704],[109.0,-0.3521,18.1645,0.08736],[109.5,-0.3521,18.339,0.08768],[110.0,-0.3521,18.5158,0.088],[110.5,-0.3521,18.6948,0.08832],[111.0,-0.3521,18.8759,0.08864],[111.5,-0.3521,19.059,0.08896],[112.0,-0.3521,19.2439,0.08928],[112.5,-0.3521,19.4304,0.0896],[113.0,-0.3521,19.6185,0.08991],[113.5,-0.3521,19.8081,0.09022],[114.0,-0.3521,19.999,0.09054],[114.5,-0.3521,20.1912,0.09085],[115.0,-0.3521,20.3846,0.09116],[115.5,-0.3521,20.5789,0.09147],[116.0,-0.3521,20.7741,0.09177],[116.5,-0.3521,20.97,0.09208],[117.0,-0.3521,21.1666,0.09239],[117.5,-0.3521,21.3636,0.0927],[118.0,-0.3521,21.5611,0.093],[118.5,-0.3521,21.7588,0.09331],[119.0,-0.3521,21.9568,0.09362],[119.5,-0.3521,22.1549,0.09393],[120.0,-0.3521,22.353,0.09424]],"P":[[65.0,-0.3833,7.2402,0.09113],[65.5,-0.3833,7.3523,0.09109],[66.0,-0.3833,7.463,0.09104],[66.5,-0.3833,7.5724,0.09099],[67.0,-0.3833,7.6806,0.09094],[67.5,-0.3833,7.7874,0.09088],[68.0,-0.3833,7.893,0.09083],[68.5,-0.3833,7.9976,0.09077],[69.0,-0.3833,8.1012,0.09071],[69.5,-0.3833,8.2039,0.09065],[70.0,-0.3833,8.3058,0.09059],[70.5,-0.3833,8.4071,0.09053],[71.0,-0.3833,8.5078,0.09047],[71.5,-0.3833,8.6078,0.09041],[72.0,-0.3833,8.707,0.09035],[72.5,-0.3833,8.8053,0.09028],[73.0,-0.3833,8.9025,0.09022],[73.5,-0.3833,8.9983,0.09016],[74.0,-0.3833,9.0928,0.09009],[74.5,-0.3833,9.1862,0.09003],[75.0,-0.3833,9.2786,0.08996],[75.5,-0.3833,9.3703,0.08989],[76.0,-0.3833,9.4617,0.08983],[76.5,-0.3833,9.5533,0.08976],[77.0,-0.3833,9.6456,0.08969],[77.5,-0.3833,9.739,0.08963],[78.0,-0.3833,9.8338,0.08956],[78.5,-0.3833,9.9303,0.0895],[79.0,-0.3833,10.0289,0.08943],[79.5,-0.3833,10.1298,0.08937],[80.0,-0.3833,10.2332,0.08932],[80.5,-0.3833,10.3393,0.08926],[81.0,-0.3833,10.4477,0.08921],[81.5,-0.3833,10.5586,0.08916],[82.0,-0.3833,10.6719,0.08912],[82.5,-0.3833,10.7874,0.08908],[83.0,-0.3833,10.9051,0.08905],[83.5,-0.3833,11.0248,0.08902],[84.0,-0.3833,11.1462,0.08899],[84.5,-0.3833,11.2691,0.08897],[85.0,-0.3833,11.3934,0.08896],[85.5,-0.3833,11.5186,0.08895],[86.0,-0.3833,11.6444,0.08895],[86.5,-0.3833,11.7705,0.08895],[87.0,-0.3833,11.8965,0.08896],[87.5,-0.3833,12.0223,0.08897],[88.0,-0.3833,12.1478,0.08899],[88.5,-0.3833,12.2729,0.08901],[89.0,-0.3833,12.3976,0.08904],[89.5,-0.3833,12.522,0.08907],[90.0,-0.3833,12.6461,0.08911],[90.5,-0.3833,12.77,0.08915],[91.0,-0.3833,12.8939,0.0892],[91.5,-0.3833,13.0177,0.08925],[92.0,-0.3833,13.1415,0.08931],[92.5,-0.3833,13.2654,0.08937],[93.0,-0.3833,13.3896,0.08944],[93.5,-0.3833,13.5142,0.08951],[94.0,-0.3833,13.6393,0.08959],[94.5,-0.3833,13.765,0.08967],[95.0,-0.3833,13.8914,0.08975],[95.5,-0.3833,14.0186,0.08984],[96.0,-0.3833,14.1466,0.08994],[96.5,-0.3833,14.2757,0.09004],[97.0,-0.3833,14.4059,0.09015],[97.5,-0.3833,14.5376,0.09026],[98.0,-0.3833,14.671,0.09037],[98.5,-0.3833,14.8062,0.09049],[99.0,-0.3833,14.9434,0.09062],[99.5,-0.3833,15.0828,0.09075],[100.0,-0.3833,15.2246,0.09088],[100.5,-0.3833,15.3687,0.09102],[101.0,-0.3833,15.5154,0.09116],[101.5,-0.3833,15.6646,0.09131],[102.0,-0.3833,15.8164,0.09146],[102.5,-0.3833,15.9707,0.09161],[103.0,-0.3833,16.1276,0.09177],[103.5,-0.3833,16.287,0.09193],[104.0,-0.3833,16.4488,0.09209],[104.5,-0.3833,16.6131,0.09226],[105.0,-0.3833,16.78,0.09243],[105.5,-0.3833,16.9496,0.09261],[106.0,-0.3833,17.122,0.09278],[106.5,-0.3833,17.2973,0.09296],[107.0,-0.3833,17.4755,0.09315],[107.5,-0.3833,17.6567,0.09333],[108.0,-0.3833,17.8407,0.09352],[108.5,-0.3833,18.0277,0.09371],[109.0,-0.3833,18.2174,0.0939],[109.5,-0.3833,18.4096,0.09409],[110.0,-0.3833,18.6043,0.09428],[110.5,-0.3833,18.8015,0.09448],[111.0,-0.3833,19.0009,0.09467],[111.5,-0.3833,19.2024,0.09487],[112.0,-0.3833,19.406,0.09507],[112.5,-0.3833,19.6116,0.09527],[113.0,-0.3833,19.819,0.09546],[113.5,-0.3833,20.028,0.09566],[114.0,-0.3833,20.2385,0.09586],[114.5,-0.3833,20.4502,0.09606],[115.0,-0.3833,20.6629,0.09626],[115.5,-0.3833,20.8766,0.09646],[116.0,-0.3833,21.0909,0.09666],[116.5,-0.3833,21.3059,0.09686],[117.0,-0.3833,21.5213,0.09707],[117.5,-0.3833,21.737,0.09727],[118.0,-0.3833,21.9529,0.09747],[118.5,-0.3833,22.169,0.09767],[119.0,-0.3833,22.3851,0.09788],[119.5,-0.3833,22.6012,0.09808],[120.0,-0.3833,22.8173,0.09828]]},"imt02":{"L":[[0.0,-0.3053,13.4069,0.0956],[1.0,0.2708,14.9441,0.09027],[2.0,0.1118,16.3195,0.08677],[3.0,0.0068,16.8987,0.08495],[4.0,-0.0727,17.1579,0.08378],[5.0,-0.137,17.2919,0.08296],[6.0,-0.1913,17.3422,0.08234],[7.0,-0.2385,17.3288,0.08183],[8.0,-0.2802,17.2647,0.0814],[9.0,-0.3176,17.1662,0.08102],[10.0,-0.3516,17.0488,0.08068],[11.0,-0.3828,16.9239,0.08037],[12.0,-0.4115,16.7981,0.08009],[13.0,-0.4382,16.6743,0.07982],[14.0,-0.463,16.5548,0.07958],[15.0,-0.4863,16.4409,0.07935],[16.0,-0.5082,16.3335,0.07913],[17.0,-0.5289,16.2329,0.07892],[18.0,-0.5484,16.1392,0.07873],[19.0,-0.5669,16.0528,0.07854],[20.0,-0.5846,15.9743,0.07836],[21.0,-0.6014,15.9039,0.07818],[22.0,-0.6174,15.8412,0.07802],[23.0,-0.6328,15.7852,0.07786],[24.0,-0.6473,15.7356,0.07771]],"P":[[0.0,-0.0631,13.3363,0.09272],[1.0,0.3448,14.5679,0.09556],[2.0,0.1749,15.7679,0.09371],[3.0,0.0643,16.3574,0.09254],[4.0,-0.0191,16.6703,0.09166],[5.0,-0.0864,16.8386,0.09096],[6.0,-0.1429,16.9083,0.09036],[7.0,-0.1916,16.902,0.08984],[8.0,-0.2344,16.8404,0.08939],[9.0,-0.2725,16.7406,0.08898],[10.0,-0.3068,16.6184,0.08861],[11.0,-0.3381,16.4875,0.08828],[12.0,-0.3667,16.3568,0.08797],[13.0,-0.3932,16.2311,0.08768],[14.0,-0.4177,16.1128,0.08741],[15.0,-0.4407,16.0028,0.08716],[16.0,-0.4623,15.9017,0.08693],[17.0,-0.4825,15.8096,0.08671],[18.0,-0.5017,15.7263,0.0865],[19.0,-0.5199,15.6517,0.0863],[20.0,-0.5372,15.5855,0.08612],[21.0,-0.5537,15.5278,0.08594],[22.0,-0.5695,15.4787,0.08577],[23.0,-0.5846,15.438,0.0856],[24.0,-0.5989,15.4052,0.08545]]},"imt25":{"L":[[24.0,-0.6187,16.0189,0.07785],[25.0,-0.584,15.98,0.07792],[26.0,-0.5497,15.9414,0.078],[27.0,-0.5166,15.9036,0.07808],[28.0,-0.485,15.8667,0.07818],[29.0,-0.4552,15.8306,0.07829],[30.0,-0.4274,15.7953,0.07841],[31.0,-0.4016,15.7606,0.07854],[32.0,-0.3782,15.7267,0.07867],[33.0,-0.3572,15.6934,0.07882],[34.0,-0.3388,15.661,0.07897],[35.0,-0.3231,15.6294,0.07914],[36.0,-0.3101,15.5988,0.07931],[37.0,-0.3,15.5693,0.0795],[38.0,-0.2927,15.541,0.07969],[39.0,-0.2884,15.514,0.0799],[40.0,-0.2869,15.4885,0.08012],[41.0,-0.2881,15.4645,0.08036],[42.0,-0.2919,15.442,0.08061],[43.0,-0.2981,15.421,0.08087],[44.0,-0.3067,15.4013,0.08115],[45.0,-0.3174,15.3827,0.08144],[46.0,-0.3303,15.3652,0.08174],[47.0,-0.3452,15.3485,0.08205],[48.0,-0.3622,15.3326,0.08238],[49.0,-0.3811,15.3174,0.08272],[50.0,-0.4019,15.3029,0.08307],[51.0,-0.4245,15.2891,0.08343],[52.0,-0.4488,15.2759,0.0838],[53.0,-0.4747,15.2633,0.08418],[54.0,-0.5019,15.2514,0.08457],[55.0,-0.5303,15.24,0.08496],[56.0,-0.5599,15.2291,0.08536],[57.0,-0.5905,15.2188,0.08577],[58.0,-0.6223,15.2091,0.08617],[59.0,-0.6552,15.2,0.08659],[60.0,-0.6892,15.1916,0.087]],"P":[[24.0,-0.5684,15.6881,0.08454],[25.0,-0.5684,15.659,0.08452],[26.0,-0.5684,15.6308,0.08449],[27.0,-0.5684,15.6037,0.08446],[28.0,-0.5684,15.5777,0.08444],[29.0,-0.5684,15.5523,0.08443],[30.0,-0.5684,15.5276,0.08444],[31.0,-0.5684,15.5034,0.08448],[32.0,-0.5684,15.4798,0.08455],[33.0,-0.5684,15.4572,0.08467],[34.0,-0.5684,15.4356,0.08484],[35.0,-0.5684,15.4155,0.08506],[36.0,-0.5684,15.3968,0.08535],[37.0,-0.5684,15.3796,0.08569],[38.0,-0.5684,15.3638,0.08609],[39.0,-0.5684,15.3493,0.08654],[40.0,-0.5684,15.3358,0.08704],[41.0,-0.5684,15.3233,0.08757],[42.0,-0.5684,15.3116,0.08813],[43.0,-0.5684,15.3007,0.08872],[44.0,-0.5684,15.2905,0.08931],[45.0,-0.5684,15.2814,0.08991],[46.0,-0.5684,15.2732,0.09051],[47.0,-0.5684,15.2661,0.0911],[48.0,-0.5684,15.2602,0.09168],[49.0,-0.5684,15.2556,0.09227],[50.0,-0.5684,15.2523,0.09286],[51.0,-0.5684,15.2503,0.09345],[52.0,-0.5684,15.2496,0.09403],[53.0,-0.5684,15.2502,0.0946],[54.0,-0.5684,15.2519,0.09515],[55.0,-0.5684,15.2544,0.09568],[56.0,-0.5684,15.2575,0.09618],[57.0,-0.5684,15.2612,0.09665],[58.0,-0.5684,15.2653,0.09709],[59.0,-0.5684,15.2698,0.0975],[60.0,-0.5684,15.2747,0.09789]]},"lku":{"L":[[0.0,1.0,34.4618,0.03686],[1.0,1.0,37.2759,0.03133],[2.0,1.0,39.1285,0.02997],[3.0,1.0,40.5135,0.02918],[4.0,1.0,41.6317,0.02868],[5.0,1.0,42.5576,0.02837],[6.0,1.0,43.3306,0.02817],[7.0,1.0,43.9803,0.02804],[8.0,1.0,44.53,0.02796],[9.0,1.0,44.9998,0.02792],[10.0,1.0,45.4051,0.0279],[11.0,1.0,45.7573,0.02789],[12.0,1.0,46.0661,0.02789],[13.0,1.0,46.3395,0.02789],[14.0,1.0,46.5844,0.02791],[15.0,1.0,46.806,0.02792],[16.0,1.0,47.0088,0.02795],[17.0,1.0,47.1962,0.02797],[18.0,1.0,47.3711,0.028],[19.0,1.0,47.5357,0.02803],[20.0,1.0,47.6919,0.02806],[21.0,1.0,47.8408,0.0281],[22.0,1.0,47.9833,0.02813],[23.0,1.0,48.1201,0.02817],[24.0,1.0,48.2515,0.02821],[25.0,1.0,48.3777,0.02825],[26.0,1.0,48.4989,0.0283],[27.0,1.0,48.6151,0.02834],[28.0,1.0,48.7264,0.02838],[29.0,1.0,48.8331,0.02842],[30.0,1.0,48.9351,0.02847],[31.0,1.0,49.0327,0.02851],[32.0,1.0,49.126,0.02855],[33.0,1.0,49.2153,0.02859],[34.0,1.0,49.3007,0.02863],[35.0,1.0,49.3826,0.02867],[36.0,1.0,49.4612,0.02871],[37.0,1.0,49.5367,0.02875],[38.0,1.0,49.6093,0.02878],[39.0,1.0,49.6791,0.02882],[40.0,1.0,49.7465,0.02886],[41.0,1.0,49.8116,0.02889],[42.0,1.0,49.8745,0.02893],[43.0,1.0,49.9354,0.02896],[44.0,1.0,49.9942,0.02899],[45.0,1.0,50.0512,0.02903],[46.0,1.0,50.1064,0.02906],[47.0,1.0,50.1598,0.02909],[48.0,1.0,50.2115,0.02912],[49.0,1.0,50.2617,0.02915],[50.0,1.0,50.3105,0.02918],[51.0,1.0,50.3578,0.02921],[52.0,1.0,50.4039,0.02924],[53.0,1.0,50.4488,0.02927],[54.0,1.0,50.4926,0.02929],[55.0,1.0,50.5354,0.02932],[56.0,1.0,50.5772,0.02935],[57.0,1.0,50.6183,0.02938],[58.0,1.0,50.6587,0.0294],[59.0,1.0,50.6984,0.02943],[60.0,1.0,50.7375,0.02946]],"P":[[0.0,1.0,33.8787,0.03496],[1.0,1.0,36.5463,0.0321],[2.0,1.0,38.2521,0.03168],[3.0,1.0,39.5328,0.0314],[4.0,1.0,40.5817,0.03119],[5.0,1.0,41.459,0.03102],[6.0,1.0,42.1995,0.03087],[7.0,1.0,42.829,0.03075],[8.0,1.0,43.3671,0.03063],[9.0,1.0,43.83,0.03053],[10.0,1.0,44.2319,0.03044],[11.0,1.0,44.5844,0.03035],[12.0,1.0,44.8965,0.03027],[13.0,1.0,45.1752,0.03019],[14.0,1.0,45.4265,0.03012],[15.0,1.0,45.6551,0.03006],[16.0,1.0,45.865,0.02999],[17.0,1.0,46.0598,0.02993],[18.0,1.0,46.2424,0.02987],[19.0,1.0,46.4152,0.02982],[20.0,1.0,46.5801,0.02977],[21.0,1.0,46.7384,0.02972],[22.0,1.0,46.8913,0.02967],[23.0,1.0,47.0391,0.02962],[24.0,1.0,47.1822,0.02957],[25.0,1.0,47.3204,0.02953],[26.0,1.0,47.4536,0.02949],[27.0,1.0,47.5817,0.02945],[28.0,1.0,47.7045,0.02941],[29.0,1.0,47.8219,0.02937],[30.0,1.0,47.934,0.02933],[31.0,1.0,48.041,0.02929],[32.0,1.0,48.1432,0.02926],[33.0,1.0,48.2408,0.02922],[34.0,1.0,48.3343,0.02919],[35.0,1.0,48.4239,0.02915],[36.0,1.0,48.5099,0.02912],[37.0,1.0,48.5926,0.02909],[38.0,1.0,48.6722,0.02906],[39.0,1.0,48.7489,0.02903],[40.0,1.0,48.8228,0.029],[41.0,1.0,48.8941,0.02897],[42.0,1.0,48.9629,0.02894],[43.0,1.0,49.0294,0.02891],[44.0,1.0,49.0937,0.02888],[45.0,1.0,49.156,0.02886],[46.0,1.0,49.2164,0.02883],[47.0,1.0,49.2751,0.0288],[48.0,1.0,49.3321,0.02878],[49.0,1.0,49.3877,0.02875],[50.0,1.0,49.4419,0.02873],[51.0,1.0,49.4947,0.0287],[52.0,1.0,49.5464,0.02868],[53.0,1.0,49.5969,0.02865],[54.0,1.0,49.6464,0.02863],[55.0,1.0,49.6947,0.02861],[56.0,1.0,49.7421,0.02859],[57.0,1.0,49.7885,0.02856],[58.0,1.0,49.8341,0.02854],[59.0,1.0,49.8789,0.02852],[60.0,1.0,49.9229,0.0285]]}};
+S.tumbuh=S.tumbuh||[];S.imun=S.imun||{};S.mile=S.mile||{};S.jurnal=S.jurnal||{};
+const ageDays=(lahir,tgl)=>Math.max(0,dayDiff(lahir,tgl));
+const ageMoAt=t=>ageDays(S.anak.lahir,t)/30.4375;
+function lmsAt(tab,x){if(x<tab[0][0]||x>tab[tab.length-1][0])return null;let i=0;while(i<tab.length-2&&tab[i+1][0]<x)i++;const a=tab[i],b=tab[i+1],f=b[0]===a[0]?0:(x-a[0])/(b[0]-a[0]);return[a[1]+(b[1]-a[1])*f,a[2]+(b[2]-a[2])*f,a[3]+(b[3]-a[3])*f]}
+const xOf=(z,[L,M,S2])=>L?M*Math.pow(1+L*S2*z,1/L):M*Math.exp(S2*z);
+function zOf(X,lms,adj){if(!lms||!(X>0))return null;const[L,M,S2]=lms;let z=L?(Math.pow(X/M,L)-1)/(L*S2):Math.log(X/M)/S2;
+ if(adj&&z>3){const s3=xOf(3,lms),s23=s3-xOf(2,lms);z=3+(X-s3)/s23}else if(adj&&z<-3){const s3=xOf(-3,lms),s23=xOf(-2,lms)-s3;z=-3+(X-s3)/s23}return z}
+const sexT=k=>WHO[k][S.anak.jk==='P'?'P':'L'];
+function hAdj(m,h,cara){if(!h)return h;const c=cara==='auto'?(m<24?'baring':'berdiri'):cara;if(m<24&&c==='berdiri')return h+.7;if(m>=24&&c==='baring')return h-.7;return h}
+function zAll(r){const m=ageMoAt(r.tgl),h=hAdj(m,r.tb,r.cara||'auto'),o={m,h};if(m>60.5)return o;
+ o.bbu=r.bb?zOf(r.bb,lmsAt(sexT('bbu'),m),1):null;
+ o.tbu=h?zOf(h,lmsAt(sexT(m<24?'pbu':'tbu'),m),0):null;
+ o.bbtb=r.bb&&h?zOf(r.bb,lmsAt(sexT(m<24?'bbpb':'bbtb'),h),1):null;
+ o.imt=r.bb&&h?zOf(r.bb/((h/100)**2),lmsAt(sexT(m<24?'imt02':'imt25'),m),1):null;
+ o.lku=r.lk?zOf(r.lk,lmsAt(sexT('lku'),m),0):null;return o}
+const CAT={
+ bbu:z=>z<-3?['Berat badan sangat kurang','bad']:z<-2?['Berat badan kurang','warn']:z>1?['Risiko berat badan lebih','warn']:['Berat badan normal','ok'],
+ tbu:z=>z<-3?['Sangat pendek','bad']:z<-2?['Pendek','warn']:z>3?['Tinggi','warn']:['Normal','ok'],
+ bbtb:z=>z<-3?['Gizi buruk','bad']:z<-2?['Gizi kurang','warn']:z>3?['Obesitas','bad']:z>2?['Gizi lebih','warn']:z>1?['Berisiko gizi lebih','warn']:['Gizi baik','ok'],
+ imt:z=>z<-3?['Gizi buruk','bad']:z<-2?['Gizi kurang','warn']:z>3?['Obesitas','bad']:z>2?['Gizi lebih','warn']:z>1?['Berisiko gizi lebih','warn']:['Gizi baik','ok'],
+ lku:z=>z<-2?['Di bawah normal (mikrosefali?)','bad']:z>2?['Di atas normal (makrosefali?)','bad']:['Normal','ok']};
+const INDI=[['bbu','Berat menurut umur','BB/U'],['tbu','Panjang/tinggi menurut umur','TB/U'],['bbtb','Berat menurut panjang/tinggi','BB/TB'],['imt','Indeks massa tubuh','IMT/U'],['lku','Lingkar kepala','LK/U']];
+const fz=z=>(z>0?'+':'')+z.toFixed(2).replace('.',',')+' SD';
+let gInd='bbu',tkTab='gr';
+function needProfile(){const el=$('#tkNeed');if(!S.anak.lahir||!S.anak.jk){el.style.display='block';el.innerHTML='<b>Lengkapi profil si kecil dulu.</b> Tanggal lahir dan jenis kelamin dibutuhkan untuk menghitung status pertumbuhan dan jadwal imunisasi. <button class="btn p" style="margin-left:8px" id="tkProf">Isi profil</button>';$('#tkProf').onclick=()=>$('#kidBtn').click();return true}el.style.display='none';return false}
+function sortedG(){return S.tumbuh.slice().sort((a,b)=>a.tgl.localeCompare(b.tgl))}
+function renderGrowth(){
+ const need=needProfile(),G=sortedG(),last=G[G.length-1],am=ageMonths();
+ if(need){$('#zsB').innerHTML='';$('#gSvg').innerHTML='';$('#gTab').innerHTML='';return}
+ if(am!=null&&am>60){$('#zsB').innerHTML='<div class="zc" style="grid-column:1/-1"><b>Usia di atas 5 tahun</b><span>Grafik WHO di aplikasi ini untuk 0–5 tahun. Untuk usia 5–18 tahun, gunakan grafik IMT/U WHO 2007 di posyandu, sekolah, atau dokter. Data pengukuran tetap bisa dicatat di bawah.</span></div>'}
+ else if(!last)$('#zsB').innerHTML='<div class="zc" style="grid-column:1/-1"><b>Belum ada data</b><span>Masukkan berat dan panjang/tinggi si kecil di bawah untuk melihat statusnya.</span></div>';
+ else{const Z=zAll(last);$('#zsB').innerHTML=INDI.map(([k,l,s])=>{const z=Z[k];if(z==null)return`<div class="zc"><small>${s}</small><b>—</b><span>${k==='lku'?'Isi lingkar kepala':'Data belum lengkap'}</span></div>`;const[c,t]=CAT[k](z);return`<div class="zc z-${t}"><small>${s} · ${l}</small><b>${c}</b><span>${fz(z)}</span></div>`}).join('')}
+ $('#gSel').innerHTML=INDI.map(([k,,s])=>`<button data-g="${k}" class="${k===gInd?'on':''}">${s}</button>`).join('');
+ drawChart(G);
+ $('#gTab').innerHTML=G.length?G.slice().reverse().map(r=>{const Z=zAll(r),c=Z.bbtb!=null?CAT.bbtb(Z.bbtb):null;return`<tr><td>${fmtD(r.tgl)}</td><td>${fmtAge(Math.floor(Z.m))}</td><td>${r.bb?r.bb+' kg':'—'}</td><td>${r.tb?r.tb+' cm':'—'}</td><td>${r.lk?r.lk+' cm':'—'}</td><td>${c?`<span class="tag ${c[1]==='ok'?'pr':'fe'}">${c[0]}</span>`:'—'}</td><td><button class="btn g" data-gd="${r.id}" style="min-height:34px;padding:2px 10px;font-size:13px">Hapus</button></td></tr>`}).join(''):'<tr><td colspan="7" class="meta">Belum ada data.</td></tr>';
+}
+function drawChart(G){
+ const svg=$('#gSvg'),W=Math.max(320,Math.round(svg.clientWidth||720)),H=W<560?Math.round(W*.9):380,pl=40,pr=10,pt=14,pb=38,sx=S.anak.jk==='P'?'P':'L';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const am=Math.min(60,Math.max(0,ageMonths()||0)),span=am<24?24:60;
+ let tabs,xs,xlab;
+ if(gInd==='bbtb'){tabs=am<24?[WHO.bbpb[sx]]:[WHO.bbtb[sx]];xlab=am<24?'Panjang badan (cm)':'Tinggi badan (cm)'}
+ else if(gInd==='tbu'){tabs=span===24?[WHO.pbu[sx]]:[WHO.pbu[sx],WHO.tbu[sx]];xlab='Umur (bulan)'}
+ else if(gInd==='imt'){tabs=span===24?[WHO.imt02[sx]]:[WHO.imt02[sx],WHO.imt25[sx]];xlab='Umur (bulan)'}
+ else{tabs=[WHO[gInd==='bbu'?'bbu':'lku'][sx].filter(r=>r[0]<=span)];xlab='Umur (bulan)'}
+ const all=tabs.flat(),x0=all[0][0],x1=all[all.length-1][0];
+ const zs=[-3,-2,-1,0,1,2,3],line=z=>all.map(r=>[r[0],xOf(z,[r[1],r[2],r[3]])]);
+ const lines=Object.fromEntries(zs.map(z=>[z,line(z)]));
+ let y0=Math.min(...lines[-3].map(p=>p[1])),y1=Math.max(...lines[3].map(p=>p[1]));
+ const pts=G.map(r=>{const Z=zAll(r),v=gInd==='bbu'?r.bb:gInd==='tbu'?Z.h:gInd==='lku'?r.lk:gInd==='imt'?(r.bb&&Z.h?r.bb/((Z.h/100)**2):null):r.bb;const x=gInd==='bbtb'?Z.h:Z.m;return v&&x!=null&&x>=x0&&x<=x1?[x,v,r]:null}).filter(Boolean);
+ pts.forEach(p=>{y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1])});const pad=(y1-y0)*.04;y0-=pad;y1+=pad;
+ const X=x=>pl+(x-x0)/(x1-x0)*(W-pl-pr),Y=y=>pt+(1-(y-y0)/(y1-y0))*(H-pt-pb);
+ const path=a=>a.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');
+ const band=(a,b,c,o)=>`<path d="${path(lines[a])}${lines[b].slice().reverse().map(p=>'L'+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}Z" fill="${c}" opacity="${o}"/>`;
+ const upOk=gInd==='bbu'?1:gInd==='lku'||gInd==='tbu'?(gInd==='lku'?2:3):1;
+ let s=`<rect x="${pl}" y="${pt}" width="${W-pl-pr}" height="${H-pt-pb}" fill="none"/>`;
+ s+=band(-3,-2,'#ffc857',.45)+band(-2,upOk,'#4caf50',.22);
+ if(upOk<3)s+=band(upOk,Math.min(3,upOk===1?2:3),'#ffc857',.45);if(upOk===1)s+=band(2,3,'#f2a15a',.4);
+ const yt=[];const st=(y1-y0)>40?10:(y1-y0)>16?2:(y1-y0)>6?1:.5;for(let v=Math.ceil(y0/st)*st;v<=y1;v+=st)yt.push(v);
+ s+=yt.map(v=>`<path d="M${pl} ${Y(v).toFixed(1)}H${W-pr}" stroke="currentColor" opacity=".08"/><text x="${pl-6}" y="${(Y(v)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="currentColor" opacity=".6">${(+v.toFixed(1)).toLocaleString('id-ID')}</text>`).join('');
+ const xst=gInd==='bbtb'?5:span===24?3:6;for(let v=Math.ceil(x0/xst)*xst;v<=x1;v+=xst)s+=`<path d="M${X(v).toFixed(1)} ${pt}V${H-pb}" stroke="currentColor" opacity=".06"/><text x="${X(v).toFixed(1)}" y="${H-pb+16}" text-anchor="middle" font-size="12" fill="currentColor" opacity=".6">${v}</text>`;
+ s+=`<text x="${(pl+W-pr)/2}" y="${H-4}" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor" opacity=".7">${xlab}</text>`;
+ s+=zs.map(z=>`<path d="${path(lines[z])}" fill="none" stroke="${z===0?'#163b37':z===-3||z===3?'#b9412b':'#5c7d77'}" stroke-width="${z===0?2.2:1.2}" ${Math.abs(z)===1?'stroke-dasharray="4 4" opacity=".5"':''}/>`).join('');
+ const lab=z=>{const p=lines[z][lines[z].length-1];return`<text x="${(X(p[0])-4).toFixed(1)}" y="${(Y(p[1])-4).toFixed(1)}" text-anchor="end" font-size="11" font-weight="800" fill="currentColor" opacity=".55">${z>0?'+':''}${z}</text>`};
+ s+=[-3,-2,0,2,3].map(lab).join('');
+ if(pts.length){s+=`<path d="${path(pts)}" fill="none" stroke="#e2553a" stroke-width="3" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="5.5" fill="#fff" stroke="#e2553a" stroke-width="3"><title>${fmtD(p[2].tgl)}: ${(+p[1].toFixed(1)).toLocaleString('id-ID')}</title></circle>`).join('')}
+ svg.style.color='var(--ink)';svg.innerHTML=s;
+}
+{let rw=0;const gro=new ResizeObserver(()=>{const w=$('#gSvg').clientWidth;if(w&&Math.abs(w-rw)>8&&location.hash.slice(1)==='tumbuh'){rw=w;drawChart(sortedG())}});gro.observe($('#gSvg'))}
+$('#gSel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gInd=b.dataset.g;renderGrowth()}});
+$('#gT').value=today();
+$('#gF').addEventListener('submit',e=>{e.preventDefault();if(needProfile())return;const bb=parseFloat($('#gB').value)||null,tb=parseFloat($('#gH').value)||null,lk=parseFloat($('#gK').value)||null;
+ if(!bb&&!tb&&!lk){toast('Isi minimal satu ukuran');return}
+ if($('#gT').value<S.anak.lahir){toast('Tanggal sebelum tanggal lahir');return}
+ S.tumbuh.push({id:Date.now(),tgl:$('#gT').value,bb,tb,lk,cara:$('#gC').value,ts:new Date().toISOString()});save();e.target.reset();$('#gT').value=today();renderTK();renderHome();toast('Data pertumbuhan tersimpan')});
+$('#gTab').addEventListener('click',e=>{const id=+e.target.dataset.gd;if(!id)return;S.tumbuh=S.tumbuh.filter(r=>r.id!==id);save();renderTK()});
+
+/* milestone (acuan CDC 2022, diringkas) */
+const MILE=[[2,'2 bulan',['Tenang saat diajak bicara atau digendong','Tersenyum saat diajak bicara','Mengeluarkan suara selain menangis','Bereaksi terhadap suara keras','Memperhatikan wajah dan mengikuti gerakan dengan mata','Mengangkat kepala saat tengkurap','Menggerakkan kedua tangan dan kaki']],
+[4,'4 bulan',['Tersenyum sendiri untuk menarik perhatian','Tertawa kecil saat diajak bercanda','Mengoceh "ooo" atau "aah"','Menoleh ke arah suara','Memasukkan tangan ke mulut','Menahan kepala tegak saat digendong','Memegang mainan yang diberikan','Bertumpu pada lengan saat tengkurap']],
+[6,'6 bulan',['Mengenali orang yang sudah dikenal','Senang melihat dirinya di cermin','Tertawa','Bergantian bersuara saat diajak "ngobrol"','Meniup-niup bibir ("prrr")','Meraih mainan yang diinginkan','Menutup mulut tanda sudah tidak mau makan','Berguling dari tengkurap ke telentang','Duduk dengan bersandar pada tangan']],
+[9,'9 bulan',['Malu atau takut pada orang asing','Menunjukkan beberapa ekspresi wajah (senang, sedih, marah)','Menoleh saat namanya dipanggil','Mengoceh "mamama" atau "bababa"','Mengangkat tangan minta digendong','Mencari benda yang dijatuhkan','Memindahkan benda dari satu tangan ke tangan lain','Duduk sendiri tanpa bantuan']],
+[12,'12 bulan',['Bermain ciluk ba','Melambaikan tangan "dadah"','Memanggil orang tua dengan sebutan khusus (mama/papa)','Mengerti kata "jangan"','Memasukkan benda ke dalam wadah','Mencari benda yang disembunyikan','Berdiri dan berjalan sambil berpegangan perabot','Mengambil benda kecil dengan jempol dan telunjuk']],
+[15,'15 bulan',['Meniru anak lain saat bermain','Memeluk boneka atau mainan','Mengucapkan 1–2 kata selain mama/papa','Menunjuk untuk meminta sesuatu','Mengikuti perintah sederhana disertai isyarat','Mencoba memakai benda dengan benar (sendok, telepon)','Menumpuk dua balok','Berjalan beberapa langkah sendiri']],
+[18,'18 bulan',['Menjauh tapi menoleh memastikan orang tua dekat','Menunjuk untuk menunjukkan sesuatu yang menarik','Mengucapkan 3 kata atau lebih','Mengikuti perintah satu langkah tanpa isyarat','Meniru pekerjaan rumah (menyapu, mengelap)','Berjalan sendiri tanpa berpegangan','Mencoret-coret','Minum dari gelas tanpa tutup','Mencoba makan sendiri dengan sendok']],
+[24,'2 tahun',['Memperhatikan bila orang lain sedih atau menangis','Menunjuk gambar di buku saat ditanya','Mengucapkan 2 kata bersamaan ("mau susu")','Menunjuk minimal 2 bagian tubuh','Memegang benda dengan satu tangan sambil memakai tangan lain','Menendang bola','Berlari','Makan dengan sendok']],
+[30,'2,5 tahun',['Bermain di samping anak lain, kadang ikut bermain bersama','Menunjukkan apa yang bisa dilakukannya ("lihat aku!")','Mengucapkan sekitar 50 kata','Menyebut benda di buku saat ditunjuk','Berpura-pura (memberi makan boneka)','Memutar gagang pintu atau membuka tutup','Melompat dengan kedua kaki','Membalik halaman buku satu per satu']],
+[36,'3 tahun',['Tenang dalam ±10 menit setelah ditinggal (mis. di daycare)','Ikut bermain bersama anak lain','Bercakap bolak-balik minimal 2 kali','Bertanya "siapa", "apa", "di mana"','Menyebut nama depannya sendiri','Bicara cukup jelas untuk dipahami orang lain','Menggambar lingkaran bila dicontohkan','Memakai sebagian bajunya sendiri','Makan dengan garpu']],
+[48,'4 tahun',['Berpura-pura menjadi sesuatu saat bermain (guru, dokter)','Menghibur teman yang sedih','Menyusun kalimat 4 kata atau lebih','Menyanyikan atau menceritakan sebagian lagu/cerita','Menyebut beberapa warna','Menggambar orang dengan 3 bagian tubuh atau lebih','Menangkap bola besar','Membuka kancing baju']],
+[60,'5 tahun',['Mengikuti aturan atau bergiliran saat bermain','Bernyanyi, menari, atau berakting','Mengerjakan tugas sederhana di rumah','Bercerita dengan minimal 2 kejadian','Menjawab pertanyaan sederhana tentang cerita','Menghitung sampai 10','Menulis beberapa huruf namanya','Memasang kancing baju','Melompat dengan satu kaki']]];
+let mlSel=null;
+const curMile=()=>{const am=ageMonths();if(am==null)return 0;let i=0;MILE.forEach((m,j)=>{if(am>=m[0])i=j});return i};
+function renderMile(){
+ const ci=curMile(),si=mlSel??ci;
+ $('#mlAge').innerHTML=MILE.map((m,i)=>{const d=m[2].filter((_,j)=>S.mile[m[0]+'-'+j]).length;return`<button data-mi="${i}" class="${i===si?'on':''} ${i===ci&&S.anak.lahir?'cur':''}">${m[1]} · ${d}/${m[2].length}</button>`}).join('');
+ const m=MILE[si];$('#mlT').textContent='Milestone usia '+m[1];setTimeout(()=>{const o=$('#mlAge .on');if(o)$('#mlAge').scrollLeft=o.offsetLeft-20});
+ $('#mlL').innerHTML=m[2].map((t,j)=>{const k=m[0]+'-'+j,d=S.mile[k];return`<label class="mi ${d?'done':''}"><input type="checkbox" data-mk="${k}" ${d?'checked':''}><span>${t}${d?` <small class="meta">· ${fmtD(d)}</small>`:''}</span></label>`}).join('');
+}
+$('#mlAge').addEventListener('click',e=>{const b=e.target.closest('[data-mi]');if(b){mlSel=+b.dataset.mi;renderMile()}});
+$('#mlL').addEventListener('change',e=>{const k=e.target.dataset.mk;if(!k)return;if(e.target.checked)S.mile[k]=today();else delete S.mile[k];save();renderMile();if(e.target.checked)toast('Hore, satu milestone tercapai!')});
+
+/* imunisasi (rekomendasi IDAI 2024, usia 0–8 tahun) */
+const VX=[['hb0','Hepatitis B 0','',0,1],['polio0','Polio 0','',0,1],['bcg','BCG','sebelum usia 1 bulan',0,1],
+['dtp1','DTP-HB-Hib 1','DTP, Hepatitis B, Hib (kombinasi)',2,1],['polio1','Polio 1','',2,1],['pcv1','PCV 1','pneumokokus',2,1],['rv1','Rotavirus 1','',2,1],
+['dtp2','DTP-HB-Hib 2','',3,1],['polio2','Polio 2','',3,1],
+['dtp3','DTP-HB-Hib 3','',4,1],['polio3','Polio 3','',4,1],['pcv2','PCV 2','',4,1],['rv2','Rotavirus 2','',4,1],
+['pcv3','PCV 3','',6,1],['rv3','Rotavirus 3','khusus vaksin pentavalen',6,1],['flu1','Influenza 1','',6,1],['hfmd1','EV71 / HFMD 1','opsional',6,2],
+['flu2','Influenza 2','1 bulan setelah dosis 1',7,1],['hfmd2','EV71 / HFMD 2','opsional',7,2],
+['mr1','MR 1','campak & rubela',9,1],['je1','Japanese Encephalitis 1','daerah endemis / bepergian',9,3],
+['pcv4','PCV 4 (booster)','',12,3],['var1','Varisela 1','cacar air',12,6],['hepa1','Hepatitis A 1','',12,6],
+['var2','Varisela 2','',14,4],
+['dtp4','DTP-HB-Hib 4 (booster)','',18,6],['polio4','Polio 4 (booster)','',18,6],['mmr1','MR/MMR 2','',18,6],['hepa2','Hepatitis A 2','',18,6],
+['je2','Japanese Encephalitis 2','daerah endemis',24,6],['tif1','Tifoid','ulang tiap 3 tahun',24,6],['flu-2','Influenza tahunan','',24,6],['flu-3','Influenza tahunan','',36,6],['flu-4','Influenza tahunan','',48,6],
+['dtp5','DTP 5','',60,24],['polio5','Polio 5','',60,24],['mmr2','MR/MMR 3','',60,24],['tif2','Tifoid ulangan','',60,6],['flu-5','Influenza tahunan','',60,6],
+['den1','Dengue 1','',72,12],['den2','Dengue 2','3 bulan setelah dosis 1',75,12],['flu-6','Influenza tahunan','',72,6],['flu-7','Influenza tahunan','',84,6],['tif3','Tifoid ulangan','',96,6],['flu-8','Influenza tahunan','',96,6]];
+const vxLabel=m=>m===0?'Saat lahir':m<24?`Usia ${m} bulan`:`Usia ${m%12?fmtAge(m):m/12+' tahun'}`;
+function vxStatus(v){const am=ageMonths();if(S.imun[v[0]])return['s-done','Sudah · '+fmtD(S.imun[v[0]])];if(am==null)return['s-next',vxLabel(v[3])];
+ if(am>=v[3]+v[4])return['s-late','Terlewat'];if(am>=v[3])return['s-due','Jadwalnya sekarang'];if(v[3]-am<=1)return['s-next','Bulan depan'];return['s-next','Nanti']}
+function vxCounts(){const am=ageMonths();if(am==null)return{done:0,tot:0,due:[]};const reach=VX.filter(v=>v[3]<=am),done=reach.filter(v=>S.imun[v[0]]).length,due=VX.filter(v=>!S.imun[v[0]]&&am>=v[3]&&!/opsional|endemis/.test(v[2]));return{done:Object.keys(S.imun).length,tot:reach.length,due}}
+function renderVx(){const am=ageMonths();const grp={};VX.forEach(v=>(grp[v[3]]=grp[v[3]]||[]).push(v));const c=vxCounts();
+ $('#vxT').textContent=am==null?'Jadwal imunisasi':`Jadwal imunisasi · ${c.done} dosis tercatat`;
+ $('#vxL').innerHTML=Object.keys(grp).map(Number).sort((a,b)=>a-b).map(m=>`<div class="vgrp">${vxLabel(m)}</div><div class="vx">${grp[m].map(v=>{const[s,t]=vxStatus(v);return`<label class="vi"><input type="checkbox" data-vk="${v[0]}" ${S.imun[v[0]]?'checked':''}><span><b>${v[1]}</b>${v[2]?`<br><small class="meta">${v[2]}</small>`:''}</span><span class="st2 ${s}">${t}</span></label>`}).join('')}</div>`).join('');
+}
+$('#vxL').addEventListener('change',e=>{const k=e.target.dataset.vk;if(!k)return;if(e.target.checked)S.imun[k]=today();else delete S.imun[k];save();renderVx();renderHome()});
+
+/* cerita / jurnal */
+const MOODS=['Lahap','Biasa saja','Susah makan','Ceria','Rewel','Tidur nyenyak','Sedang sakit'];
+let jDay=today();
+const weekDates=()=>{const d=new Date(),di=(d.getDay()+6)%7;return[...Array(7)].map((_,i)=>{const x=new Date(d);x.setDate(d.getDate()-di+i);return ymd(x)})};
+function weekStrip(el,click){const td=today();el.innerHTML=weekDates().map((t,i)=>`<button type="button" data-jd="${t}" class="${(click?t===jDay:t===td)?'on':''} ${S.jurnal[t]?'has':''}"><small>${['S','S','R','K','J','S','M'][i]}</small><b>${+t.slice(8)}</b></button>`).join('')}
+function renderJr(){weekStrip($('#jW'),1);const j=S.jurnal[jDay]||{};$('#jD').textContent='Cerita '+fmtD(jDay);
+ $('#jM').innerHTML=MOODS.map(m=>`<label><input type="checkbox" value="${m}" ${(j.mood||[]).includes(m)?'checked':''}>${m}</label>`).join('');$('#jN').value=j.note||'';
+ const L=Object.keys(S.jurnal).sort().reverse().slice(0,10);
+ $('#jL').innerHTML=L.length?L.map(t=>`<div><b>${fmtD(t)}</b>${S.jurnal[t].mood?.length?` · <span class="meta">${S.jurnal[t].mood.map(esc).join(', ')}</span>`:''}<br>${esc(S.jurnal[t].note||'')}</div>`).join(''):'<p class="meta">Belum ada cerita. Catat hal kecil setiap hari, nanti jadi kenangan berharga.</p>'}
+$('#jW').addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(b){jDay=b.dataset.jd;renderJr()}});
+$('#jF').addEventListener('submit',e=>{e.preventDefault();const mood=[...document.querySelectorAll('#jM input:checked')].map(x=>x.value),note=$('#jN').value.trim();if(!mood.length&&!note){delete S.jurnal[jDay]}else S.jurnal[jDay]={mood,note};save();renderJr();renderHome();toast('Cerita tersimpan')});
+
+function renderTK(){$('#tkNm').textContent=S.anak.nama?'· '+S.anak.nama:'';renderGrowth();renderMile();renderVx();renderJr()}
+$('#tkSeg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b)return;tkTab=b.dataset.p;document.querySelectorAll('#tkSeg button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.tkp').forEach(x=>x.classList.toggle('on',x.id==='tk-'+tkTab))});
+function openTK(p){location.hash='tumbuh';setTimeout(()=>{const b=document.querySelector(`#tkSeg [data-p="${p}"]`);if(b)b.click()},30)}
+
+/* beranda: ringkasan tumbuh kembang */
+const PK=['Ada hari lahap, ada hari cuma dua suap. Dua-duanya tetap bagian dari tumbuh.','Anak belajar makan seperti belajar berjalan: banyak jatuh, banyak mencoba.','Ukuran keberhasilan bukan piring yang kosong, tapi anak yang tumbuh di kurvanya sendiri.','Meja makan yang tenang lebih berharga dari sendok yang penuh.','Membandingkan itu wajar. Tapi grafik si kecil sendiri yang paling jujur.','Hari ini capek? Bubur sederhana pun sudah cukup penuh cinta.','Sabar menawarkan sayur ke-10 kali itu bukan gagal, itu proses.'];
+function renderTKHome(){
+ const am=ageMonths(),G=sortedG(),last=G[G.length-1];
+ $('#onb').classList.toggle('on',!S.anak.lahir);
+ $('#tkhN').textContent=S.anak.nama?'· '+S.anak.nama:'';
+ let gTxt='Belum ada data',gCls='';if(last&&am!=null&&am<=60){const Z=zAll(last),k=Z.bbtb!=null?'bbtb':Z.bbu!=null?'bbu':null;if(k){const[c,t]=CAT[k](Z[k]);gTxt=c;gCls=t==='ok'?'color:var(--avo)':t==='warn'?'color:#c48a00':'color:var(--red)'}}
+ const ci=curMile(),m=MILE[ci],md=m[2].filter((_,j)=>S.mile[m[0]+'-'+j]).length,c=vxCounts();
+ $('#tkh').innerHTML=`<div class="tkc"><small>Pertumbuhan</small><b style="${gCls}">${gTxt}</b><span class="meta">${last?'Terakhir diukur '+fmtD(last.tgl):'Catat berat & tinggi'}</span><a href="#tumbuh" data-tk="gr">Cek kurva</a></div>
+ <div class="tkc"><small>Perkembangan · ${m[1]}</small><b>${md}/${m[2].length}</b><span class="meta">milestone tercapai</span><a href="#tumbuh" data-tk="ml">Lengkapi</a></div>
+ <div class="tkc"><small>Imunisasi</small><b>${c.done}${c.tot?'/'+c.tot:''}</b><span class="meta">${c.tot?'dosis sesuai usia sudah tercatat':'atur profil untuk melihat jadwal'}</span><a href="#tumbuh" data-tk="vx">Lengkapi</a></div>`;
+ const rem=[];c.due.forEach(v=>rem.push(v[1]));const lastD=last?dayDiff(last.tgl,today()):null;if(S.anak.lahir&&(lastD==null||lastD>30))rem.push('Timbang & ukur bulan ini');
+ const rb=$('#remB');rb.style.display=rem.length?'flex':'none';$('#remT').innerHTML=`Ada <b>${rem.length}</b> pengingat. <span class="meta">${esc(rem.slice(0,2).join(', '))}${rem.length>2?' dan '+(rem.length-2)+' lainnya':''}</span>`;rb.dataset.tk=c.due.length?'vx':'gr';
+ weekStrip($('#hW'),0);
+ const doy=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);$('#pkT').textContent=PK[doy%PK.length];
+}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(a){e.preventDefault();openTK(a.dataset.tk)}});
+$('#hW').addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(b){jDay=b.dataset.jd;openTK('jr')}});
+$('#onF').addEventListener('submit',e=>{e.preventDefault();const jk=document.querySelector('input[name=oJ]:checked');S.anak={nama:$('#oN').value.trim(),lahir:$('#oL').value,jk:jk?jk.value:''};
+ const bb=parseFloat($('#oB').value)||null,tb=parseFloat($('#oH').value)||null;if(bb||tb)S.tumbuh.push({id:Date.now(),tgl:today(),bb,tb,lk:null,cara:'auto',ts:new Date().toISOString()});
+ save();renderKid();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();renderTK();renderHome();toast('Halo, '+(S.anak.nama||'si kecil')+'!')});
+
 /* ---------- Beranda: dapur interaktif ---------- */
 const BULAN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
 function goAct(a){if(a==='rand'){location.hash='resep';setTimeout(()=>$('#rand').click(),50)}else if(a==='bekal'){$('#fKat').value='Bekal sekolah';$('#fUsia').value='';renderList();location.hash='resep'}}
@@ -1195,6 +1501,7 @@ document.querySelector('.quick').addEventListener('click',e=>{const b=e.target.c
 function tickClock(){const d=new Date(),m=d.getMinutes(),hr=d.getHours()%12+m/60;$('#hM').setAttribute('transform',`rotate(${m*6} 830 120)`);$('#hH').setAttribute('transform',`rotate(${hr*30} 830 120)`)}
 setInterval(tickClock,30000);
 function renderHome(){
+ renderTKHome();
  const d=new Date(),di=(d.getDay()+6)%7;
  $('#calM').textContent=BULAN[d.getMonth()];
  let g='';const first=new Date(d);first.setDate(d.getDate()-di);
@@ -1227,12 +1534,12 @@ function renderHome(){
 }
 $('#tdM').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)showRecipe(+b.dataset.id);else if(e.target.id==='tdFill'){$('#autoPlan').click();renderHome()}});
 /* ---------- Routing ---------- */
-const VIEWS=['dapur','resep','meal-plan','prep','bahan','reaksi','panduan'];
-function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'dapur';if(v==='dapur')renderHome();window.scrollTo(0,0);
+const VIEWS=['dapur','tumbuh','resep','meal-plan','prep','bahan','reaksi','panduan'];
+function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'dapur';if(v==='dapur')renderHome();if(v==='tumbuh')renderTK();window.scrollTo(0,0);
  VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===v));
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
 window.addEventListener('hashchange',route);
-function refresh(){IST=ingStatus();if(location.hash.slice(1)==='dapur'||!location.hash)setTimeout(renderHome);renderList();renderSnack();renderPlan();renderRx();renderIntro();renderPrep()}
+function refresh(){IST=ingStatus();if(location.hash.slice(1)==='tumbuh')setTimeout(renderTK);if(location.hash.slice(1)==='dapur'||!location.hash)setTimeout(renderHome);renderList();renderSnack();renderPlan();renderRx();renderIntro();renderPrep()}
 const st0=stageOf(ageMonths());if(st0)$('#fUsia').value=st0;
 renderKid();refresh();route();
 
