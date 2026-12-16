@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.elfelio.dapurceria",
+        "sha256_cert_fingerprints": ["28:B0:7F:88:9C:84:1F:06:B8:DD:3B:25:00:F2:D0:94:C0:A4:F6:A1:6E:23:7B:A5:67:0A:7D:88:D2:3D:E2:AD"]
+      }
+    }]
