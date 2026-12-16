@@ -1396,7 +1396,7 @@ function drawChart(G){
  if(pts.length){s+=`<path d="${path(pts)}" fill="none" stroke="#e2553a" stroke-width="3" stroke-linejoin="round"/>`+pts.map(p=>`<circle cx="${X(p[0]).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="5.5" fill="#fff" stroke="#e2553a" stroke-width="3"><title>${fmtD(p[2].tgl)}: ${(+p[1].toFixed(1)).toLocaleString('id-ID')}</title></circle>`).join('')}
  svg.style.color='var(--ink)';svg.innerHTML=s;
 }
-{let rw=0;const gro=new ResizeObserver(()=>{const w=$('#gSvg').clientWidth;if(w&&Math.abs(w-rw)>8&&location.hash.slice(1)==='tumbuh'){rw=w;drawChart(sortedG())}});gro.observe($('#gSvg'))}
+if(window.ResizeObserver){let rw=0;const gro=new ResizeObserver(()=>{const w=$('#gSvg').clientWidth;if(w&&Math.abs(w-rw)>8&&location.hash.slice(1)==='tumbuh'){rw=w;drawChart(sortedG())}});gro.observe($('#gSvg'))}
 $('#gSel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gInd=b.dataset.g;renderGrowth()}});
 $('#gT').value=today();
 $('#gF').addEventListener('submit',e=>{e.preventDefault();if(needProfile())return;const bb=parseFloat($('#gB').value)||null,tb=parseFloat($('#gH').value)||null,lk=parseFloat($('#gK').value)||null;
