@@ -29,6 +29,7 @@ button{cursor:pointer}:focus-visible{outline:3px solid var(--or);outline-offset:
 .btn:hover{transform:translateY(-2px);box-shadow:0 6px 14px rgba(255,122,69,.2)}
 .btn.p{background:var(--or);border-color:var(--or);color:#fff}.btn.a{background:#2f8f83;border-color:#2f8f83;color:#fff}.btn.g{background:transparent}
 input,select,textarea{min-height:44px;padding:8px 12px;border-radius:14px;border:2px solid var(--line);background:var(--card);width:100%}
+.dsel3{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr) minmax(0,1.2fr);gap:6px}.dsel3 select{padding:8px 6px}
 .scroll{overflow-x:auto}.meta{font-size:13px;color:var(--mut)}
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -131,7 +132,8 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
 .onb h2{font-size:clamp(26px,4vw,34px)}.onb p{margin:6px 0 14px;opacity:.9}
 .onb form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .onb label{display:grid;gap:4px;font-weight:800;font-size:14px}
-.onb input{background:#fff;color:#163b37;border-color:transparent}
+.onb input,.onb select{background:#fff;color:#163b37;border-color:transparent}
+.onb .wide{grid-column:span 1}
 .jk{display:flex;gap:8px}.jk label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:14px;background:rgba(255,255,255,.15);border:2px solid rgba(255,255,255,.35);cursor:pointer}
 .jk input{accent-color:var(--mango);width:18px;height:18px;min-height:18px}
 .onb .btn{background:var(--mango);border-color:var(--mango);color:#163b37;align-self:end}
@@ -147,13 +149,13 @@ nav a:hover{background:var(--card)}nav a.on{background:var(--or);color:#fff}
 .note{position:relative;background:#ffe9a8;color:#3a2f12;border-radius:6px 6px 22px 6px;padding:22px 20px 18px;transform:rotate(-1.2deg);box-shadow:0 10px 22px rgba(0,0,0,.12)}
 .note::before{content:"";position:absolute;top:-10px;left:50%;width:90px;height:22px;margin-left:-45px;background:rgba(255,255,255,.65);transform:rotate(2deg)}
 .note small{font-weight:900;letter-spacing:.5px;font-size:12px;color:#8a6a1a}.note p{font-family:Fredoka;font-size:22px;line-height:1.25;margin:8px 0 0}
-@media(max-width:760px){.onb form{grid-template-columns:1fr 1fr}.tkh{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
+@media(max-width:760px){.onb form{grid-template-columns:1fr 1fr}.onb .wide{grid-column:1/-1}.tkh{grid-template-columns:1fr}.duo{grid-template-columns:1fr}}
 </style>
 <div class="onb" id="onb"><h2>Kenalan dulu dengan si kecil</h2><p>Isi sekali saja. Dapur Ceria akan menyesuaikan resep, tekstur, dan pantauan tumbuh kembang dengan usianya.</p>
  <form id="onF">
   <label>Nama panggilan<input id="oN" placeholder="mis. Adik" required></label>
-  <label>Tanggal lahir<input id="oL" type="date" required></label>
-  <label>Jenis kelamin<span class="jk"><label><input type="radio" name="oJ" value="L" required>Laki-laki</label><label><input type="radio" name="oJ" value="P">Perempuan</label></span></label>
+  <label class="wide">Tanggal lahir<input id="oL" type="date" required></label>
+  <label class="wide">Jenis kelamin<span class="jk"><label><input type="radio" name="oJ" value="L" required>Laki-laki</label><label><input type="radio" name="oJ" value="P">Perempuan</label></span></label>
   <label>Berat sekarang (kg)<input id="oB" type="number" step="0.01" inputmode="decimal" placeholder="opsional"></label>
   <label>Panjang/tinggi (cm)<input id="oH" type="number" step="0.1" inputmode="decimal" placeholder="opsional"></label>
   <button class="btn">Mulai</button>
@@ -631,6 +633,18 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;bord
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=x=>Math.round(x*10)/10;
+
+/* ---------- Pilihan tanggal 3 kolom (aman di Android/iOS) ---------- */
+const BLN3=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function mountDate(inp,yBack){if(!inp||inp._ds)return;inp.type='hidden';const cy=new Date().getFullYear(),w=document.createElement('span');w.className='dsel3';
+ w.innerHTML=`<select aria-label="Tanggal"><option value="">Tgl</option></select><select aria-label="Bulan"><option value="">Bulan</option>${BLN3.map((b,i)=>`<option value="${i+1}">${b}</option>`).join('')}</select><select aria-label="Tahun"><option value="">Tahun</option>${[...Array(yBack+1)].map((_,i)=>`<option>${cy-i}</option>`).join('')}</select>`;
+ inp.after(w);inp._ds=w;const[d,m,y]=w.querySelectorAll('select');
+ const fillD=()=>{const n=m.value&&y.value?new Date(+y.value,+m.value,0).getDate():31,cur=d.value;d.innerHTML='<option value="">Tgl</option>'+[...Array(n)].map((_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');if(cur)d.value=Math.min(+cur,n)};
+ const push=()=>{fillD();inp.value=d.value&&m.value&&y.value?`${y.value}-${String(m.value).padStart(2,'0')}-${String(d.value).padStart(2,'0')}`:'';inp.dispatchEvent(new Event('input',{bubbles:true}))};
+ [d,m,y].forEach(s=>s.addEventListener('change',push));
+ inp._sync=()=>{const v=inp.value;if(!v){d.value='';m.value='';y.value='';fillD();return}const[Y,M,D]=v.split('-').map(Number);if(![...y.options].some(o=>+o.value===Y))y.insertAdjacentHTML('beforeend',`<option>${Y}</option>`);y.value=String(Y);m.value=String(M);fillD();d.value=String(D)};
+ inp._sync()}
+const setD=(sel,v)=>{const i=$(sel);if(!i)return;i.value=v;i._sync&&i._sync()};
 /* Komposisi per 100 gr bahan mentah (estimasi): e=kkal p=protein l=lemak k=karbo fe=zat besi mg */
 const ING={
 beras:{n:'Beras putih',e:357,p:8.4,l:1.7,k:77.1,fe:1.8,c:'#efe4cc'},
@@ -978,6 +992,7 @@ $('#kidBtn').addEventListener('click',()=>{
  <label class="f">Tanggal lahir<input id="kL" type="date" value="${esc(S.anak.lahir)}"></label>
  <div class="f" style="display:grid;gap:4px;font-weight:800;font-size:14px">Jenis kelamin<div class="moods"><label><input type="radio" name="kJ" value="L" ${S.anak.jk==='L'?'checked':''}>Laki-laki</label><label><input type="radio" name="kJ" value="P" ${S.anak.jk==='P'?'checked':''}>Perempuan</label></div></div>
  <p class="meta" style="margin:0" id="kAge"></p><p class="meta" style="margin:0">Usia dipakai untuk memilih tahap tekstur resep dan meal plan otomatis.</p><button class="btn p">Simpan</button></form>`);
+ mountDate($('#kL'),10);
  const kA=()=>{const v=$('#kL').value;if(!v){$('#kAge').textContent='';return}const [y,m,dd]=v.split('-').map(Number),n=new Date();let mo=(n.getFullYear()-y)*12+(n.getMonth()+1-m);if(n.getDate()<dd)mo--;$('#kAge').innerHTML='Usia: <b>'+fmtAge(mo)+'</b>'+(mo>120?' — cek lagi tahun lahirnya, sepertinya terlalu jauh.':'')};kA();$('#kL').addEventListener('input',kA);
  $('#kidF').addEventListener('submit',e=>{e.preventDefault();S.anak={nama:$('#kN').value.trim(),lahir:$('#kL').value,jk:(document.querySelector('input[name=kJ]:checked')||{}).value||''};save();renderKid();renderTK();renderHome();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();closeModal();toast('Profil tersimpan')});
 });
@@ -1227,7 +1242,7 @@ const GEJ=['Tidak ada reaksi','Ruam/kemerahan','Gatal','Muntah','Diare','Sembeli
 $('#rxGej').innerHTML=GEJ.map(g=>`<label class="chip"><input type="checkbox" value="${g}">${g}</label>`).join('');
 $('#rxResep').insertAdjacentHTML('beforeend',R.map(r=>`<option value="${r.id}">${esc(r.nama)}</option>`).join(''));
 $('#ingList').innerHTML=Object.values(ING).map(i=>`<option value="${i.n}">`).join('');
-$('#rxTgl').value=today();
+setD('#rxTgl',today());
 const sev=()=>{const g=[...document.querySelectorAll('#rxGej input:checked')].map(x=>x.value);$('#rxWarn').classList.toggle('on',$('#rxLv').value==='Berat'||g.includes('Sesak napas')||g.includes('Bengkak bibir/wajah'))};
 $('#rxGej').addEventListener('change',e=>{if(e.target.value==='Tidak ada reaksi'&&e.target.checked)document.querySelectorAll('#rxGej input').forEach(x=>{if(x!==e.target)x.checked=false});else if(e.target.checked)document.querySelector('#rxGej input[value="Tidak ada reaksi"]').checked=false;sev()});
 $('#rxLv').addEventListener('change',sev);
@@ -1236,7 +1251,7 @@ $('#rxForm').addEventListener('submit',e=>{e.preventDefault();
  const g=[...document.querySelectorAll('#rxGej input:checked')].map(x=>x.value);
  if(!g.length){toast('Pilih minimal satu gejala atau "Tidak ada reaksi"');return}
  S.reaksi.unshift({id:Date.now(),tgl:$('#rxTgl').value,resep:+$('#rxResep').value||null,bahan:$('#rxBahan').value.trim(),gej:g,lv:g.includes('Tidak ada reaksi')?'':$('#rxLv').value,note:$('#rxNote').value.trim(),ts:new Date().toISOString()});
- {const nm=$('#rxBahan').value.trim().toLowerCase();justIng=Object.keys(ING).find(k=>ING[k].n.toLowerCase()===nm)||null}save();e.target.reset();$('#rxTgl').value=today();sev();refresh();setTimeout(()=>{justIng=null},900);toast('Catatan tersimpan');
+ {const nm=$('#rxBahan').value.trim().toLowerCase();justIng=Object.keys(ING).find(k=>ING[k].n.toLowerCase()===nm)||null}save();e.target.reset();setD('#rxTgl',today());sev();refresh();setTimeout(()=>{justIng=null},900);toast('Catatan tersimpan');
 });
 function renderRx(){
  const L=S.reaksi.slice().sort((a,b)=>b.tgl.localeCompare(a.tgl));
@@ -1398,11 +1413,11 @@ function drawChart(G){
 }
 if(window.ResizeObserver){let rw=0;const gro=new ResizeObserver(()=>{const w=$('#gSvg').clientWidth;if(w&&Math.abs(w-rw)>8&&location.hash.slice(1)==='tumbuh'){rw=w;drawChart(sortedG())}});gro.observe($('#gSvg'))}
 $('#gSel').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gInd=b.dataset.g;renderGrowth()}});
-$('#gT').value=today();
+setD('#gT',today());
 $('#gF').addEventListener('submit',e=>{e.preventDefault();if(needProfile())return;const bb=parseFloat($('#gB').value)||null,tb=parseFloat($('#gH').value)||null,lk=parseFloat($('#gK').value)||null;
  if(!bb&&!tb&&!lk){toast('Isi minimal satu ukuran');return}
  if($('#gT').value<S.anak.lahir){toast('Tanggal sebelum tanggal lahir');return}
- S.tumbuh.push({id:Date.now(),tgl:$('#gT').value,bb,tb,lk,cara:$('#gC').value,ts:new Date().toISOString()});save();e.target.reset();$('#gT').value=today();renderTK();renderHome();toast('Data pertumbuhan tersimpan')});
+ S.tumbuh.push({id:Date.now(),tgl:$('#gT').value,bb,tb,lk,cara:$('#gC').value,ts:new Date().toISOString()});save();e.target.reset();setD('#gT',today());renderTK();renderHome();toast('Data pertumbuhan tersimpan')});
 $('#gTab').addEventListener('click',e=>{const id=+e.target.dataset.gd;if(!id)return;S.tumbuh=S.tumbuh.filter(r=>r.id!==id);save();renderTK()});
 
 /* milestone (acuan CDC 2022, diringkas) */
@@ -1487,7 +1502,7 @@ function renderTKHome(){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tk]');if(a){e.preventDefault();openTK(a.dataset.tk)}});
 $('#hW').addEventListener('click',e=>{const b=e.target.closest('[data-jd]');if(b){jDay=b.dataset.jd;openTK('jr')}});
-$('#onF').addEventListener('submit',e=>{e.preventDefault();const jk=document.querySelector('input[name=oJ]:checked');S.anak={nama:$('#oN').value.trim(),lahir:$('#oL').value,jk:jk?jk.value:''};
+$('#onF').addEventListener('submit',e=>{e.preventDefault();if(!$('#oL').value){toast('Pilih tanggal lahir dulu');return}const jk=document.querySelector('input[name=oJ]:checked');S.anak={nama:$('#oN').value.trim(),lahir:$('#oL').value,jk:jk?jk.value:''};
  const bb=parseFloat($('#oB').value)||null,tb=parseFloat($('#oH').value)||null;if(bb||tb)S.tumbuh.push({id:Date.now(),tgl:today(),bb,tb,lk:null,cara:'auto',ts:new Date().toISOString()});
  save();renderKid();const st=stageOf(ageMonths());if(st){$('#fUsia').value=st;renderList()}renderSnack();renderIntro();renderPlan();renderTK();renderHome();toast('Halo, '+(S.anak.nama||'si kecil')+'!')});
 
@@ -1540,6 +1555,7 @@ function route(){const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'dapur';if
  document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v))}
 window.addEventListener('hashchange',route);
 function refresh(){IST=ingStatus();if(location.hash.slice(1)==='tumbuh')setTimeout(renderTK);if(location.hash.slice(1)==='dapur'||!location.hash)setTimeout(renderHome);renderList();renderSnack();renderPlan();renderRx();renderIntro();renderPrep()}
+mountDate($('#oL'),10);mountDate($('#gT'),10);mountDate($('#rxTgl'),3);setD('#gT',today());setD('#rxTgl',today());
 const st0=stageOf(ageMonths());if(st0)$('#fUsia').value=st0;
 renderKid();refresh();route();
 
